@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures as cf
+import functools
 import sys
 import time
 from collections.abc import Callable
@@ -46,9 +47,11 @@ def probe_many(
     nbytes: int = R.DEFAULT_BYTES,
     workers: int = 4,
 ) -> list[dict]:
-    # ponytail: a fixed thread pool is the politeness bound; ENA refuses connections above ~8-12.
-    with cf.ThreadPoolExecutor(workers) as ex:
-        return list(ex.map(lambda m: probe_run(m, source, fset, n, nbytes), metas))
+    # ponytail: a fixed worker pool is the politeness bound; ENA refuses connections above
+    # ~8-12. Processes, not threads: feature computation is CPU-bound Python.
+    job = functools.partial(probe_run, source=source, fset=fset, n=n, nbytes=nbytes)
+    with cf.ProcessPoolExecutor(workers) as ex:
+        return list(ex.map(job, metas, chunksize=2))
 
 
 def probe(args: argparse.Namespace) -> pl.DataFrame:

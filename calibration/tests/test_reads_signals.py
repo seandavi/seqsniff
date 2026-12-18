@@ -31,3 +31,19 @@ def test_amplicon_vs_shotgun_v0():
     fa, fs = v0_features(amp), v0_features(shot)
     assert fa["primer_515F"] == 1.0 and fa["top10_prefix_frac"] == 1.0 and fa["uniq20_frac"] < 0.01
     assert fs["primer_515F"] == 0.0 and fs["uniq20_frac"] == 1.0
+
+
+def test_adapter_trimming_and_dimers():
+    from seqsniff_cal.signals import adapter_position, v1_features
+
+    truseq = "AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC"
+    assert adapter_position("ACGT" * 10 + truseq) == 41  # core skips the A-tail base
+    assert adapter_position(truseq[3:] + "ACGT" * 5) == 0  # 5'-clipped read-through
+    assert adapter_position("CTGTCTCTTATACACATCT" + "A" * 30) == 0
+    rng = random.Random(1)
+    ins = ["".join(rng.choices("ACGT", k=60)) for _ in range(200)]
+    reads = [Read(str(i), s + truseq + "A" * 56, "I" * 150) for i, s in enumerate(ins)]
+    reads += [Read("d", truseq + "A" * 116, "I" * 150)] * 100
+    f = v1_features(reads)
+    assert f["dimer_frac"] == round(100 / 300, 3) and f["informative_reads"] == 200
+    assert f["insert_len_median"] == 61 and float(f["anchor_frac"]) < 0.1

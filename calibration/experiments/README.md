@@ -12,3 +12,4 @@ A lab notebook for the calibration work. Each experiment is a directory `eNNN_<s
 | ID | Question | Result |
 |---|---|---|
 | [E001](e001_seed_reproduction/) | Does the packaged reader reproduce the prototype's features? | Yes. All 55 runs that were re-probed and still served FASTQ match exactly. ENA flakiness: 10/66 runs failed after retries. |
+| [E002](e002_rrna_sketch/) | Can a few-MB embedded k-mer sketch measure the rRNA read fraction? | Yes. SILVA SSU (3.9 MB) and LSU-minus-SSU (1.4 MB) sketches at scale 1/16. 16S amplicons ≥0.82 SSU vs shotgun ≤0.027; metatranscriptomes stand out on LSU (median 0.26). |
