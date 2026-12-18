@@ -1,0 +1,10 @@
+split	classifier	runs	studies	correct	amplicon_recall	wgs_recall	accuracy
+heldout	archive	67	4	67	1.0	1.0	1.0
+heldout	partie	67	4	63	0.969	0.914	0.94
+heldout	seqsniff	67	4	67	1.0	1.0	1.0
+train	archive	164	11	164	1.0	1.0	1.0
+train	partie	164	11	130	0.971	0.663	0.793
+train	seqsniff	164	11	164	1.0	1.0	1.0
+all	archive	231	15	231	1.0	1.0	1.0
+all	partie	231	15	193	0.97	0.731	0.835
+all	seqsniff	231	15	231	1.0	1.0	1.0
