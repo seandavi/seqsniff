@@ -195,7 +195,7 @@ such as nextflow_telemetry's `nf-client add-samples`.
 
 ## Related tools
 
-We have not yet run these tools on the benchmark.
+On the 231 benchmark runs that PARTIE's published calls cover, PARTIE is right on 193 (0.84) and seqsniff on all 231. PARTIE misses metatranscriptomes and spiked or high-host shotgun runs (calibration E010). BMD-SRA has released no model to compare against.
 
 - [PARTIE](https://github.com/linsalrob/partie) (Torres et al., *Bioinformatics* 2017):
   a random-forest classifier of SRA runs as amplicon or shotgun, from downloaded reads

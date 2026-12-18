@@ -66,6 +66,7 @@ carries its reason.
 | ENA vs NCBI | Rust CLI on all 628 runs via ENA range reads: 628/628 verdicts match the NCBI-based fixture | E007 |
 | Controls | synDNA pools 0.91–0.97; spiked saliva 0.11–0.42; no held-out run of another study ≥ 1% synDNA. PhiX in amplicon runs (low-diversity spike-in) and blanks | E008 |
 | Host fraction | Not shipped. ≤ 5 MB sketch: held-out MAE 0.05–0.06 vs minimap2. CHM13 rDNA cross-hits microbial rRNA; host-depleted deposits keep human satellites | E009 |
+| vs PARTIE | On the 231 runs in PARTIE's published calls (2020 snapshot): PARTIE 0.84 accuracy (held-out 63/67), seqsniff 1.00 (held-out 67/67). PARTIE puts metatranscriptomes and spiked or high-host shotgun runs in OTHER/AMPLICON, and blanks anywhere. The archive label is also perfect on this subset, so it shows read-based accuracy, not label errors | E010 |
 | Reproduction | The packaged reader reproduces the 2026-12-10 prototype exactly on 55/55 runs that still served FASTQ | E001 |
 | Rust vs Python | Identical features on all 628 runs (except tie order of `anchor_kmer`); identical verdicts (`cargo test`) | `just parity` |
 
@@ -114,7 +115,7 @@ carries its reason.
 - Unknown amplicon markers (no listed primer, no rRNA hit) get no target.
 - The synDNA reference is derived from pure-pool reads, not from the published
   sequences.
-- No comparison with PARTIE or BMD-SRA yet.
+- PARTIE is compared from its published 2020 calls, not rerun (its databases' host was down). BMD-SRA has no released model or data (its Zenodo record is a poster), so it can't be compared.
 
 ## Reproduce
 

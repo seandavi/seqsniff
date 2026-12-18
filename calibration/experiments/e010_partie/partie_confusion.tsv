@@ -1,0 +1,15 @@
+split	assay	partie	len
+heldout	amplicon	AMPLICON	31
+heldout	amplicon	WGS	1
+heldout	metatranscriptome	OTHER	2
+heldout	metatranscriptome	WGS	5
+heldout	shotgun	OTHER	1
+heldout	shotgun	WGS	27
+train	amplicon	AMPLICON	67
+train	amplicon	NO DATA	2
+train	metatranscriptome	AMPLICON	8
+train	metatranscriptome	OTHER	11
+train	shotgun	AMPLICON	2
+train	shotgun	NO DATA	1
+train	shotgun	OTHER	10
+train	shotgun	WGS	63
