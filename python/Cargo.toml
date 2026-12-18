@@ -1,0 +1,17 @@
+[package]
+name = "seqsniff-python"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Python bindings to the seqsniff library"
+license = "MIT"
+
+[lib]
+name = "_seqsniff"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.23", features = ["extension-module", "abi3-py39"] }
+seqsniff = { path = ".." }
+serde_json = "1"
+toml = "0.8"

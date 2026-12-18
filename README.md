@@ -70,6 +70,21 @@ SRR28197418    WGS               low-info                0.141          96% of r
 (Selected columns. SRR32535881 is 59% ITS reads, which tips it over the 50% amplicon
 threshold; the benchmark counts it as `mixed`, one of its two train-split errors.)
 
+### From Python
+
+```sh
+pip install "git+https://github.com/seandavi/seqsniff#subdirectory=python"   # needs a Rust toolchain
+```
+
+```python
+import seqsniff
+seqsniff.probe(["SRR13536361"])[0]["verdict"]   # 'amplicon', as the CLI would say
+seqsniff.classify(read_sequences)               # {'verdict': {...}, 'features': {...}}
+```
+
+The bindings call the same library as the CLI, and give the same features on all 628
+benchmark runs.
+
 ## Verdicts
 
 | Verdict | Meaning |
@@ -167,7 +182,7 @@ such as nextflow_telemetry's `nf-client add-samples`.
 - **Sampling.** Only the start of each file is read. Reading the middle or the end of
   90 runs instead changed no verdict (E006).
 - **Planned.** A host-DNA fraction (#19), spike-ins and controls (#20), layout checks
-  (#21), Python bindings (#24), prebuilt binaries (#15) and Bioconda (#16).
+  (#21), prebuilt binaries (#15) and Bioconda (#16).
 
 ## Related tools
 
