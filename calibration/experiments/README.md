@@ -16,3 +16,4 @@ A lab notebook for the calibration work. Each experiment is a directory `eNNN_<s
 | [E003](e003_mixtures/) | Does `amplicon_read_frac` recover the amplicon share of a mixture? | Yes: in 800 in-silico mixtures (5 amplicon protocols, 0–70%), the estimate is the true fraction + ~0.3%. |
 | [E004](e004_targets/) | Is the target/region call consistent with the Methods? | 16S gene right in every 16S call; region consistent in 242/252 16S runs. ITS1 9/19 (3 called ITS2, 7 primer-trimmed). Unknown markers get no call. |
 | [E005](e005_decision/) | Do explicit thresholds separate the classes? | 455/457 train, 166/171 held-out correct; all known archive mislabels flagged. The 5 held-out errors are unstranded, rRNA-depleted metatranscriptomes. |
+| [E006](e006_sampling_bias/) | Is the head of a run representative? | Yes, for verdicts: 0 of 180 middle/tail slices (90 runs, 29 studies, 6 platforms) changed verdict; feature shifts are small (95th pct. amplicon fraction ±0.015). |

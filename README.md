@@ -53,6 +53,23 @@ CPU: about 0.2 s of CPU per run, in parallel across cores.
 
 `--config thresholds.toml` overrides the built-in thresholds ([thresholds.toml](thresholds.toml)).
 
+### Examples
+
+A WGS-labeled study that is really 16S (PRJNA1320699), two vaginal NovaSeq "WGS" runs
+carrying ITS amplicon reads (PRJNA208535), and an elution blank (PRJNA1074773):
+
+```
+$ seqsniff SRR35267297 SRR32535886 SRR32535881 SRR28197418
+run_accession  library_strategy  verdict   target        amplicon_frac  reason                                                      label_flag
+SRR35267297    WGS               amplicon  16S V4|V4-V5  0.966          97% of reads look amplicon-derived                          label=WGS verdict=amplicon
+SRR32535886    WGS               mixed     ITS1          0.249          random read starts, but 25% of reads look amplicon-derived  label=WGS verdict=mixed
+SRR32535881    WGS               amplicon  ITS1          0.59           59% of reads look amplicon-derived                          label=WGS verdict=amplicon
+SRR28197418    WGS               low-info                0.141          96% of reads are adapter dimers or have no insert
+```
+
+(Selected columns. SRR32535881 is 59% ITS reads, which tips it over the 50% amplicon
+threshold; the benchmark counts it as `mixed`, one of its two train-split errors.)
+
 ## Verdicts
 
 | Verdict | Meaning |
@@ -147,12 +164,14 @@ such as nextflow_telemetry's `nf-client add-samples`.
 - **Metatranscriptomes.** Unstranded, rRNA-depleted RNA libraries read as shotgun (#18).
 - **Unknown markers.** Amplicons of markers with no listed primer and no rRNA hit (e.g.
   nematode ITS2) are called `amplicon` with an empty target.
-- **Sampling.** Only the start of each file is read. Issue #23 tracks whether file
-  order biases that sample.
+- **Sampling.** Only the start of each file is read. Reading the middle or the end of
+  90 runs instead changed no verdict (E006).
 - **Planned.** A host-DNA fraction (#19), spike-ins and controls (#20), layout checks
   (#21), Python bindings (#24), prebuilt binaries (#15) and Bioconda (#16).
 
 ## Related tools
+
+We have not yet run these tools on the benchmark.
 
 - [PARTIE](https://github.com/linsalrob/partie) (Torres et al., *Bioinformatics* 2017):
   a random-forest classifier of SRA runs as amplicon or shotgun, from downloaded reads
