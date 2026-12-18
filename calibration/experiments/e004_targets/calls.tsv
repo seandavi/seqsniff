@@ -1,0 +1,16 @@
+target	call	result	len
+16S V1-V2	16S V1-V2|V1-V3|full-length	consistent	12
+16S V1-V3	16S V1-V2|V1-V3|full-length	consistent	12
+16S V1-V3	16S V1-V3	consistent	7
+16S V1-V3	16S	gene only	5
+16S V3-V4	16S V3-V4|V4	consistent	15
+16S V3-V4	16S V3-V4|V3-V5	consistent	23
+16S V3-V4	16S	gene only	4
+16S V4	16S V4|V4-V5	consistent	118
+16S V4	16S V3-V4|V4	consistent	1
+16S V4	""	no call	1
+16S full-length	16S full-length	consistent	45
+ITS1	ITS1	consistent	9
+ITS1	""	no call	7
+ITS1	ITS2	wrong	3
+ITS2 (Trichuris)	""	no call	15

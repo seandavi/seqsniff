@@ -13,3 +13,5 @@ A lab notebook for the calibration work. Each experiment is a directory `eNNN_<s
 |---|---|---|
 | [E001](e001_seed_reproduction/) | Does the packaged reader reproduce the prototype's features? | Yes. All 55 runs that were re-probed and still served FASTQ match exactly. ENA flakiness: 10/66 runs failed after retries. |
 | [E002](e002_rrna_sketch/) | Can a few-MB embedded k-mer sketch measure the rRNA read fraction? | Yes. SILVA SSU (3.9 MB) and LSU-minus-SSU (1.4 MB) sketches at scale 1/16. 16S amplicons ≥0.82 SSU vs shotgun ≤0.027; metatranscriptomes stand out on LSU (median 0.26). |
+| [E003](e003_mixtures/) | Does `amplicon_read_frac` recover the amplicon share of a mixture? | Yes: in 800 in-silico mixtures (5 amplicon protocols, 0–70%), the estimate is the true fraction + ~0.3%. |
+| [E004](e004_targets/) | Is the target/region call consistent with the Methods? | 16S gene right in every 16S call; region consistent in 242/252 16S runs. ITS1 9/19 (3 called ITS2, 7 primer-trimmed). Unknown markers get no call. |
