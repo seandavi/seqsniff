@@ -65,6 +65,7 @@ pub struct Record {
     pub meta: Option<RunMeta>,
     pub verdict: Option<Verdict>,
     pub label_flag: String,
+    pub layout_flag: String,
     pub features: Features,
     pub error: Option<String>,
 }
@@ -92,6 +93,23 @@ fn fetch(input: &Input, opts: &Options, client: &reqwest::blocking::Client) -> R
     }
 }
 
+/// Share of adjacent read pairs (1st/2nd, 3rd/4th, ...) that share a spot name: about 1 for
+/// an interleaved paired FASTQ, 0 otherwise.
+pub fn interleaved_frac(reads: &[Read]) -> f64 {
+    let stem = |r: &Read| {
+        let id = r.name.split_whitespace().next().unwrap_or("");
+        id.trim_end_matches("/1").trim_end_matches("/2").to_string()
+    };
+    let pairs = reads.len() / 2;
+    if pairs == 0 {
+        return 0.0;
+    }
+    let same = (0..pairs)
+        .filter(|&i| stem(&reads[2 * i]) == stem(&reads[2 * i + 1]))
+        .count();
+    same as f64 / pairs as f64
+}
+
 /// Probe one input. Errors are recorded in the result, never raised.
 pub fn probe(input: &Input, opts: &Options, client: &reqwest::blocking::Client) -> Record {
     let (run, meta) = match input {
@@ -106,11 +124,40 @@ pub fn probe(input: &Input, opts: &Options, client: &reqwest::blocking::Client) 
                 .as_ref()
                 .map(|m| decide::label_check(v.verdict, &m.library_strategy))
                 .unwrap_or_default();
+            let ilv = interleaved_frac(&rs);
+            let mut features = features;
+            features.insert(
+                "interleaved_frac".into(),
+                serde_json::json!(signals::rnd(ilv, 3)),
+            );
+            let len = features
+                .get("read_len_median")
+                .and_then(|x| x.as_f64())
+                .unwrap_or(0.0);
+            let layout_flag = meta
+                .as_ref()
+                .map(|m| {
+                    let files = m.fastq_ftp.split(';').filter(|s| !s.is_empty()).count();
+                    let bps = match (m.base_count.parse::<f64>(), m.read_count.parse::<f64>()) {
+                        (Ok(b), Ok(r)) if r > 0.0 => Some(b / r),
+                        _ => None,
+                    };
+                    decide::layout_check(
+                        &m.library_layout,
+                        &m.instrument_platform,
+                        files,
+                        bps,
+                        len,
+                        ilv,
+                    )
+                })
+                .unwrap_or_default();
             Record {
                 run,
                 meta,
                 verdict: Some(v),
                 label_flag,
+                layout_flag,
                 features,
                 error: None,
             }
@@ -120,6 +167,7 @@ pub fn probe(input: &Input, opts: &Options, client: &reqwest::blocking::Client) 
             meta,
             verdict: None,
             label_flag: String::new(),
+            layout_flag: String::new(),
             features: Features::new(),
             error: Some(format!("{e:#}")),
         },

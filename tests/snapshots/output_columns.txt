@@ -14,6 +14,7 @@ target
 amplicon_frac
 reason
 label_flag
+layout_flag
 error
 reads_sampled
 informative_reads
@@ -55,3 +56,4 @@ kmer_shared_frac
 gc_mean
 gc_sd
 start_entropy
+interleaved_frac

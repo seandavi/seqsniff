@@ -152,6 +152,7 @@ One row per run (`--format tsv`, the default, or `--format json` for JSON lines)
 | `amplicon_frac` | Share of informative reads that look amplicon-derived |
 | `reason` | The rule that decided the verdict |
 | `label_flag` | `label=X verdict=Y` when `library_strategy` claims something else (WGS, AMPLICON and RNA-Seq make claims; OTHER doesn't) |
+| `layout_flag` | Layout and platform disagreements: PAIRED with one non-interleaved FASTQ and one read per spot (one mate deposited), SINGLE with two FASTQ files, long reads on a short-read platform or the reverse |
 | `error` | Why a run couldn't be read; the other columns are then empty |
 | `reads_sampled`, `informative_reads`, `informative_frac` | Reads parsed, and those with an insert of at least 30 bp after adapter trimming |
 | `read_len_median`, `read_len_cv`, `insert_len_median` | Read and insert lengths |
@@ -167,6 +168,7 @@ One row per run (`--format tsv`, the default, or `--format json` for JSON lines)
 | `amplicon_read_frac` | As `amplicon_frac` |
 | `dup_read_frac`, `kmer_shared_frac` | Exact duplicate reads; share of 21-mers seen in more than one distinct read |
 | `gc_mean`, `gc_sd`, `start_entropy` | Composition, and per-cycle base entropy over the first 30 cycles |
+| `interleaved_frac` | Share of adjacent read pairs that share a spot name (about 1 for an interleaved paired FASTQ) |
 
 `--rollup FILE` writes counts by verdict per study. `--keep FILE` writes the shotgun
 runs as `ncbi_accession` and `biosample` columns, sorted by BioSample, for pipelines
