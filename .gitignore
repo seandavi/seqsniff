@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+# Rust
+/target/
+# Local data and scratch
+/data/
+/scratch/
+*.fastq.gz
+*.fq.gz
+*.sra
+.DS_Store
