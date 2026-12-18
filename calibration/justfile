@@ -1,0 +1,12 @@
+# Calibration workspace tasks (run from calibration/)
+
+# lint, type-check and test
+check:
+    uv run ruff check .
+    uv run ruff format --check src tests
+    uv run pyright
+    uv run pytest -q
+
+# probe runs/studies from ENA and print features, e.g. `just probe SRR13536361`
+probe *ARGS:
+    uv run seqsniff-cal probe {{ARGS}}

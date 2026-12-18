@@ -4,10 +4,28 @@ Python workspace for building the labeled benchmark and tuning seqsniff's signal
 thresholds before the Rust implementation. See [AGENTS.md](../AGENTS.md) for the method
 as prototyped and the known blind spots.
 
+- `src/seqsniff_cal/`: the calibration package.
+  - `reads.py`: read sources (ENA range requests, local FASTQ, `fastq-dump`).
+  - `signals.py`: features computed from reads.
+  - `cli.py`: `seqsniff-cal probe`, which writes a features TSV.
+- `experiments/`: the lab notebook (see its README), one directory per experiment.
 - `prototype/probe_v0.py`: the 2026-12-10 probe. It fetches the first ~1.5 MB from ENA,
   then computes read-start diversity and primer hits.
 - `seed/2026-12-10_probe.tsv`: 2,813 runs with their ENA labels and probe features.
   Labels are unverified unless AGENTS.md says otherwise.
+
+## Usage
+
+```sh
+cd calibration
+just check                       # ruff, pyright, pytest
+just probe SRR13536361           # features for a run (or a study: PRJNA385350)
+just probe --fastq reads.fastq.gz
+```
+
+Remote fetches are polite: a fixed pool of workers (`-j`, default 4), a descriptive
+User-Agent, and exponential backoff. ENA refuses connections or answers 403 when
+clients go too fast. See E001.
 
 Columns in `seed/*.tsv`:
 

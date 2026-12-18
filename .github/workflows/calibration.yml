@@ -1,0 +1,21 @@
+name: calibration
+
+on:
+  push:
+    branches: [main]
+    paths: ["calibration/**", ".github/workflows/calibration.yml"]
+  pull_request:
+    paths: ["calibration/**", ".github/workflows/calibration.yml"]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: calibration
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: extractions/setup-just@v3
+      - run: uv sync --locked
+      - run: just check
