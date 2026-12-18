@@ -104,6 +104,7 @@ ADAPTERS = {
     "truseq_mid": "GAGCACACGTCT",
 }
 _ADAPTER_RE = re.compile("|".join(ADAPTERS.values()))
+ANCHOR_TAG_MIN = 0.01  # anchor_frac above which anchor-carrying reads count as amplicon reads
 MIN_INSERT = 30  # reads with a shorter insert before the adapter carry no information
 DIMER_INSERT = 15
 
@@ -218,6 +219,24 @@ def v1_features(reads: list[Read], rrna_ref: dict | None = None) -> dict[str, fl
     f["anchor_frac"] = round(a_cnt / m, 3)
     f["anchor_kmer"] = a_kmer
 
+    # Target/region, and per-read amplicon tags for `amplicon_read_frac` (below): a known
+    # primer at the start, or a 16S start within 5 bases of the run's most common start
+    # (if that start holds at least 1% of reads; scattered 16S reads in shotgun libraries
+    # don't cluster).
+    from .targets import read_start, region_features
+
+    starts = [read_start(x) for x in seqs]
+    reg = region_features(seqs, str(f["primer_best"]), starts)
+    f.update(reg)
+    tagged = [any(hits[k][i] >= 0 for k in hits) for i in range(m)]
+    es = str(reg.get("ecoli_start", ""))
+    if es and float(reg.get("ecoli_start_frac", 0)) >= 0.01:
+        strand, pos = es[0], int(es[1:])
+        tagged = [
+            t or (x is not None and x[0] == strand and abs(x[1] - pos) <= 5)
+            for t, x in zip(tagged, starts, strict=True)
+        ]
+
     # Whole-read redundancy: exact duplicates, then 21-mer reuse across distinct reads.
     uniq = set(seqs)
     f["dup_read_frac"] = round(1 - len(uniq) / m, 3)
@@ -244,8 +263,39 @@ def v1_features(reads: list[Read], rrna_ref: dict | None = None) -> dict[str, fl
 
         probe = [Read("", s[:RRNA_PREFIX], "") for s in seqs]
         for name, (ref, scale) in refs.items():
-            f[f"{name}_frac"] = round(sum(rrna_read_flags(probe, ref, scale)) / m, 3)
+            flags = rrna_read_flags(probe, ref, scale)
+            f[f"{name}_frac"] = round(sum(flags) / m, 3)
+            if name == "rrna_ssu":  # whole-read 16S/18S: amplicons with random-looking starts
+                tagged = [t or g for t, g in zip(tagged, flags, strict=True)]
+    # Reads carrying the run's anchor 12-mer near the start, if the anchor is common enough
+    # to be a shared amplicon start (catches markers with trimmed primers and no SSU hit,
+    # such as ITS; in shotgun runs the anchor holds ~0.2% of reads).
+    f["anchor_tandem"] = int(_is_tandem(a_kmer))  # e.g. human satellite (CATTC)n in host DNA
+    if float(f["anchor_frac"]) >= ANCHOR_TAG_MIN and not f["anchor_tandem"]:
+        tagged = [t or (a_kmer in x[:PRIMER_WINDOW]) for t, x in zip(tagged, seqs, strict=True)]
+    # Share of reads that look amplicon-derived; in a shotgun-like run, the mixed fraction.
+    f["amplicon_read_frac"] = round(sum(tagged) / m, 3)
+    # Best guess at the marker: named ITS/18S primers, else a 16S region from read starts,
+    # else plain 16S when most reads are SSU rRNA.
+    if f["primer_target"] and float(f["primer_best_frac"]) >= 0.05:
+        f["target_call"] = str(f["primer_target"])
+    elif f.get("region_16s") and float(f.get("ecoli_start_frac", 0)) >= 0.05:
+        region = str(f["region_16s"])
+        if "full-length" in region and int(f["read_len_median"]) > 1200:
+            region = "full-length"  # only long reads can span the whole gene
+        f["target_call"] = f"16S {region}"
+    elif float(f.get("rrna_ssu_frac", 0)) >= 0.5:
+        f["target_call"] = "16S"
+    else:
+        f["target_call"] = ""
     return f
+
+
+def _is_tandem(kmer: str, max_period: int = 6) -> bool:
+    """True if `kmer` is a tandem repeat with a period of at most `max_period`."""
+    return any(
+        all(kmer[i] == kmer[i + p] for i in range(len(kmer) - p)) for p in range(1, max_period + 1)
+    )
 
 
 def _low_complexity(s: str, k: int = 3) -> bool:

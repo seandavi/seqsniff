@@ -1,0 +1,41 @@
+donor_kind	true_frac	n	est_med	est_q05	est_q95
+16S V3-V4, primer kept	0.0	20	0.003	0.002	0.031
+16S V3-V4, primer kept	0.02	20	0.0225	0.017	0.041
+16S V3-V4, primer kept	0.05	20	0.052	0.046	0.06
+16S V3-V4, primer kept	0.1	20	0.1015	0.073	0.13
+16S V3-V4, primer kept	0.2	20	0.199	0.134	0.224
+16S V3-V4, primer kept	0.3	20	0.297	0.187	0.316
+16S V3-V4, primer kept	0.5	20	0.495	0.488	0.511
+16S V3-V4, primer kept	0.7	20	0.691	0.686	0.699
+16S V4, primer + spacer	0.0	20	0.003	0.002	0.031
+16S V4, primer + spacer	0.02	20	0.023	0.022	0.045
+16S V4, primer + spacer	0.05	20	0.053	0.052	0.076
+16S V4, primer + spacer	0.1	20	0.103	0.102	0.127
+16S V4, primer + spacer	0.2	20	0.203	0.202	0.226
+16S V4, primer + spacer	0.3	20	0.302	0.301	0.321
+16S V4, primer + spacer	0.5	20	0.502	0.5	0.518
+16S V4, primer + spacer	0.7	20	0.701	0.7	0.709
+16S V4, primer trimmed (EMP)	0.0	20	0.003	0.002	0.031
+16S V4, primer trimmed (EMP)	0.02	20	0.023	0.021	0.052
+16S V4, primer trimmed (EMP)	0.05	20	0.053	0.051	0.076
+16S V4, primer trimmed (EMP)	0.1	20	0.102	0.101	0.125
+16S V4, primer trimmed (EMP)	0.2	20	0.201	0.2	0.223
+16S V4, primer trimmed (EMP)	0.3	20	0.3	0.299	0.32
+16S V4, primer trimmed (EMP)	0.5	20	0.4975	0.496	0.513
+16S V4, primer trimmed (EMP)	0.7	20	0.696	0.693	0.704
+16S full-length (PacBio)	0.0	20	0.003	0.002	0.031
+16S full-length (PacBio)	0.02	20	0.023	0.022	0.052
+16S full-length (PacBio)	0.05	20	0.053	0.052	0.076
+16S full-length (PacBio)	0.1	20	0.103	0.102	0.127
+16S full-length (PacBio)	0.2	20	0.203	0.201	0.225
+16S full-length (PacBio)	0.3	20	0.302	0.301	0.321
+16S full-length (PacBio)	0.5	20	0.501	0.5	0.516
+16S full-length (PacBio)	0.7	20	0.7	0.699	0.708
+ITS1, primer trimmed	0.0	20	0.003	0.002	0.031
+ITS1, primer trimmed	0.02	20	0.023	0.019	0.03
+ITS1, primer trimmed	0.05	20	0.053	0.019	0.084
+ITS1, primer trimmed	0.1	20	0.102	0.018	0.132
+ITS1, primer trimmed	0.2	20	0.201	0.199	0.229
+ITS1, primer trimmed	0.3	20	0.3	0.299	0.323
+ITS1, primer trimmed	0.5	20	0.498	0.495	0.517
+ITS1, primer trimmed	0.7	20	0.695	0.693	0.707
