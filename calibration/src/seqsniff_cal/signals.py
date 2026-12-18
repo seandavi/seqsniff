@@ -214,7 +214,7 @@ def v1_features(reads: list[Read], rrna_ref: dict | None = None) -> dict[str, fl
     # Primer-free anchor: the most common 12-mer in read starts, counted once per read.
     anchor: Counter[str] = Counter()
     for s in seqs:
-        anchor.update(set(_kmers(s[:PRIMER_WINDOW], 12)))
+        anchor.update({k for k in _kmers(s[:PRIMER_WINDOW], 12) if "N" not in k})
     a_kmer, a_cnt = anchor.most_common(1)[0] if anchor else ("", 0)
     f["anchor_frac"] = round(a_cnt / m, 3)
     f["anchor_kmer"] = a_kmer
@@ -228,6 +228,17 @@ def v1_features(reads: list[Read], rrna_ref: dict | None = None) -> dict[str, fl
     starts = [read_start(x) for x in seqs]
     reg = region_features(seqs, str(f["primer_best"]), starts)
     f.update(reg)
+    # Strand of reads that land on 16S away from the run's most common start: ~0.5
+    # plus-strand for DNA; near 0 or 1 for stranded RNA libraries. Reads at the common
+    # start are excluded because amplicon reads all start on one strand.
+    es0 = str(reg.get("ecoli_start", ""))
+    mapped = [
+        x
+        for x in starts
+        if x is not None and not (es0 and x[0] == es0[0] and abs(x[1] - int(es0[1:])) <= 5)
+    ]
+    f["rrna_mapped_reads"] = len(mapped)
+    f["rrna_plus_frac"] = round(sum(x[0] == "+" for x in mapped) / len(mapped), 3) if mapped else -1
     tagged = [any(hits[k][i] >= 0 for k in hits) for i in range(m)]
     es = str(reg.get("ecoli_start", ""))
     if es and float(reg.get("ecoli_start_frac", 0)) >= 0.01:

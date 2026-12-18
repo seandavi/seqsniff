@@ -1,0 +1,8 @@
+split	study_accession	run_accession	assay	target	verdict	reason	platform
+train	PRJNA208535	SRR32535881	mixed	ITS1	amplicon	59% of reads look amplicon-derived	ILLUMINA
+heldout	PRJNA716119	SRR14039936	metatranscriptome	""	shotgun	random read starts; 1.5% amplicon-like reads	ILLUMINA
+heldout	PRJNA716119	SRR14039888	metatranscriptome	""	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA
+heldout	PRJNA716119	SRR14039563	metatranscriptome	""	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA
+heldout	PRJNA716119	SRR14039784	metatranscriptome	""	shotgun	random read starts; 0.8% amplicon-like reads	ILLUMINA
+heldout	PRJNA716119	SRR14039932	metatranscriptome	""	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA
+train	PRJNA932855	SRR23640965	amplicon	""	mixed	random read starts, but 38% of reads look amplicon-derived	ILLUMINA
