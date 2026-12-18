@@ -8,6 +8,18 @@ labeled `WGS`, shotgun metagenomes get labeled `AMPLICON`, a shotgun run can car
 amplicon reads, and an "extraction blank" can be nothing but adapter dimers. If you
 reuse public data at scale, you find these the hard way, after the compute is spent.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/abstract-dark.svg">
+  <img alt="seqsniff at a glance: input accessions or files; sample the first 3,000 reads with one ENA range request; per-read signals (primers, 16S start, SILVA rRNA sketch, start k-mer, LSU rRNA, strand, spike-ins); report a verdict with its reason and label checks. Benchmark: 166 of 171 held-out runs correct, 21 of 21 archive mislabels flagged." src="docs/figures/abstract-light.svg" width="100%">
+</picture>
+
+*Figure 1. seqsniff at a glance. It reads the first 3,000 reads of a run (one HTTP range
+request to ENA, `fastq-dump` from NCBI, or a local file), tags each read with
+amplicon, rRNA and control signals, and reports a verdict, the reason for it, and
+whether the archive's labels agree. Bottom row: results on the Methods-labeled
+benchmark ([benchmark/RESULTS.md](benchmark/RESULTS.md); PARTIE comparison in
+calibration E010).*
+
 `seqsniff` reads the first 3,000 reads of each run, from your local files or straight
 from ENA with one HTTP range request (no full download), and reports what the reads say
 the library is. It also says whether the archive's label agrees:
@@ -126,21 +138,66 @@ share to within about 0.3% (E003).
 ## How it decides
 
 Amplicon libraries begin at a primer, so their reads share their first bases and come
-from one gene; shotgun reads start anywhere. `seqsniff` first trims adapters, then tags
-each read as amplicon-derived if any of these hold:
+from one gene; shotgun reads start anywhere. `seqsniff` first trims adapters and drops
+reads with less than 30 bp of insert. It then tags each remaining read as
+**amplicon-derived** if any of these hold:
 
 - a known primer (16S, ITS, 18S) starts in its first 70 bases;
-- it starts where most reads start on E. coli 16S coordinates;
+- it starts within 5 bases of where most of the run's reads start on E. coli 16S
+  coordinates;
 - it is an SSU rRNA read, by an embedded k-mer sketch of SILVA;
-- it carries the run's most common start 12-mer.
+- it carries the run's most common start 12-mer (unless that is a tandem repeat).
 
-The amplicon share drives the amplicon and mixed calls. A second sketch of LSU rRNA,
-and the strand of the rRNA reads, flag RNA libraries. The method and every threshold
-were worked out in Python against the benchmark
-([calibration/experiments](calibration/experiments/), E001–E009;
-summary in [docs/manuscript-notes.md](docs/manuscript-notes.md)). The Rust port
-reproduces the calibration's features and verdicts on all 628 runs (`just parity`, and
-`cargo test`).
+The share of tagged reads is `amplicon_frac`. Together with LSU rRNA reads and the
+strand of the rRNA reads, it feeds a short ordered rule:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/decision-dark.svg">
+  <img alt="The v1 decision rule as six ordered checks: low-info, metatranscriptome by LSU rRNA, amplicon at 50% amplicon_frac, metatranscriptome by rRNA strand, mixed at 10%, otherwise shotgun." src="docs/figures/decision-light.svg" width="85%">
+</picture>
+
+*Figure 2. The v1 decision rule. The checks run in order, the first match gives the
+verdict, and the verdict's `reason` column names the check. Thresholds are in
+[thresholds.toml](thresholds.toml) (override with `--config`).*
+
+| # | Check | Threshold (`thresholds.toml`) | Verdict |
+|---|---|---|---|
+| 1 | Near-empty or adapter dimers | archive read count < 1,000, or < 100 reads sampled, or < 50% of reads with an insert ≥ 30 bp | `low-info` |
+| 2 | LSU-only rRNA reads | ≥ 2% | `metatranscriptome` |
+| 3 | `amplicon_frac` | ≥ 0.5 | `amplicon` |
+| 4 | rRNA reads on one strand (away from the common start) | `\|plus − 0.5\| × 2 ≥ 0.85`, ≥ 20 reads | `metatranscriptome` |
+| 5 | `amplicon_frac` | ≥ 0.1 | `mixed` |
+| 6 | Otherwise | | `shotgun` |
+
+*Table 1. The decision rule, with its thresholds.*
+
+**Why this order.**
+- LSU comes before the amplicon check: an RNA library can be half SSU rRNA and would
+  otherwise pass for an amplicon, while amplicon libraries have essentially no LSU-only
+  reads (calibration E002).
+- The strand check comes after the amplicon check, because amplicon reads all start on
+  one strand too.
+
+**How the thresholds were set.** We grid-searched the three main thresholds on the
+benchmark's train split (amplicon 0.4–0.8, mixed 0.04–0.15, LSU 0.01–0.05), took
+round values from the best region, and scored the held-out studies once (E005).
+
+**Why rules, not a trained model.** Six checks are easy to port and test, each verdict
+explains itself, and every benchmark error can be traced to a cause
+([benchmark/RESULTS.md](benchmark/RESULTS.md)). The output includes every feature, so a
+trained model can be fitted later if the rules fall short.
+
+**Flags beside the verdict.**
+- `label_flag`: the archive's `library_strategy` disagrees with the verdict.
+- `layout_flag`: PAIRED with only one mate deposited, SINGLE with two files, or read
+  length that contradicts the platform.
+- `control_flag`: mostly PhiX or synDNA, or the spike-in share.
+
+The method and every threshold were worked out in Python against the benchmark
+([calibration/experiments](calibration/experiments/), E001–E010; summary in
+[docs/manuscript-notes.md](docs/manuscript-notes.md)). The Rust port reproduces the
+calibration's features and verdicts on all 628 runs (`just parity`, and `cargo test`).
+To regenerate the figures, run `python3 docs/figures/make_figures.py`.
 
 ## Output
 
