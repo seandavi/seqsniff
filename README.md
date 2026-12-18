@@ -29,6 +29,10 @@ cargo install --git https://github.com/seandavi/seqsniff
 ```
 
 This needs a Rust toolchain (1.82 or later; install one with [rustup](https://rustup.rs)).
+Tagged [releases](https://github.com/seandavi/seqsniff/releases) will also carry
+prebuilt binaries (static Linux x86_64/aarch64, macOS arm64/x86_64) and an installer
+script, built by `dist` (`.github/workflows/release.yml`). You never need to wait for a
+release: `cargo install --git` always builds the latest code.
 The result is a single binary with its reference data built in, so it runs on HPC login
 nodes as is. Reading local `.sra` files, or `--source sra`, also needs `fastq-dump` from
 [sra-tools](https://github.com/ncbi/sra-tools) on `PATH`.
