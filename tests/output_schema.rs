@@ -12,6 +12,9 @@ fn output_columns_match_snapshot() {
 fn readme_documents_every_column() {
     let readme = std::fs::read_to_string("README.md").unwrap();
     for c in seqsniff::output::header() {
-        assert!(readme.contains(&format!("`{c}`")), "README.md does not document `{c}`");
+        assert!(
+            readme.contains(&format!("`{c}`")),
+            "README.md does not document `{c}`"
+        );
     }
 }
