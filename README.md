@@ -137,7 +137,8 @@ each read as amplicon-derived if any of these hold:
 The amplicon share drives the amplicon and mixed calls. A second sketch of LSU rRNA,
 and the strand of the rRNA reads, flag RNA libraries. The method and every threshold
 were worked out in Python against the benchmark
-([calibration/experiments](calibration/experiments/), E001–E005). The Rust port
+([calibration/experiments](calibration/experiments/), E001–E009;
+summary in [docs/manuscript-notes.md](docs/manuscript-notes.md)). The Rust port
 reproduces the calibration's features and verdicts on all 628 runs (`just parity`, and
 `cargo test`).
 

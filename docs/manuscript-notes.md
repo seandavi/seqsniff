@@ -1,0 +1,128 @@
+# Manuscript notes
+
+Working notes for the seqsniff paper: what was built, what was measured and where the
+numbers live. Every number below comes from a committed experiment
+(`calibration/experiments/eNNN_*/`) or from `benchmark/RESULTS.md`, and the experiment
+scripts regenerate them.
+
+## The problem
+
+Archive labels (`library_strategy`, `library_selection`, `library_layout`) are written
+by submitters and are often wrong. In this benchmark alone:
+
+- 15 runs of a study labeled WGS are 16S V4 amplicons (PRJNA1320699; Methods say MiSeq
+  2×250 V4);
+- six "WGS" vaginal NovaSeq runs carry 11–59% ITS amplicon reads (PRJNA208535);
+- extraction and elution blanks labeled WGS are 96% adapter dimers (PRJNA1074773);
+- a whole BGISEQ study is labeled PAIRED but only mate 2 was deposited (PRJNA758208,
+  12 runs);
+- 30 runs are labeled OTHER (no claim) and are amplicon or shotgun.
+
+## The method in one paragraph
+
+seqsniff reads the first 3,000 reads of a run, from one HTTP range request to ENA (or
+`fastq-dump` from NCBI, or local files). It trims adapters, then tags each read as
+amplicon-derived if any of these hold:
+
+- a known primer starts in its first 70 bases;
+- it starts where most reads start on E. coli 16S coordinates;
+- it is SSU rRNA, by an embedded SILVA k-mer sketch;
+- it carries the run's most common start 12-mer.
+
+The share of tagged reads (`amplicon_read_frac`) decides amplicon (≥ 0.5) vs mixed
+(≥ 0.1) vs shotgun. An LSU-only rRNA sketch and the strand of rRNA reads flag
+metatranscriptomes. Near-empty runs and adapter-dimer runs are low-info. The rules are
+six ordered checks with explicit thresholds (`thresholds.toml`), and every verdict
+carries its reason.
+
+## Benchmark (`benchmark/`)
+
+- **Size.** 628 runs from 30 studies, held out by study (9 studies, 171 runs).
+  Platforms: Illumina, Ion Torrent, 454, PacBio, ONT and BGISEQ.
+- **Labels.** Every label comes from the study's Methods, with a verbatim quote, or from
+  an inspection rule (mixed; low-info: archive read count < 1,000 or adapter dimers).
+- **How labels were made.** For each study we built an evidence dossier from:
+  - ENA run groups;
+  - PMC OA sentences that name the accession (cdsci-lake's PMC BioC corpus, 551
+    mention sentences for 36 of 59 candidate studies);
+  - Europe PMC full text.
+
+  A model (`claude-opus-5-5`) proposed run filters with quotes. Every quote is checked
+  verbatim against the dossier in CI, and an agent reviewed every proposal. Labels are
+  still pending a human spot-check: `rules.tsv` marks the medium-confidence rules.
+
+## Results
+
+| | Result | Source |
+|---|---|---|
+| Held-out verdicts | 166/171 correct. Per class: shotgun P 0.91 / R 1.00 (51 runs); amplicon 1.00 / 1.00 (90); metatranscriptome 1.00 / 0.67 (15); low-info 1.00 / 1.00 (15). All 5 errors are unstranded, rRNA-depleted metatranscriptomes | E005, RESULTS.md |
+| Train verdicts | 455/457 (one 59%-ITS mixed run called amplicon; one N-masked amplicon run called mixed) | E005 |
+| Label check | All 21 known `library_strategy` mislabels flagged | E005 |
+| Layout check | Catches the 12 PRJNA758208 PAIRED-with-one-mate runs; nothing else flagged | E007 |
+| Mixed fraction | In 800 in-silico mixtures (5 amplicon protocols × 20 shotgun backgrounds × 0–70%), the estimate is the true fraction + ~0.3% | E003 |
+| 16S region | Consistent with the Methods in 242/252 16S runs (V4, V3–V4, V1–V2, V1–V3, full-length; Illumina, Ion, 454, PacBio, ONT) | E004 |
+| rRNA sketch | SILVA SSU (3.9 MB) / LSU-minus-SSU (1.4 MB) at 1/16: 16S amplicons ≥ 0.82 SSU vs shotgun ≤ 0.027; metatranscriptome LSU median 0.26 vs shotgun 0.003 | E002 |
+| Sampling bias | Middle or tail of the run instead of the head: 0/180 verdicts change (90 runs, 29 studies, 6 platforms) | E006 |
+| ENA vs NCBI | Rust CLI on all 628 runs via ENA range reads: 628/628 verdicts match the NCBI-based fixture | E007 |
+| Controls | synDNA pools 0.91–0.97; spiked saliva 0.11–0.42; no held-out run of another study ≥ 1% synDNA. PhiX in amplicon runs (low-diversity spike-in) and blanks | E008 |
+| Host fraction | Not shipped. ≤ 5 MB sketch: held-out MAE 0.05–0.06 vs minimap2. CHM13 rDNA cross-hits microbial rRNA; host-depleted deposits keep human satellites | E009 |
+| Reproduction | The packaged reader reproduces the 2026-12-10 prototype exactly on 55/55 runs that still served FASTQ | E001 |
+| Rust vs Python | Identical features on all 628 runs (except tie order of `anchor_kmer`); identical verdicts (`cargo test`) | `just parity` |
+
+## Speed
+
+- **Remote (ENA).** 81 runs in 3 min 12 s at the default 4 concurrent requests, about
+  25 runs a minute. All 628 benchmark runs took about 30 minutes. Per request, ENA took
+  1–13 s (median 8.5 s in E001). On 2026-12-18 it at first refused many connections
+  and answered 403; later in the day all 628 runs fetched cleanly.
+- **Local.** About 0.2 s of CPU per run (628 cached runs in 14 s on 16 threads).
+- **Binary.** 12 MB, static (musl), with all references embedded.
+
+## Findings worth a paragraph
+
+- **Spacers.** N spacers before the primer (PRJNA911205's 515F with `NNNNN`) make
+  amplicons look like shotgun on read-start diversity (`uniq20_frac` ≈ 0.51). Searching
+  for primers over a 70-base window, and the SSU sketch, fix this. Prefix diversity
+  alone fails.
+- **Trimmed primers.** Many deposits (EMP V4) have primers removed, so reads start
+  after the primer. Primer hits are then 0, but read-start position on E. coli
+  coordinates (534 → V4) and the SSU sketch still identify them.
+- **Short inserts.** Nextera XT on low input (skin, synDNA) gives 30–77% adapter
+  read-through. Without trimming, the adapter becomes a shared "anchor" and the runs
+  look like amplicons.
+- **Strand.** In stranded RNA libraries, rRNA reads lie on one strand (0–6% plus);
+  DNA is balanced (≈ 50%). This is free once rRNA reads are placed.
+- **Metadata noise.** Some ERR runs report read counts that make paired data look
+  single-end (bases per spot ≈ read length), so layout checks need file counts and
+  read names, not just base counts.
+
+## Figures to make
+
+1. Feature space: `amplicon_read_frac` vs `rrna_lsu_frac`, colored by truth, held-out
+   marked (`benchmark/features.tsv`).
+2. E003: estimated vs true amplicon fraction, by donor protocol.
+3. E002: SSU and LSU fraction distributions by class.
+4. Confusion matrices, train and held-out (E005 `scores.md`).
+5. E006: head vs middle/tail feature deltas.
+6. 16S region calls on E. coli coordinates (E004).
+
+## Limits to state
+
+- Labels are model-proposed and agent-reviewed; a human spot-check is pending.
+- Studies without open-access Methods are under-represented.
+- Unstranded, rRNA-depleted metatranscriptomes look like DNA.
+- Unknown amplicon markers (no listed primer, no rRNA hit) get no target.
+- The synDNA reference is derived from pure-pool reads, not from the published
+  sequences.
+- No comparison with PARTIE or BMD-SRA yet.
+
+## Reproduce
+
+```sh
+cd calibration
+just check                                     # lint, types, tests, rule quotes
+uv run seqsniff-cal-benchmark build            # rules.tsv -> labels.tsv (ENA API)
+SEQSNIFF_CACHE=... uv run seqsniff-cal-benchmark probe   # features (NCBI fastq-dump)
+uv run python experiments/e005_decision/run.py # scores
+cd .. && just check && SEQSNIFF_CACHE=... just parity && just bench-remote
+```

@@ -25,6 +25,20 @@ curatedMetagenomicData (`seandavi/nextflow_telemetry`, add-study issues #504–#
   User-Agent. The analysis takes ~40 ms per run in Python. Local-file mode is CPU-bound.
 - **Out of scope:** taxonomic profiling (MetaPhlAn, SingleM) and general read QC (fastp).
 
+## State (2026-12-18)
+
+M0 and M1 are done: `calibration/` holds the benchmark tooling and experiments
+E001–E009, and the Rust tool (`src/`) and Python bindings (`python/`) reproduce the
+calibration exactly. `docs/manuscript-notes.md` collects the results.
+- **Reads for calibration.** Use NCBI (`--source sra`, `fastq-dump`) with
+  `$SEQSNIFF_CACHE` set; the benchmark cache is about 1.5 GB.
+- **ENA.** ENA throttles unpredictably (403, refused connections).
+- **Mid-file slices.** `fastq-dump -N/-X` reads slices from the middle of a run cheaply
+  (E006).
+- **Label evidence.** It comes from cdsci-lake's PMC OA tables
+  (`calibration/scripts/lake_pmc_evidence.py`) plus Europe PMC. The labels still need
+  a human spot-check.
+
 ## Method as prototyped (`calibration/prototype/probe_v0.py`)
 
 - Fetch the first ~1.5 MB of the run's first `fastq_ftp` file from ENA with a `Range`
