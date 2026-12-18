@@ -28,7 +28,7 @@ if out.exists():  # resume: keep successful rows, re-probe the rest
     todo = [r for r in todo if r not in set(done["run_accession"])]
 if todo:
     tmp = HERE / "reprobe.partial.tsv"
-    cli(["probe", *todo, "-j", "3", "-o", str(tmp)])
+    cli(["probe", *todo, "--features", "v0", "-j", "3", "-o", str(tmp)])
     done = pl.concat(
         [done, pl.read_csv(tmp, separator="\t", infer_schema_length=None)], how="diagonal_relaxed"
     )
