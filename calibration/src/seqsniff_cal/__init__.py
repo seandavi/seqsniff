@@ -1,0 +1,1 @@
+"""Calibration workspace for seqsniff."""

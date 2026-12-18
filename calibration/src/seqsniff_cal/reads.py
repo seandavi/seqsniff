@@ -1,0 +1,166 @@
+"""Read sources: ENA HTTP range requests, local FASTQ(.gz), and fastq-dump.
+
+Every source returns a list of `Read`s, at most `n` of them, complete records only.
+"""
+
+from __future__ import annotations
+
+import gzip
+import http.client
+import json
+import random
+import shutil
+import subprocess
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import zlib
+from collections.abc import Iterable
+from pathlib import Path
+from typing import NamedTuple
+
+USER_AGENT = "seqsniff-calibration/0.1 (+https://github.com/seandavi/seqsniff)"
+DEFAULT_BYTES = 1_500_000
+DEFAULT_READS = 3000
+ENA_FIELDS = [
+    "run_accession",
+    "study_accession",
+    "sample_accession",
+    "library_strategy",
+    "library_selection",
+    "library_source",
+    "instrument_platform",
+    "instrument_model",
+    "library_layout",
+    "scientific_name",
+    "sample_alias",
+    "read_count",
+    "base_count",
+    "fastq_ftp",
+]
+
+
+class Read(NamedTuple):
+    name: str
+    seq: str
+    qual: str
+
+
+def parse_fastq(lines: Iterable[str], n: int = DEFAULT_READS) -> list[Read]:
+    """Parse up to `n` complete 4-line records; a truncated trailing record is dropped."""
+    out: list[Read] = []
+    it = iter(lines)
+    for head in it:
+        if len(out) >= n:
+            break
+        rec = [head, next(it, None), next(it, None), next(it, None)]
+        if any(x is None for x in rec):
+            break
+        h, s, _, q = (x.rstrip("\r\n") for x in rec)  # type: ignore[union-attr]
+        if not h.startswith("@") or len(s) != len(q):
+            break  # truncated or malformed: stop rather than guess
+        out.append(Read(h[1:], s, q))
+    return out
+
+
+def gunzip_partial(raw: bytes) -> str:
+    """Decompress as much of a (possibly truncated, possibly multi-member) gzip as we can."""
+    out: list[bytes] = []
+    while raw:
+        d = zlib.decompressobj(31)
+        try:
+            out.append(d.decompress(raw))
+        except zlib.error:
+            break
+        raw = d.unused_data
+    return b"".join(out).decode(errors="ignore")
+
+
+def _complete_lines(text: str) -> list[str]:
+    lines = text.split("\n")
+    return lines[:-1]  # last element is partial (or empty after a final newline)
+
+
+def http_get(
+    url: str,
+    headers: dict[str, str] | None = None,
+    tries: int = 6,
+    timeout: float = 120,
+) -> bytes:
+    """GET with a real User-Agent and exponential backoff.
+
+    Retries refused/reset connections, timeouts, 403 (ENA's throttle answer), 429 and 5xx.
+    A body cut short (`http.client.IncompleteRead`) is raised immediately so the caller
+    can keep the partial bytes (see `range_get`).
+    """
+    hdrs = {"User-Agent": USER_AGENT, **(headers or {})}
+    for attempt in range(tries):
+        last = attempt == tries - 1
+        try:
+            req = urllib.request.Request(url, headers=hdrs)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code not in (403, 429, 500, 502, 503, 504) or last:
+                raise
+        except http.client.IncompleteRead:
+            raise
+        except (urllib.error.URLError, http.client.HTTPException, TimeoutError, ConnectionError):
+            if last:
+                raise
+        time.sleep(min(60, 2**attempt) * (0.5 + random.random()))
+    raise AssertionError("unreachable")
+
+
+def range_get(url: str, nbytes: int, tries: int = 6) -> bytes:
+    """First `nbytes` of `url`, resuming with a new Range request when a body is cut short."""
+    buf = bytearray()
+    for _ in range(tries):
+        try:
+            buf += http_get(url, {"Range": f"bytes={len(buf)}-{nbytes - 1}"})
+            return bytes(buf)
+        except http.client.IncompleteRead as e:
+            buf += e.partial
+    raise ConnectionError(f"{url}: body cut short {tries} times ({len(buf)} bytes kept)")
+
+
+def ena_head(fastq_ftp: str, n: int = DEFAULT_READS, nbytes: int = DEFAULT_BYTES) -> list[Read]:
+    """First reads of an ENA fastq file, via an HTTP range request for the first `nbytes`."""
+    url = fastq_ftp if "://" in fastq_ftp else "https://" + fastq_ftp
+    raw = range_get(url, nbytes)
+    if not raw.startswith(b"\x1f\x8b"):  # ENA sometimes serves an HTML index instead
+        raise ValueError(f"not gzip: {raw[:40]!r}")
+    return parse_fastq(_complete_lines(gunzip_partial(raw)), n)
+
+
+def local_fastq(path: str | Path, n: int = DEFAULT_READS) -> list[Read]:
+    p = Path(path)
+    opener = gzip.open if p.suffix == ".gz" else open
+    with opener(p, "rt", errors="ignore") as fh:  # type: ignore[operator]
+        return parse_fastq(fh, n)
+
+
+def fastq_dump(accession_or_path: str, n: int = DEFAULT_READS) -> list[Read]:
+    """First `n` spots of read 1 via `fastq-dump -X n -Z`; needs sra-tools on PATH."""
+    exe = shutil.which("fastq-dump")
+    if exe is None:
+        raise FileNotFoundError("fastq-dump is not on PATH")
+    out = subprocess.run(
+        [exe, "-X", str(n), "-Z", accession_or_path], capture_output=True, text=True, check=True
+    ).stdout
+    return parse_fastq(out.splitlines(), n)
+
+
+def ena_filereport(accession: str) -> list[dict[str, str]]:
+    """ENA run metadata for a run, sample or study accession (one dict per run)."""
+    q = urllib.parse.urlencode(
+        {
+            "accession": accession,
+            "result": "read_run",
+            "fields": ",".join(ENA_FIELDS),
+            "format": "json",
+        }
+    )
+    body = http_get(f"https://www.ebi.ac.uk/ena/portal/api/filereport?{q}")
+    return json.loads(body) if body.strip() else []
