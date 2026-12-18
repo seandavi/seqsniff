@@ -10,6 +10,7 @@ import math
 import re
 import statistics
 from collections import Counter
+from pathlib import Path
 
 from .reads import Read
 
@@ -95,57 +96,118 @@ PRIMERS = {
 _PRIMER_V1 = {k: re.compile("".join(IUPAC[c] for c in v[0])) for k, v in PRIMERS.items()}
 PRIMER_WINDOW = 70  # bases searched at the read start (454/Ion keys, barcodes, spacers)
 
-# Adapter cores searched anywhere in the read. TruSeq omits the leading A: the read-through
-# after an A-tailed insert begins GATCGGAAGAGC.
-ADAPTERS = {"nextera": "CTGTCTCTTATACACATCT", "truseq": "GATCGGAAGAGC"}
+# Adapter cores searched anywhere in the read. TruSeq read-through is often missing its
+# first bases (A-tailing, or the start of the read clipped), so two cores are used.
+ADAPTERS = {
+    "nextera": "CTGTCTCTTATAC",
+    "truseq": "GATCGGAAGAGC",
+    "truseq_mid": "GAGCACACGTCT",
+}
+_ADAPTER_RE = re.compile("|".join(ADAPTERS.values()))
+MIN_INSERT = 30  # reads with a shorter insert before the adapter carry no information
+DIMER_INSERT = 15
 
 
 def _kmers(s: str, k: int):
     return (s[i : i + k] for i in range(len(s) - k + 1))
 
 
-def primer_hits(reads: list[Read], window: int = PRIMER_WINDOW) -> dict[str, list[int]]:
+def adapter_position(seq: str) -> int:
+    """Start of the first adapter core in `seq`, or -1."""
+    m = _ADAPTER_RE.search(seq)
+    if not m:
+        return -1
+    # A TruSeq mid-core hit sits 7 bases into the adapter (AGATCGGAAGAGCACACGTCT...).
+    return max(0, m.start() - 7) if m.group() == ADAPTERS["truseq_mid"] else m.start()
+
+
+def primer_hits(seqs: list[str], window: int = PRIMER_WINDOW) -> dict[str, list[int]]:
     """Per primer: the start offset of the first match in each read (-1 if none)."""
     out = {}
     for name, rx in _PRIMER_V1.items():
         offs = []
-        for r in reads:
-            m = rx.search(r.seq, 0, window)
+        for s in seqs:
+            m = rx.search(s, 0, window)
             offs.append(m.start() if m else -1)
         out[name] = offs
     return out
 
 
-def v1_features(reads: list[Read]) -> dict[str, float | int | str]:
-    """Run-level features; see calibration/README.md for definitions."""
+REFERENCE_DIR = Path(__file__).resolve().parents[3] / "reference"
+RRNA_PREFIX = 300  # long reads: the first 300 bases decide, as in E002
+_RRNA_REFS: dict | None = None
+
+
+def default_rrna_refs() -> dict:
+    """{feature name: (sorted hashes, scale)} for the embedded SILVA sketches (E002)."""
+    global _RRNA_REFS
+    if _RRNA_REFS is None:
+        from .rrna import load_reference
+
+        files = {
+            "rrna_ssu": "silva138.2_ssu_k21_s16_m5.u64",
+            "rrna_lsu": "silva138.2_lsuonly_k21_s16_m5.u64",
+        }
+        _RRNA_REFS = {
+            k: (load_reference(REFERENCE_DIR / v), 16)
+            for k, v in files.items()
+            if (REFERENCE_DIR / v).exists()
+        }
+    return _RRNA_REFS
+
+
+def v1_features(reads: list[Read], rrna_ref: dict | None = None) -> dict[str, float | int | str]:
+    """Run-level features; see calibration/README.md for definitions.
+
+    Reads are first trimmed at the first adapter core; reads whose insert is shorter
+    than MIN_INSERT are counted (adapter_frac, dimer_frac, informative_frac) and then
+    dropped, so short-insert libraries don't look like amplicons.
+    """
     n = len(reads)
     if n == 0:
-        return {"reads_sampled": 0}
-    seqs = [r.seq.upper() for r in reads]
+        return {"reads_sampled": 0, "informative_reads": 0}
+    raw = [r.seq.upper() for r in reads]
     f: dict[str, float | int | str] = {"reads_sampled": n}
-    lens = sorted(len(s) for s in seqs)
-    f["read_len_median"] = lens[n // 2]
-    f["read_len_cv"] = round(statistics.pstdev(lens) / max(1, statistics.mean(lens)), 3)
+    raw_lens = sorted(len(s) for s in raw)
+    f["read_len_median"] = raw_lens[n // 2]
+    f["read_len_cv"] = round(statistics.pstdev(raw_lens) / max(1, statistics.mean(raw_lens)), 3)
 
-    # Read-start diversity (v0).
+    ad = [adapter_position(s) for s in raw]
+    f["adapter_frac"] = round(sum(p >= 0 for p in ad) / n, 3)
+    f["dimer_frac"] = round(sum(0 <= p < DIMER_INSERT for p in ad) / n, 3)
+    seqs = [s[:p] if p >= 0 else s for s, p in zip(raw, ad, strict=True)]
+    seqs = [s for s in seqs if len(s) >= MIN_INSERT]
+    m = len(seqs)
+    f["informative_reads"] = m
+    f["informative_frac"] = round(m / n, 3)
+    f["polyg_frac"] = round(sum("G" * 20 in s for s in raw) / n, 3)
+    f["n_base_frac"] = round(sum(s.count("N") for s in raw) / max(1, sum(raw_lens)), 4)
+    f["low_complexity_frac"] = round(sum(_low_complexity(s) for s in raw) / n, 3)
+    f["qual_alphabet"] = len(set("".join(r.qual for r in reads[:500])))
+    if m == 0:
+        return f
+    lens = sorted(len(s) for s in seqs)
+    f["insert_len_median"] = lens[m // 2]
+
+    # Read-start diversity (v0 definitions, on informative reads).
     pre = Counter(s[:20] for s in seqs)
-    f["top10_prefix_frac"] = round(sum(c for _, c in pre.most_common(10)) / n, 3)
-    f["uniq20_frac"] = round(len(pre) / n, 3)
+    f["top10_prefix_frac"] = round(sum(c for _, c in pre.most_common(10)) / m, 3)
+    f["uniq20_frac"] = round(len(pre) / m, 3)
 
     # Primers anywhere in the first PRIMER_WINDOW bases: best primer, its fraction, and
     # the share of reads that start with any known primer (the amplicon read fraction).
-    hits = primer_hits(reads)
-    fr = {k: sum(o >= 0 for o in v) / n for k, v in hits.items()}
+    hits = primer_hits(seqs)
+    fr = {k: sum(o >= 0 for o in v) / m for k, v in hits.items()}
     best = max(fr, key=lambda k: fr[k])
     f["primer_best"] = best if fr[best] > 0 else ""
     f["primer_best_frac"] = round(fr[best], 3)
     offs = [o for o in hits[best] if o >= 0]
     f["primer_best_offset"] = statistics.median(offs) if offs else -1
-    any_hit = [any(hits[k][i] >= 0 for k in hits) for i in range(n)]
-    f["primer_any_frac"] = round(sum(any_hit) / n, 3)
+    f["primer_any_frac"] = round(sum(any(hits[k][i] >= 0 for k in hits) for i in range(m)) / m, 3)
     for tgt in ("16S", "ITS", "18S"):
+        names = [k for k in hits if PRIMERS[k][1] == tgt]
         f[f"primer_{tgt}_frac"] = round(
-            sum(any(hits[k][i] >= 0 for k in hits if PRIMERS[k][1] == tgt) for i in range(n)) / n, 3
+            sum(any(hits[k][i] >= 0 for k in names) for i in range(m)) / m, 3
         )
 
     # Primer-free anchor: the most common 12-mer in read starts, counted once per read.
@@ -153,35 +215,20 @@ def v1_features(reads: list[Read]) -> dict[str, float | int | str]:
     for s in seqs:
         anchor.update(set(_kmers(s[:PRIMER_WINDOW], 12)))
     a_kmer, a_cnt = anchor.most_common(1)[0] if anchor else ("", 0)
-    f["anchor_frac"] = round(a_cnt / n, 3)
+    f["anchor_frac"] = round(a_cnt / m, 3)
     f["anchor_kmer"] = a_kmer
 
     # Whole-read redundancy: exact duplicates, then 21-mer reuse across distinct reads.
     uniq = set(seqs)
-    f["dup_read_frac"] = round(1 - len(uniq) / n, 3)
+    f["dup_read_frac"] = round(1 - len(uniq) / m, 3)
     km: Counter[str] = Counter()
     for s in uniq:
         km.update(set(_kmers(s, 21)))
     tot = sum(km.values())
     f["kmer_shared_frac"] = round(sum(c for c in km.values() if c > 1) / tot, 3) if tot else 0.0
 
-    # Adapters: reads containing an adapter, and those where it starts in the first 10 bases
-    # (adapter dimers: no insert).
-    ad_pos = []
-    for s in seqs:
-        p = min((i for a in ADAPTERS.values() if (i := s.find(a[:12])) >= 0), default=-1)
-        ad_pos.append(p)
-    f["adapter_frac"] = round(sum(p >= 0 for p in ad_pos) / n, 3)
-    f["dimer_frac"] = round(sum(0 <= p < 10 for p in ad_pos) / n, 3)
-
-    # Low information: poly-G (two-color no-signal), N bases, low complexity.
-    f["polyg_frac"] = round(sum("G" * 20 in s for s in seqs) / n, 3)
-    tot_b = sum(lens)
-    f["n_base_frac"] = round(sum(s.count("N") for s in seqs) / max(1, tot_b), 4)
-    f["low_complexity_frac"] = round(sum(_low_complexity(s) for s in seqs) / n, 3)
-
     # Base composition and per-cycle entropy over the first 30 cycles.
-    gc = [(s.count("G") + s.count("C")) / max(1, len(s)) for s in seqs]
+    gc = [(s.count("G") + s.count("C")) / len(s) for s in seqs]
     f["gc_mean"] = round(statistics.mean(gc), 3)
     f["gc_sd"] = round(statistics.pstdev(gc), 3)
     ent = []
@@ -191,8 +238,13 @@ def v1_features(reads: list[Read]) -> dict[str, float | int | str]:
         ent.append(-sum(c / t * math.log2(c / t) for c in col.values()) if t else 0.0)
     f["start_entropy"] = round(statistics.mean(ent), 3)
 
-    # Quality alphabet: binned (NovaSeq ~4 values) vs full-range qualities.
-    f["qual_alphabet"] = len(set("".join(r.qual for r in reads[:500])))
+    refs = default_rrna_refs() if rrna_ref is None else rrna_ref
+    if refs:
+        from .rrna import rrna_read_flags
+
+        probe = [Read("", s[:RRNA_PREFIX], "") for s in seqs]
+        for name, (ref, scale) in refs.items():
+            f[f"{name}_frac"] = round(sum(rrna_read_flags(probe, ref, scale)) / m, 3)
     return f
 
 

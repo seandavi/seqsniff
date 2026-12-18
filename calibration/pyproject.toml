@@ -3,7 +3,10 @@ name = "seqsniff-cal"
 version = "0.1.0"
 description = "Calibration workspace for seqsniff: benchmark building and signal tuning"
 requires-python = ">=3.12"
-dependencies = ["polars>=1.0"]
+dependencies = [
+    "numpy>=2.5.5",
+    "polars>=1.0",
+]
 
 [project.scripts]
 seqsniff-cal = "seqsniff_cal.cli:main"
