@@ -1,0 +1,27 @@
+[package]
+name = "seqsniff"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+description = "What is this sequencing library, really? Reads a few thousand reads per run and says shotgun, amplicon, mixed, metatranscriptome or low-info."
+license = "MIT"
+repository = "https://github.com/seandavi/seqsniff"
+readme = "README.md"
+keywords = ["bioinformatics", "sequencing", "metagenomics", "amplicon", "sra"]
+categories = ["command-line-utilities", "science"]
+include = ["src/**", "reference/*.u64", "reference/ecoli_16S.fa", "reference/README.md", "thresholds.toml", "README.md", "LICENSE"]
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+flate2 = "1"
+rayon = "1"
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls", "json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
