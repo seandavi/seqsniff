@@ -128,3 +128,34 @@ mod tests {
         assert_eq!(splitmix64(1), 0x5692161d100b05e5); // the Python implementation gives the same
     }
 }
+
+/// Known controls (calibration E008): exact canonical 21-mers of PhiX174 and of the
+/// synDNA spike-ins (Zaramela et al. 2022), sorted.
+pub mod controls {
+    use super::canonical_kmers;
+    use std::sync::OnceLock;
+
+    static PHIX_BYTES: &[u8] = include_bytes!("../reference/phix174_k21.u64");
+    static SYNDNA_BYTES: &[u8] = include_bytes!("../reference/syndna_k21_derived.u64");
+    pub const MIN_HITS: usize = 5;
+
+    pub fn phix() -> &'static [u64] {
+        static R: OnceLock<Vec<u64>> = OnceLock::new();
+        R.get_or_init(|| super::to_u64s(PHIX_BYTES))
+    }
+
+    pub fn syndna() -> &'static [u64] {
+        static R: OnceLock<Vec<u64>> = OnceLock::new();
+        R.get_or_init(|| super::to_u64s(SYNDNA_BYTES))
+    }
+
+    /// At least MIN_HITS of the read's canonical 21-mers are in `set`.
+    pub fn is_control(seq: &[u8], set: &[u64]) -> bool {
+        canonical_kmers(seq)
+            .iter()
+            .filter(|k| set.binary_search(k).is_ok())
+            .take(MIN_HITS)
+            .count()
+            >= MIN_HITS
+    }
+}

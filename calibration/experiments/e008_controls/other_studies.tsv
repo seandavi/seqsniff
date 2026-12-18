@@ -1,0 +1,3 @@
+split	runs	syndna_ge_1pct	syndna_max	phix_ge_1pct	phix_max
+heldout	171	0	0.002	28	0.07
+train	424	0	0.0	24	1.0

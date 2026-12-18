@@ -91,10 +91,19 @@ fn main() -> Result<()> {
     let remote_pool = rayon::ThreadPoolBuilder::new()
         .num_threads(cli.jobs.max(1))
         .build()?;
+    let done = std::sync::atomic::AtomicUsize::new(0);
+    let total = inputs.len();
     let records: Vec<_> = remote_pool.install(|| {
         inputs
             .par_iter()
-            .map(|i| probe(i, &opts, &client))
+            .map(|i| {
+                let r = probe(i, &opts, &client);
+                let k = done.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1;
+                if total >= 20 && (k % 50 == 0 || k == total) {
+                    eprintln!("seqsniff: {k}/{total} runs");
+                }
+                r
+            })
             .collect()
     });
 
