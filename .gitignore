@@ -13,3 +13,6 @@ __pycache__/
 *.fq.gz
 *.sra
 .DS_Store
+/python/target/
+/python/.venv/
+*.so
