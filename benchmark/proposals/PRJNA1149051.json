@@ -1,0 +1,1 @@
+{"study": "PRJNA1149051", "rules": [], "unresolved": "The dossier has no paper or Methods text: no PMC OA paper mentions the accession and no papers are listed. ENA lists all 77 runs as WGS/RANDOM on MinION, which suggests nanopore shotgun, but no Methods quote confirms the library type. That leaves the runs unlabeled for now."}

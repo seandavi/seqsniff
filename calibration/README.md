@@ -8,6 +8,7 @@ as prototyped and the known blind spots.
   - `reads.py`: read sources (ENA range requests, local FASTQ, `fastq-dump`).
   - `signals.py`: features computed from reads.
   - `cli.py`: `seqsniff-cal probe`, which writes a features TSV.
+  - `evidence.py`, `benchmark.py`, `prefetch.py`: building the labeled benchmark.
 - `experiments/`: the lab notebook (see its README), one directory per experiment.
 - `prototype/probe_v0.py`: the 2026-12-10 probe. It fetches the first ~1.5 MB from ENA,
   then computes read-start diversity and primer hits.
@@ -22,6 +23,13 @@ just check                       # ruff, pyright, pytest
 just probe SRR13536361           # features for a run (or a study: PRJNA385350)
 just probe --fastq reads.fastq.gz
 ```
+
+Reads can also come from NCBI: `--source sra` calls `fastq-dump` (sra-tools on PATH)
+for read 1 of the first 3,000 spots. If `$SEQSNIFF_CACHE` is set, read prefixes are
+cached there (never committed), so signals can be recomputed offline.
+
+The benchmark (`../benchmark/`, see its README) is built with `seqsniff-cal-evidence`,
+`scripts/propose_labels.py`, and `seqsniff-cal-benchmark build|probe|check`.
 
 Remote fetches are polite: a fixed pool of workers (`-j`, default 4), a descriptive
 User-Agent, and exponential backoff. ENA refuses connections or answers 403 when

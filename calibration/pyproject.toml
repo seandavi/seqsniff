@@ -7,6 +7,9 @@ dependencies = ["polars>=1.0"]
 
 [project.scripts]
 seqsniff-cal = "seqsniff_cal.cli:main"
+seqsniff-cal-evidence = "seqsniff_cal.evidence:main"
+seqsniff-cal-benchmark = "seqsniff_cal.benchmark:main"
+seqsniff-cal-prefetch = "seqsniff_cal.prefetch:main"
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.6", "pyright>=1.1.380"]

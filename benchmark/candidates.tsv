@@ -1,0 +1,60 @@
+study	primary_doi	why
+PRJNA911205	10.1038/s41467-023-41421-4	seed; WGS NovaSeq + 16S V4 MiSeq, verified
+PRJNA385350	10.1038/s41598-018-22660-8	seed; 16S V1-V3 MiSeq + Nextera XT HiSeq, verified
+PRJNA1118035	10.1186/s40168-025-02063-4	seed; Nextera XT shotgun labeled PCR, low-biomass skin
+PRJNA870099	10.1128/msystems.00447-22	seed; Nextera XT shotgun, synDNA and mock runs
+PRJNA208535		seed; vaginal 16S, NovaSeq runs with ITS reads
+PRJNA1074773	10.1128/spectrum.02806-24	seed; blanks with adapter dimers
+PRJEB37249	10.1038/s41591-022-01688-4 10.1038/s41586-021-04177-9	seed; MetaCardis Ion Torrent shotgun
+PRJEB38742	10.1038/s41591-022-01688-4 10.1038/s41586-021-04177-9	seed; MetaCardis Ion Torrent shotgun
+PRJEB23147		mislabel candidate: titled 16S, labeled WGS
+PRJEB50286		mislabel candidate: titled 16S, labeled WGS
+PRJEB100865		titled metagenomics and 16S, all WGS
+PRJNA1320699		mislabel candidate: titled 16S, labeled WGS
+PRJNA1508086		titled 16S and metagenomic, labeled WGS
+PRJNA1105425		titled 16S and shotgun, both labels
+PRJNA1162754		mislabel candidate: titled 16S, labeled RNA-Seq
+PRJNA1144169		mislabel candidate: titled 16S, labeled RNA-Seq
+PRJNA1283944		mislabel candidate: titled 16S, labeled RNA-Seq
+PRJNA972353		mislabel candidate: titled 16S, labeled RNA-Seq
+PRJEB11419	10.1128/mSystems.00031-18	American Gut: mostly 16S V4, some shotgun
+PRJNA398089	10.1038/s41586-019-1237-9	IBDMDB/HMP2: MGX, MTX, 16S
+PRJEB6070	10.15252/msb.20145645	Zeller 2014 CRC shotgun HiSeq
+PRJEB10878	10.1136/gutjnl-2015-309800	Feng 2015 CRC shotgun
+PRJNA432850		454 amplicon
+PRJNA239421		454 amplicon
+PRJNA482456		454 amplicon
+PRJNA294244		454 amplicon
+PRJNA171256		454 amplicon
+PRJNA819838		Ion Torrent amplicon
+PRJNA680597		Ion Torrent amplicon
+PRJNA738387		Ion Torrent amplicon
+PRJNA669258		Ion Torrent amplicon
+PRJNA1027760		PacBio amplicon
+PRJNA903474		PacBio amplicon
+PRJNA894329		PacBio amplicon
+PRJNA836176		PacBio amplicon
+PRJNA1283282		ONT amplicon, ITS
+PRJNA1199060		ONT amplicon
+PRJNA1082425		ONT amplicon
+PRJNA820119		ONT shotgun
+PRJNA788958		ONT shotgun
+PRJNA1149051		ONT shotgun
+PRJNA1058700		BGISEQ shotgun
+PRJEB22973		BGISEQ shotgun
+PRJNA758208		BGISEQ shotgun
+PRJNA1139229		DNBSEQ shotgun
+PRJEB43044		DNBSEQ shotgun
+PRJNA1101587		DNBSEQ shotgun
+PRJNA396964		metatranscriptome
+PRJNA642723		metatranscriptome
+PRJNA716119		metatranscriptome
+PRJNA699963		metatranscriptome
+PRJNA955917		metatranscriptome
+PRJNA608629		ITS amplicon
+PRJNA745275		ITS amplicon
+PRJNA395230		ITS amplicon
+PRJNA932855		ITS amplicon
+PRJNA1046438		strategy OTHER: lifespan gut microbiota
+PRJNA1131598		strategy OTHER: obese young adults
+PRJEB84376		strategy OTHER: infant gut virome, phage enrichment

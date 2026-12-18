@@ -6,7 +6,16 @@ check:
     uv run ruff format --check src tests
     uv run pyright
     uv run pytest -q
+    uv run seqsniff-cal-benchmark check
 
 # probe runs/studies from ENA and print features, e.g. `just probe SRR13536361`
 probe *ARGS:
     uv run seqsniff-cal probe {{ARGS}}
+
+# expand benchmark/rules.tsv into labels.tsv (needs ENA's portal API)
+bench-build:
+    uv run seqsniff-cal-benchmark build
+
+# features for every benchmark run; reads from NCBI via fastq-dump, cached in $SEQSNIFF_CACHE
+bench-probe *ARGS:
+    uv run seqsniff-cal-benchmark probe {{ARGS}}

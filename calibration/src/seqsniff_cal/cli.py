@@ -1,8 +1,8 @@
 """seqsniff-cal: probe runs and write a features TSV.
 
 seqsniff-cal probe SRR13536361 PRJNA385350 -o features.tsv
+seqsniff-cal probe --source sra SRR13536361      (NCBI via fastq-dump instead of ENA)
 seqsniff-cal probe --fastq a.fastq.gz b.fastq.gz
-seqsniff-cal probe --sra SRR123 (needs fastq-dump)
 """
 
 from __future__ import annotations
@@ -11,36 +11,51 @@ import argparse
 import concurrent.futures as cf
 import sys
 import time
+from collections.abc import Callable
 
 import polars as pl
 
 from . import reads as R
-from .signals import v0_features
+from .signals import v0_features, v1_features
+
+FEATURES: dict[str, Callable[[list[R.Read]], dict]] = {"v0": v0_features, "v1": v1_features}
 
 
-def _probe_remote(meta: dict[str, str], n: int, nbytes: int) -> dict:
+def probe_run(meta: dict[str, str], source: str, fset: str, n: int, nbytes: int) -> dict:
+    """Features for one run described by ENA metadata; errors are reported, not raised."""
     row: dict = dict(meta)
-    url = (meta.get("fastq_ftp") or "").split(";")[0]
-    if not url:
-        return row | {"probe_error": "no fastq_ftp"}
     t = time.monotonic()
     try:
-        rs = R.ena_head(url, n, nbytes)
+        if source == "sra":
+            rs = R.fastq_dump(meta["run_accession"], n)
+        else:
+            url = (meta.get("fastq_ftp") or "").split(";")[0]
+            if not url:
+                return row | {"probe_error": "no fastq_ftp"}
+            rs = R.ena_head(url, n, nbytes)
     except Exception as e:  # noqa: BLE001 - report and continue with other runs
-        return row | {"probe_error": f"{type(e).__name__}: {e}"[:120]}
-    return row | v0_features(rs) | {"fetch_s": round(time.monotonic() - t, 2)}
+        return row | {"probe_error": f"{type(e).__name__}: {e}"[:160]}
+    return row | FEATURES[fset](rs) | {"fetch_s": round(time.monotonic() - t, 2)}
+
+
+def probe_many(
+    metas: list[dict[str, str]],
+    source: str = "ena",
+    fset: str = "v1",
+    n: int = R.DEFAULT_READS,
+    nbytes: int = R.DEFAULT_BYTES,
+    workers: int = 4,
+) -> list[dict]:
+    # ponytail: a fixed thread pool is the politeness bound; ENA refuses connections above ~8-12.
+    with cf.ThreadPoolExecutor(workers) as ex:
+        return list(ex.map(lambda m: probe_run(m, source, fset, n, nbytes), metas))
 
 
 def probe(args: argparse.Namespace) -> pl.DataFrame:
-    rows: list[dict] = []
-    for p in args.fastq:
-        rows.append({"run_accession": p} | v0_features(R.local_fastq(p, args.reads)))
-    for acc in args.sra:
-        rows.append({"run_accession": acc} | v0_features(R.fastq_dump(acc, args.reads)))
+    f = FEATURES[args.features]
+    rows: list[dict] = [{"run_accession": p} | f(R.local_fastq(p, args.reads)) for p in args.fastq]
     metas = [m for acc in args.accessions for m in R.ena_filereport(acc)]
-    # ponytail: fixed thread pool is the politeness bound; ENA refuses connections above ~8-12.
-    with cf.ThreadPoolExecutor(args.workers) as ex:
-        rows += list(ex.map(lambda m: _probe_remote(m, args.reads, args.bytes), metas))
+    rows += probe_many(metas, args.source, args.features, args.reads, args.bytes, args.workers)
     return pl.DataFrame(rows, infer_schema_length=None)
 
 
@@ -50,7 +65,13 @@ def main(argv: list[str] | None = None) -> None:
     p = sub.add_parser("probe", help="compute features for runs")
     p.add_argument("accessions", nargs="*", help="ENA/SRA run, sample or study accessions")
     p.add_argument("--fastq", nargs="*", default=[], help="local FASTQ(.gz) files")
-    p.add_argument("--sra", nargs="*", default=[], help="accessions or .sra paths via fastq-dump")
+    p.add_argument(
+        "--source",
+        choices=["ena", "sra"],
+        default="ena",
+        help="ena: HTTP range read of fastq_ftp; sra: fastq-dump from NCBI",
+    )
+    p.add_argument("--features", choices=list(FEATURES), default="v1")
     p.add_argument("-n", "--reads", type=int, default=R.DEFAULT_READS)
     p.add_argument("--bytes", type=int, default=R.DEFAULT_BYTES)
     p.add_argument("-j", "--workers", type=int, default=4)
