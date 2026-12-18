@@ -1,0 +1,133 @@
+use anyhow::{Context, Result};
+use clap::Parser;
+use rayon::prelude::*;
+use seqsniff::{decide::Thresholds, ena, output, probe, Input, Options, RemoteSource};
+use std::io::{BufWriter, Write};
+use std::path::PathBuf;
+
+/// What is this sequencing library, really?
+///
+/// Reads the first few thousand reads of each run and reports whether it is shotgun,
+/// amplicon (with target and region), mixed, metatranscriptome or low-information, and
+/// whether the archive's library_strategy agrees.
+#[derive(Parser, Debug)]
+#[command(version, about, long_about)]
+struct Cli {
+    /// Run, sample or study accessions (SRR/ERR/DRR, SRS/ERS, SRP/ERP/DRP, PRJNA/PRJEB/PRJDB,
+    /// SAMN/SAMEA) or local files (.fastq[.gz], .fq[.gz], .sra).
+    #[arg(required = true)]
+    inputs: Vec<String>,
+    /// Where remote reads come from.
+    #[arg(long, value_enum, default_value_t = RemoteSource::Ena)]
+    source: RemoteSource,
+    /// Reads to sample per run.
+    #[arg(short = 'n', long, default_value_t = seqsniff::reads::DEFAULT_READS)]
+    reads: usize,
+    /// Bytes to fetch from the start of each remote FASTQ.
+    #[arg(long, default_value_t = seqsniff::reads::DEFAULT_BYTES)]
+    bytes: usize,
+    /// Concurrent remote requests (be polite: ENA refuses connections above ~8).
+    #[arg(short = 'j', long, default_value_t = 4)]
+    jobs: usize,
+    /// Output format.
+    #[arg(long, value_enum, default_value_t = Format::Tsv)]
+    format: Format,
+    /// Write per-run results here instead of stdout.
+    #[arg(short, long)]
+    out: Option<PathBuf>,
+    /// Write per-study counts by verdict here.
+    #[arg(long)]
+    rollup: Option<PathBuf>,
+    /// Write a keep-list of shotgun runs (ncbi_accession, biosample) here.
+    #[arg(long)]
+    keep: Option<PathBuf>,
+    /// Thresholds file (default: the built-in thresholds.toml).
+    #[arg(long)]
+    config: Option<PathBuf>,
+}
+
+#[derive(Debug, Clone, Copy, clap::ValueEnum)]
+enum Format {
+    Tsv,
+    Json,
+}
+
+fn main() -> Result<()> {
+    let cli = Cli::parse();
+    let thresholds = match &cli.config {
+        Some(p) => toml::from_str::<Thresholds>(&std::fs::read_to_string(p)?)
+            .with_context(|| format!("reading {}", p.display()))?,
+        None => Thresholds::default(),
+    };
+    let opts = Options {
+        reads: cli.reads,
+        bytes: cli.bytes,
+        source: cli.source,
+        thresholds,
+    };
+    let client = seqsniff::reads::client()?;
+
+    let mut inputs = Vec::new();
+    for x in &cli.inputs {
+        let path = PathBuf::from(x);
+        if path.exists() {
+            let is_sra = x.ends_with(".sra") || x.ends_with(".sralite");
+            inputs.push(if is_sra {
+                Input::Sra(path)
+            } else {
+                Input::Fastq(path)
+            });
+        } else if ena::is_accession(x) {
+            let runs = ena::filereport(&client, x)?;
+            if runs.is_empty() {
+                eprintln!("seqsniff: no runs found in ENA for {x}");
+            }
+            inputs.extend(runs.into_iter().map(|m| Input::Remote(Box::new(m))));
+        } else {
+            anyhow::bail!("{x}: not a file and not an accession");
+        }
+    }
+
+    let remote_pool = rayon::ThreadPoolBuilder::new()
+        .num_threads(cli.jobs.max(1))
+        .build()?;
+    let records: Vec<_> = remote_pool.install(|| {
+        inputs
+            .par_iter()
+            .map(|i| probe(i, &opts, &client))
+            .collect()
+    });
+
+    let mut w: Box<dyn Write> = match &cli.out {
+        Some(p) => Box::new(BufWriter::new(std::fs::File::create(p)?)),
+        None => Box::new(BufWriter::new(std::io::stdout().lock())),
+    };
+    match cli.format {
+        Format::Tsv => {
+            writeln!(w, "{}", output::header().join("\t"))?;
+            for r in &records {
+                output::write_tsv_row(&mut w, r)?;
+            }
+        }
+        Format::Json => {
+            for r in &records {
+                writeln!(w, "{}", output::to_json(r))?;
+            }
+        }
+    }
+    w.flush()?;
+    if let Some(p) = &cli.rollup {
+        std::fs::write(p, output::rollup(&records))?;
+    }
+    if let Some(p) = &cli.keep {
+        std::fs::write(p, output::keep_list(&records))?;
+    }
+    let failed = records.iter().filter(|r| r.error.is_some()).count();
+    if failed > 0 {
+        eprintln!(
+            "seqsniff: {failed} of {} runs could not be read (see the error column)",
+            records.len()
+        );
+    }
+    Ok(())
+}

@@ -1,0 +1,43 @@
+name: rust
+
+on:
+  push:
+    branches: [main]
+    paths: ["src/**", "tests/**", "Cargo.*", "reference/**", "thresholds.toml", "benchmark/features.tsv", "calibration/experiments/e005_decision/verdicts.tsv", ".github/workflows/rust.yml"]
+  pull_request:
+    paths: ["src/**", "tests/**", "Cargo.*", "reference/**", "thresholds.toml", "benchmark/features.tsv", "calibration/experiments/e005_decision/verdicts.tsv", ".github/workflows/rust.yml"]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test
+      - run: cargo run --release -- --help
+
+  musl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-musl
+      - uses: Swatinem/rust-cache@v2
+      - run: sudo apt-get update && sudo apt-get install -y musl-tools
+      - run: cargo build --release --target x86_64-unknown-linux-musl
+      - run: |
+          file target/x86_64-unknown-linux-musl/release/seqsniff
+          target/x86_64-unknown-linux-musl/release/seqsniff --version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seqsniff-x86_64-unknown-linux-musl
+          path: target/x86_64-unknown-linux-musl/release/seqsniff
