@@ -46,4 +46,4 @@ def test_adapter_trimming_and_dimers():
     reads += [Read("d", truseq + "A" * 116, "I" * 150)] * 100
     f = v1_features(reads)
     assert f["dimer_frac"] == round(100 / 300, 3) and f["informative_reads"] == 200
-    assert f["insert_len_median"] == 61 and f["anchor_frac"] < 0.1
+    assert f["insert_len_median"] == 61 and float(f["anchor_frac"]) < 0.1
