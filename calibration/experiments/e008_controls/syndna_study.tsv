@@ -1,0 +1,5 @@
+kind	derivation	runs	min	median	max	phix_max
+mock community + synDNA	false	12	0.0	0.0455	0.125	0.0
+saliva + synDNA	false	12	0.11	0.3055	0.421	0.0
+synDNA pool only	false	6	0.912	0.949	0.968	0.0
+synDNA pool only	true	3	0.93	0.961	0.967	0.0

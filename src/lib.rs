@@ -66,6 +66,7 @@ pub struct Record {
     pub verdict: Option<Verdict>,
     pub label_flag: String,
     pub layout_flag: String,
+    pub control_flag: String,
     pub features: Features,
     pub error: Option<String>,
 }
@@ -124,6 +125,7 @@ pub fn probe(input: &Input, opts: &Options, client: &reqwest::blocking::Client) 
                 .as_ref()
                 .map(|m| decide::label_check(v.verdict, &m.library_strategy))
                 .unwrap_or_default();
+            let control_flag = decide::control_check(&features);
             let ilv = interleaved_frac(&rs);
             let mut features = features;
             features.insert(
@@ -158,6 +160,7 @@ pub fn probe(input: &Input, opts: &Options, client: &reqwest::blocking::Client) 
                 verdict: Some(v),
                 label_flag,
                 layout_flag,
+                control_flag,
                 features,
                 error: None,
             }
@@ -168,6 +171,7 @@ pub fn probe(input: &Input, opts: &Options, client: &reqwest::blocking::Client) 
             verdict: None,
             label_flag: String::new(),
             layout_flag: String::new(),
+            control_flag: String::new(),
             features: Features::new(),
             error: Some(format!("{e:#}")),
         },

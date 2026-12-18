@@ -15,6 +15,7 @@ amplicon_frac
 reason
 label_flag
 layout_flag
+control_flag
 error
 reads_sampled
 informative_reads
@@ -57,3 +58,5 @@ gc_mean
 gc_sd
 start_entropy
 interleaved_frac
+phix_frac
+syndna_frac

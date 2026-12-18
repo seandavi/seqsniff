@@ -392,6 +392,16 @@ pub fn features(reads: &[Read]) -> Features {
     for (t, g) in tagged.iter_mut().zip(&ssu) {
         *t = *t || *g;
     }
+    for (name, set) in [
+        ("phix_frac", rrna::controls::phix()),
+        ("syndna_frac", rrna::controls::syndna()),
+    ] {
+        let c = seqs
+            .iter()
+            .filter(|s| rrna::controls::is_control(&s.as_bytes()[..s.len().min(RRNA_PREFIX)], set))
+            .count();
+        f.insert(name.into(), json!(rnd(c as f64 / mf, 3)));
+    }
     let tandem = is_tandem(&a_kmer, 6);
     f.insert("anchor_tandem".into(), json!(tandem as u8));
     if anchor_frac >= ANCHOR_TAG_MIN && !tandem {

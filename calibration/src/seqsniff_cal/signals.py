@@ -157,6 +157,39 @@ def default_rrna_refs() -> dict:
     return _RRNA_REFS
 
 
+CONTROL_MIN_HITS = 5  # a read is a control read with at least this many exact 21-mer hits
+_CONTROL_SETS: dict | None = None
+
+
+def default_control_sets() -> dict:
+    """{feature name: sorted canonical 21-mers} for PhiX174 and the synDNA spike-ins."""
+    global _CONTROL_SETS
+    if _CONTROL_SETS is None:
+        from .rrna import load_reference
+
+        files = {"phix": "phix174_k21.u64", "syndna": "syndna_k21_derived.u64"}
+        _CONTROL_SETS = {
+            k: load_reference(REFERENCE_DIR / v)
+            for k, v in files.items()
+            if (REFERENCE_DIR / v).exists()
+        }
+    return _CONTROL_SETS
+
+
+def control_read_flags(seqs: list[str], kset) -> list[bool]:
+    import numpy as np
+
+    from .rrna import canonical_kmers
+
+    out = []
+    for s in seqs:
+        km = canonical_kmers(s.encode())
+        pos = np.searchsorted(kset, km)
+        hit = (pos < len(kset)) & (kset[np.minimum(pos, len(kset) - 1)] == km)
+        out.append(int(hit.sum()) >= CONTROL_MIN_HITS)
+    return out
+
+
 def v1_features(reads: list[Read], rrna_ref: dict | None = None) -> dict[str, float | int | str]:
     """Run-level features; see calibration/README.md for definitions.
 
@@ -278,6 +311,10 @@ def v1_features(reads: list[Read], rrna_ref: dict | None = None) -> dict[str, fl
             f[f"{name}_frac"] = round(sum(flags) / m, 3)
             if name == "rrna_ssu":  # whole-read 16S/18S: amplicons with random-looking starts
                 tagged = [t or g for t, g in zip(tagged, flags, strict=True)]
+    # Known controls: PhiX and the synDNA spike-ins (exact canonical 21-mers, E008).
+    for name, kset in default_control_sets().items():
+        flags = control_read_flags([x[:RRNA_PREFIX] for x in seqs], kset)
+        f[f"{name}_frac"] = round(sum(flags) / m, 3)
     # Reads carrying the run's anchor 12-mer near the start, if the anchor is common enough
     # to be a shared amplicon start (catches markers with trimmed primers and no SSU hit,
     # such as ITS; in shotgun runs the anchor holds ~0.2% of reads).

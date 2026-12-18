@@ -280,3 +280,19 @@ mod layout_tests {
         );
     }
 }
+
+/// Known controls (issue #20): `mostly PhiX` / `mostly synDNA` when at least half the reads
+/// are control reads; otherwise the spike-in share when it is at least 1%.
+pub fn control_check(f: &Features) -> String {
+    let phix = num(f, "phix_frac", 0.0);
+    let syn = num(f, "syndna_frac", 0.0);
+    let mut flags = Vec::new();
+    for (name, x) in [("PhiX", phix), ("synDNA", syn)] {
+        if x >= 0.5 {
+            flags.push(format!("mostly {name} ({})", pct(x, 0)));
+        } else if x >= 0.01 {
+            flags.push(format!("{name} spike-in {}", pct(x, 1)));
+        }
+    }
+    flags.join("; ")
+}

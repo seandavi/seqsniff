@@ -48,6 +48,8 @@ pub const FEATURE_COLUMNS: &[&str] = &[
     "gc_sd",
     "start_entropy",
     "interleaved_frac",
+    "phix_frac",
+    "syndna_frac",
 ];
 
 pub const META_COLUMNS: &[&str] = &[
@@ -70,6 +72,7 @@ pub const CORE_COLUMNS: &[&str] = &[
     "reason",
     "label_flag",
     "layout_flag",
+    "control_flag",
     "error",
 ];
 
@@ -111,6 +114,7 @@ pub fn to_json(r: &Record) -> Value {
     );
     o.insert("label_flag".into(), json!(r.label_flag));
     o.insert("layout_flag".into(), json!(r.layout_flag));
+    o.insert("control_flag".into(), json!(r.control_flag));
     o.insert("error".into(), json!(r.error.clone().unwrap_or_default()));
     for c in FEATURE_COLUMNS {
         o.insert(
