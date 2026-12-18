@@ -4,7 +4,7 @@ Public sequencing runs whose true library type is known from evidence other than
 archive's own label. The benchmark is used to tune seqsniff's signals and thresholds
 (`train` split) and to score them (`heldout` split).
 
-**Status (2026-12-18):** 627 runs from 30 studies. Every label has evidence, either a
+**Status (2026-12-18):** 628 runs from 30 studies. Every label has evidence, either a
 verbatim quote from the study's Methods or an inspection rule. The Methods labels were
 proposed by a model and reviewed by an agent, and still need a human spot-check (see
 "Provenance").
@@ -18,6 +18,7 @@ proposed by a model and reviewed by an agent, and still need a human spot-check 
 | `proposals/<study>.json` | Labeling rules proposed from each dossier, with a verbatim quote and the reason |
 | `rules.tsv` | The accepted rules: study, run filter, assay, target, split, evidence, quote, who verified it |
 | `labels.tsv` | Rules expanded to runs, with the ENA metadata at build time |
+| `RESULTS.md` | Scores of the v1 decision rule, with every error explained |
 | `features.tsv` | `labels.tsv` plus the features of the first 3,000 reads of each run |
 
 ## Classes
@@ -28,7 +29,7 @@ proposed by a model and reviewed by an agent, and still need a human spot-check 
 | `metatranscriptome` | Random-primed or fragmented community RNA (cDNA) | The study's Methods |
 | `amplicon` | A PCR-amplified marker gene, sequenced directly; `target` names the gene and region where the Methods do | The study's Methods |
 | `mixed` | A shotgun run with a substantial share of amplicon reads | Inspection (six PRJNA208535 NovaSeq runs with 10–57% ITS reads) |
-| `low-info` | Near-empty or adapter-dimer runs that can't be classified | Inspection: a blank or negative control by `sample_alias` with fewer than 1,000 reads in the archive, or reads that are adapter dimers |
+| `low-info` | Near-empty or adapter-dimer runs that can't be classified | Any run with fewer than 1,000 reads in the archive, whatever assay was attempted (`methods_assay` keeps it), or a run whose reads are adapter dimers (inspection) |
 
 Mixed runs are too few for a held-out score. In-silico mixtures of benchmark reads at
 known fractions are used to score the mixed-library signal instead.
@@ -84,10 +85,10 @@ study.
 
 | assay | train | held-out |
 |---|---|---|
-| amplicon | 195 | 97 |
-| shotgun | 204 | 51 |
+| amplicon | 186 | 90 |
+| shotgun | 203 | 51 |
 | metatranscriptome | 24 | 15 |
-| low-info | 27 | 8 |
+| low-info | 38 | 15 |
 | mixed | 6 | 0 |
 
 Platforms: Illumina 471, Ion Torrent 45, ONT 42, PacBio 30, BGISEQ 27, 454 12.

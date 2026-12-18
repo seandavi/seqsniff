@@ -26,6 +26,7 @@ import polars as pl
 
 from .reads import ena_filereport
 
+NEAR_EMPTY = 1000  # runs with fewer reads than this in the archive are low-info
 ASSAYS = {"shotgun", "metatranscriptome", "amplicon", "mixed", "low-info"}
 BENCH = Path(__file__).resolve().parents[3] / "benchmark"
 
@@ -104,38 +105,47 @@ def build(rules_path: Path, out: Path, evidence_dir: Path) -> pl.DataFrame:
                     },
                 }
             )
+    # Near-empty runs are low-info whatever was attempted (definition in benchmark/README.md);
+    # the Methods assay is kept in `methods_assay`.
+    for r in rows:
+        r["methods_assay"] = r["assay"]
+        rc = int(r["ena_read_count"] or 0)
+        if rc < NEAR_EMPTY and r["assay"] != "low-info":
+            r["assay"], r["target"] = "low-info", ""
+            r["evidence"] = (
+                f"near-empty: {rc} reads in the archive (< {NEAR_EMPTY}); " + r["evidence"]
+            )
     df = pl.DataFrame(rows)
     df.write_csv(out, separator="\t")
     return df
 
 
 def probe(labels: Path, out: Path, source: str, workers: int) -> pl.DataFrame:
-    """Features for every labeled run; rows that already succeeded in `out` are kept."""
+    """Features for every labeled run. Features already in `out` are reused (label columns
+    always come fresh from `labels`); failed or missing runs are probed."""
     from .cli import probe_many
 
     lab = pl.read_csv(labels, separator="\t", infer_schema_length=None)
-    done = pl.DataFrame()
+    feats = pl.DataFrame()
     if out.exists():
-        done = pl.read_csv(out, separator="\t", infer_schema_length=None)
-        if "probe_error" in done.columns:
-            done = done.filter(pl.col("probe_error").is_null())
-        done = done.filter(pl.col("run_accession").is_in(lab["run_accession"].implode()))
-    todo = lab.filter(
-        ~pl.col("run_accession").is_in(done["run_accession"].implode())
-        if done.height
-        else pl.lit(True)
-    )
+        old = pl.read_csv(out, separator="\t", infer_schema_length=None)
+        if "probe_error" in old.columns:
+            old = old.filter(pl.col("probe_error").is_null())
+        keep = ["run_accession"] + [c for c in old.columns if c not in lab.columns]
+        feats = old.select(keep)
+    have = set(feats["run_accession"]) if feats.height else set()
+    todo = lab.filter(~pl.col("run_accession").is_in(list(have)))
     metas = [
         {"run_accession": r["run_accession"], "fastq_ftp": r["ena_fastq_ftp"]}
         for r in todo.iter_rows(named=True)
     ]
-    feats = pl.DataFrame(
-        probe_many(metas, source=source, workers=workers), infer_schema_length=None
-    )
-    new = (
-        todo.join(feats.drop("fastq_ftp"), on="run_accession", how="left") if feats.height else todo
-    )
-    df = pl.concat([done, new], how="diagonal_relaxed") if done.height else new
+    if metas:
+        new = pl.DataFrame(
+            probe_many(metas, source=source, workers=workers), infer_schema_length=None
+        )
+        new = new.drop([c for c in ("fastq_ftp",) if c in new.columns])
+        feats = pl.concat([feats, new], how="diagonal_relaxed") if feats.height else new
+    df = lab.join(feats, on="run_accession", how="left")
     df.write_csv(out, separator="\t")
     return df
 

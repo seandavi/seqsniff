@@ -1,0 +1,89 @@
+"""The v1 decision rule (issue #8) and the label check (issue #7).
+
+Rules apply in order: low-info, metatranscriptome by LSU, amplicon, metatranscriptome
+by strand, mixed, shotgun. Every
+verdict comes with the reason that decided it. Thresholds live in thresholds.toml.
+"""
+
+from __future__ import annotations
+
+import tomllib
+from pathlib import Path
+from typing import Any
+
+THRESHOLDS = Path(__file__).resolve().parents[3] / "thresholds.toml"
+
+# What an archive label claims, as a verdict. Labels not listed make no claim.
+LABEL_CLAIMS = {
+    "WGS": "shotgun",
+    "WGA": "shotgun",
+    "AMPLICON": "amplicon",
+    "RNA-Seq": "metatranscriptome",
+}
+
+
+def load_thresholds(path: Path = THRESHOLDS) -> dict[str, Any]:
+    return tomllib.loads(path.read_text())
+
+
+def _num(f: dict, k: str, default: float = 0.0) -> float:
+    v = f.get(k)
+    return default if v is None or v == "" else float(v)
+
+
+def decide(f: dict, t: dict[str, Any], read_count: int | None = None) -> dict[str, str | float]:
+    """Verdict, reason, target and amplicon fraction for one run's features."""
+    li, am, mx, rna = t["low_info"], t["amplicon"], t["mixed"], t["metatranscriptome"]
+    amp = _num(f, "amplicon_read_frac")
+    out: dict[str, str | float] = {"amplicon_frac": amp, "target": ""}
+    if read_count is not None and read_count < li["min_reads"]:
+        return out | {
+            "verdict": "low-info",
+            "reason": f"near-empty: {read_count} reads in the archive",
+        }
+    if _num(f, "reads_sampled") < li["min_sampled"]:
+        return out | {
+            "verdict": "low-info",
+            "reason": f"only {int(_num(f, 'reads_sampled'))} reads",
+        }
+    if _num(f, "informative_frac", 1.0) < li["min_informative_frac"]:
+        return out | {
+            "verdict": "low-info",
+            "reason": f"{1 - _num(f, 'informative_frac'):.0%} of reads are adapter dimers or have no insert",
+        }
+    target = str(f.get("target_call") or "")
+    # LSU (23S/28S) reads first: amplicon libraries have none (E002), while RNA libraries
+    # can be half SSU rRNA, which would otherwise pass for amplicon reads.
+    lsu = _num(f, "rrna_lsu_frac")
+    if lsu >= rna["min_lsu_frac"]:
+        return out | {"verdict": "metatranscriptome", "reason": f"{lsu:.1%} LSU rRNA reads"}
+    if amp >= am["min_amplicon_frac"]:
+        return out | {
+            "verdict": "amplicon",
+            "target": target,
+            "reason": f"{amp:.0%} of reads look amplicon-derived",
+        }
+    mapped, plus = _num(f, "rrna_mapped_reads"), _num(f, "rrna_plus_frac", -1)
+    if mapped >= rna["min_mapped_reads"] and abs(plus - 0.5) * 2 >= 1 - rna["max_strand_balance"]:
+        return out | {
+            "verdict": "metatranscriptome",
+            "reason": f"rRNA reads on one strand ({plus:.0%} plus): a stranded RNA library",
+        }
+    if amp >= mx["min_amplicon_frac"]:
+        return out | {
+            "verdict": "mixed",
+            "target": target,
+            "reason": f"random read starts, but {amp:.0%} of reads look amplicon-derived",
+        }
+    return out | {
+        "verdict": "shotgun",
+        "reason": f"random read starts; {amp:.1%} amplicon-like reads",
+    }
+
+
+def label_check(verdict: str, library_strategy: str) -> str:
+    """'' when the archive label agrees or makes no claim; otherwise a short flag."""
+    claim = LABEL_CLAIMS.get(library_strategy)
+    if claim is None or verdict == "low-info":
+        return ""
+    return "" if verdict == claim else f"label={library_strategy} verdict={verdict}"

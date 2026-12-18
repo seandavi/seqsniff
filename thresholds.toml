@@ -1,0 +1,18 @@
+# seqsniff decision thresholds. Tuned on the benchmark's train split (calibration E005);
+# the Rust tool reads this file. Fractions are of informative (adapter-trimmed) reads.
+
+[low_info]
+min_reads = 1000          # archive read count below this: near-empty
+min_sampled = 100         # reads parsed from the sample (when the archive count is unknown)
+min_informative_frac = 0.5  # share of reads with an insert of at least 30 bp
+
+[amplicon]
+min_amplicon_frac = 0.5   # amplicon_read_frac at or above this: amplicon
+
+[mixed]
+min_amplicon_frac = 0.1   # amplicon_read_frac at or above this (and below amplicon): mixed
+
+[metatranscriptome]
+min_lsu_frac = 0.02       # LSU-only rRNA reads at or above this: RNA
+min_mapped_reads = 20     # 16S-mapped reads needed to judge strand
+max_strand_balance = 0.15 # |plus_frac - 0.5| * 2 at or above (1 - this) means stranded RNA
