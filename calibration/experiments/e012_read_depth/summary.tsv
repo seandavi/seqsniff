@@ -1,0 +1,5 @@
+reads	runs	errors	correct	heldout_correct	heldout	verdict_changed_vs_3k	target_changed_vs_3k	amplicon_frac_p95_abs_delta	wall_s	cpu_s	runs_per_min	cpu_s_per_run
+3000	628	0	621	166	171	0	0	0.0	53.3	225.5	707.0	0.36
+10000	628	0	622	167	171	1	0	0.008	98.8	608.5	381.0	0.97
+30000	628	0	622	167	171	1	1	0.008	260.8	1875.5	144.0	2.99
+100000	628	0	622	167	171	1	1	0.009	685.5	6173.9	55.0	9.83
