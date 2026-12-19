@@ -8,7 +8,8 @@
 `prepare` keeps open-access runs of active (not retired) studies and orders gut studies first, then the rest. `run` probes
 each chunk with `--meta ... --source sra`, two chunks at a time (`-j 32` each), writing
 chunks/NNNNN.tsv atomically, so killing and rerunning it resumes. A chunk where most runs
-fail is assumed to be an outage: it is discarded and retried after a pause. Needs
+fail for reasons other than "not at NCBI" is assumed to be an outage: it is discarded
+and retried after a pause. Needs
 fastq-dump on PATH.
 
 `retry` reads the runs NCBI couldn't serve from ENA instead. Most are recent ENA
@@ -67,8 +68,12 @@ def run_chunk(meta: Path, binary: str, reads: str, log: Path) -> str:
                             "-o", str(tmp)], stderr=lf, check=False)
         if tmp.exists():
             d = pl.read_csv(tmp, separator="\t", infer_schema_length=0)
-            failed = int((d["error"].fill_null("") != "").sum())
-            if failed <= d.height / 2:
+            err = d["error"].fill_null("")
+            failed = int((err != "").sum())
+            # "item not found": the run isn't at NCBI (ENA-only; `retry` fetches it from ENA).
+            # That's permanent, not an outage, so it doesn't count toward the outage test.
+            transient = int(((err != "") & ~err.str.contains("item not found")).sum())
+            if transient <= d.height / 2:
                 tmp.rename(out)
                 return f"{out.name}: {d.height} runs, {failed} errors, {time.monotonic() - t0:.0f} s"
         msg = f"{meta.name}: attempt {attempt + 1} looks like an outage; pausing"
