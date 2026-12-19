@@ -95,6 +95,7 @@ aren't in git (about 1M rows). Per AGENTS.md, the full table goes to Hugging Fac
 | `label_flag` | seqsniff contradicts the archive: the headline claim, which needs checking against Methods | 30 |
 | `mixed`, `low_info` | Rare classes, with few studies in the benchmark | 20, 10 |
 | `partie_amplicon_seqsniff_wgs`, `partie_wgs_seqsniff_amplicon`, `partie_other` | The two read-based tools disagree; one of them is wrong | 20, 20, 10 |
+| `genomic_source` | `library_source=GENOMIC` (37,394 catalog runs, 250 studies): candidate isolates and host WGS for #47's `not_metagenomic` class, found inside a metagenome catalog | 20 |
 | `background_shotgun` | Ordinary agreeing runs (3 each from 1,500 random studies), to estimate the false-flag rate where nothing looks odd | 3 |
 
 **How runs are chosen.**
@@ -113,10 +114,14 @@ aren't in git (about 1M rows). Per AGENTS.md, the full table goes to Hugging Fac
 
 ## Read cache (`prefetch.py`), and why our own
 
-- **Where reads go.** The first 3,000 reads of each candidate go to `$SEQSNIFF_CACHE`
-  (`/data/davsean/seqsniff-cache` on onclappc02) as `{run}.sra1.3000.fq.gz` (NCBI, the
-  benchmark's naming) or `{run}.ena.3000.fq.gz` (ENA).
-- **Why not the sra-tools cache.** Ours is about 0.2–0.6 MB per run, in a format both the
+- **Where reads go.** The first 10,000 reads of each candidate go to `$SEQSNIFF_CACHE`
+  (`/data/davsean/seqsniff-cache` on onclappc02) as `{run}.sra1.10000.fq.gz` (NCBI, the
+  benchmark's naming) or `{run}.ena.10000.fq.gz` (ENA).
+- **Why 10k, not the 3k default.** #47 asks how its signals separate at 3k vs 5k vs 10k
+  reads. A run's first 3k and 5k reads are prefixes of its first 10k, so one fetch
+  serves all three. The cost is about 2× the fetch time and 3× the disk, still small
+  for a few tens of thousands of runs.
+- **Why not the sra-tools cache.** Ours is about 0.2–0.6 MB per 3k reads, in a format both the
   Python calibration and the Rust CLI (local FASTQ input) read. The sra-tools cache stores
   raw blobs, larger and opaque.
 - **Why only the candidates.** Fetching again costs little (about 700 runs a minute), so
