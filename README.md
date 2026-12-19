@@ -59,11 +59,15 @@ seqsniff sample_R1.fastq.gz other.fq.gz       # local files (gzipped or not)
 seqsniff run.sra                              # local .sra (needs fastq-dump)
 seqsniff --source sra SRR13536361             # read from NCBI instead of ENA
 seqsniff --format json PRJNA385350 > runs.jsonl
+seqsniff --meta runs.tsv --source sra -j 64   # bulk: metadata from a TSV, reads from NCBI
 ```
 
 Remote mode is limited by the network: ENA takes 1–13 s per range request and refuses
 connections from clients that go too fast; at the default `-j 4`, a study of 81 runs took
-3 min 12 s (about 25 runs a minute). `-j` bounds concurrent requests,
+3 min 12 s (about 25 runs a minute). NCBI (`--source sra`, served from AWS) holds up to
+about `-j 64` per host, 500–700 runs a minute (E011). For bulk runs, `--meta FILE` reads
+the metadata (columns named as in ENA's filereport) from a TSV instead of asking ENA once
+per run. `-j` bounds concurrent requests,
 and refused or cut-off requests are retried with backoff. Local files are limited by
 CPU: about 0.2 s of CPU per run, in parallel across cores.
 
