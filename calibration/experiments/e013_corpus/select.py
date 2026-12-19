@@ -37,6 +37,7 @@ STRATA = [
     ("partie_amplicon_seqsniff_wgs", (pl.col("partie") == "AMPLICON") & pl.col("verdict").is_in(["shotgun", "metatranscriptome"]), 20),
     ("partie_wgs_seqsniff_amplicon", (pl.col("partie") == "WGS") & (pl.col("verdict") == "amplicon"), 20),
     ("partie_other", pl.col("partie") == "OTHER", 10),
+    ("genomic_source", pl.col("library_source") == "GENOMIC", 20),
     ("background_shotgun", (pl.col("verdict") == "shotgun") & (pl.col("label_flag").fill_null("") == ""), 3),
 ]
 BACKGROUND_STUDIES = 1500  # random studies for the background: about 4,500 ordinary runs
