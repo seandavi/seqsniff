@@ -38,6 +38,11 @@ calibration exactly. `docs/manuscript-notes.md` collects the results.
 - **ENA.** ENA throttles unpredictably (403, refused connections).
 - **Mid-file slices.** `fastq-dump -N/-X` reads slices from the middle of a run cheaply
   (E006).
+- **Corpus run (E013, #22, #45).** All 981,889 Microbiome Repo catalog runs, from NCBI
+  at 64 concurrent fetches, started 2026-12-19. `calibration/experiments/e013_corpus/`
+  records how and why; outputs live outside git on onclappc02
+  (`/data/davsean/seqsniff-corpus/`). Its `candidates.tsv` is the pool for new labels
+  and for #18.
 - **Label evidence.** It comes from cdsci-lake's PMC OA tables
   (`calibration/scripts/lake_pmc_evidence.py`) plus Europe PMC. The labels still need
   a human spot-check.
