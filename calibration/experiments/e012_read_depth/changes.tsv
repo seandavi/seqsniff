@@ -1,0 +1,6 @@
+reads	run_accession	split	assay	v0	verdict	t0	target	f0	amplicon_frac
+10000	SRR14039888	heldout	metatranscriptome	shotgun	metatranscriptome			0.004	0.015
+30000	SRR5342487	train	amplicon	amplicon	amplicon	16S V3-V4|V3-V5	16S V3-V4|V4	1.0	1.0
+30000	SRR14039888	heldout	metatranscriptome	shotgun	metatranscriptome			0.004	0.016
+100000	SRR5342487	train	amplicon	amplicon	amplicon	16S V3-V4|V3-V5	16S V3-V4|V4	1.0	1.0
+100000	SRR14039888	heldout	metatranscriptome	shotgun	metatranscriptome			0.004	0.018
