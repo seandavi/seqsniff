@@ -1,0 +1,5 @@
+level	runs	failed	failed_after_retry	wall_s	runs_per_min	median_s	p90_s
+4	12	0	0	13.3	54.0	4.1	4.6
+16	48	0	0	17.5	165.0	4.3	5.0
+64	192	0	0	16.1	716.0	4.3	5.5
+128	376	20	0	77.0	293.0	4.5	19.5

@@ -76,6 +76,10 @@ carries its reason.
   25 runs a minute. All 628 benchmark runs took about 30 minutes. Per request, ENA took
   1–13 s (median 8.5 s in E001). On 2026-12-18 it at first refused many connections
   and answered 403; later in the day all 628 runs fetched cleanly.
+- **Remote (NCBI, served from AWS).** `fastq-dump -X` reads only the spots it needs
+  from the SRA Open Data bucket, at about 4.3 s per run. It scales linearly to 64
+  concurrent fetches per host (716 runs a minute, no failures). At 128, 5% of fetches
+  time out and throughput drops (E011).
 - **Local.** About 0.2 s of CPU per run (628 cached runs in 14 s on 16 threads).
 - **Binary.** 12 MB, static (musl), with all references embedded.
 

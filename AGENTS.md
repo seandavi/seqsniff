@@ -23,6 +23,9 @@ curatedMetagenomicData (`seandavi/nextflow_telemetry`, add-study issues #504–#
 - **Remote mode is network-bound.** ENA answers 1–13 s per range request and refuses
   connections when you go too fast, so be polite: bounded concurrency, backoff, a real
   User-Agent. The analysis takes ~40 ms per run in Python. Local-file mode is CPU-bound.
+  NCBI (`fastq-dump -X`, served from AWS) is much faster for bulk work: about 64
+  concurrent fetches per host before timeouts start (E011). Keep the sra-tools cache
+  off `/home` (`vdb-config`).
 - **Out of scope:** taxonomic profiling (MetaPhlAn, SingleM) and general read QC (fastp).
 
 ## State (2026-12-18)
