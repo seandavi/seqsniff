@@ -106,9 +106,47 @@ pub fn filereport(client: &reqwest::blocking::Client, accession: &str) -> Result
     )
 }
 
+/// Runs from a TSV whose header uses `filereport` field names, e.g. an export of a
+/// catalog, so bulk jobs skip one ENA request per run. Unknown columns are ignored and
+/// missing ones left empty; rows without a `run_accession` are skipped.
+pub fn read_meta_tsv(text: &str) -> Result<Vec<RunMeta>> {
+    let mut lines = text.lines();
+    let header: Vec<&str> = lines.next().unwrap_or_default().split('\t').collect();
+    if !header.contains(&"run_accession") {
+        bail!("metadata TSV has no run_accession column");
+    }
+    let mut out = Vec::new();
+    for line in lines.filter(|l| !l.trim().is_empty()) {
+        let row: serde_json::Map<String, serde_json::Value> = header
+            .iter()
+            .zip(line.split('\t'))
+            .filter(|(k, _)| FIELDS.contains(k))
+            .map(|(k, v)| (k.to_string(), v.trim().into()))
+            .collect();
+        let m: RunMeta = serde_json::from_value(row.into())?;
+        if !m.run_accession.is_empty() {
+            out.push(m);
+        }
+    }
+    Ok(out)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn meta_tsv() {
+        let t =
+            "extra\trun_accession\tlibrary_strategy\tread_count\nx\tSRR1\tWGS\t5000\ny\t\tWGS\t1\n";
+        let m = read_meta_tsv(t).unwrap();
+        assert_eq!(m.len(), 1);
+        assert_eq!(m[0].run_accession, "SRR1");
+        assert_eq!(m[0].library_strategy, "WGS");
+        assert_eq!(m[0].read_count(), Some(5000));
+        assert_eq!(m[0].fastq_ftp, "");
+        assert!(read_meta_tsv("a\tb\n1\t2\n").is_err());
+    }
 
     #[test]
     fn accessions() {

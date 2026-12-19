@@ -15,8 +15,12 @@ use std::path::PathBuf;
 struct Cli {
     /// Run, sample or study accessions (SRR/ERR/DRR, SRS/ERS, SRP/ERP/DRP, PRJNA/PRJEB/PRJDB,
     /// SAMN/SAMEA) or local files (.fastq[.gz], .fq[.gz], .sra).
-    #[arg(required = true)]
+    #[arg(required_unless_present = "meta")]
     inputs: Vec<String>,
+    /// Probe every run in this TSV (columns named as in ENA's filereport, e.g.
+    /// run_accession, library_strategy, read_count) instead of asking ENA for metadata.
+    #[arg(long)]
+    meta: Option<PathBuf>,
     /// Where remote reads come from.
     #[arg(long, value_enum, default_value_t = RemoteSource::Ena)]
     source: RemoteSource,
@@ -68,6 +72,15 @@ fn main() -> Result<()> {
     let client = seqsniff::reads::client()?;
 
     let mut inputs = Vec::new();
+    if let Some(p) = &cli.meta {
+        let text =
+            std::fs::read_to_string(p).with_context(|| format!("reading {}", p.display()))?;
+        inputs.extend(
+            ena::read_meta_tsv(&text)?
+                .into_iter()
+                .map(|m| Input::Remote(Box::new(m))),
+        );
+    }
     for x in &cli.inputs {
         let path = PathBuf::from(x);
         if path.exists() {
