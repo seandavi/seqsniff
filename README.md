@@ -243,6 +243,7 @@ One row per run (`--format tsv`, the default, or `--format json` for JSON lines)
 | `top10_prefix_frac`, `uniq20_frac` | Read-start diversity (first 20 bases) |
 | `primer_best`, `primer_best_frac`, `primer_best_offset`, `primer_any_frac`, `primer_16S_frac`, `primer_ITS_frac`, `primer_18S_frac` | Primers found in the first 70 bases |
 | `anchor_kmer`, `anchor_frac`, `anchor_tandem` | The most common 12-mer at read starts, its share, and whether it is a tandem repeat |
+| `anchor_downstream_frac` | Among reads carrying the anchor, the share of the most common 12-mer 20 bases past it (−1 with fewer than 10 such reads). Below 0.05 the anchor is a library leader (e.g. ONT adapters or barcodes) followed by random sequence, not a primer, and doesn't tag reads (E023) |
 | `ecoli_mapped_frac`, `ecoli_start`, `ecoli_start_frac`, `region_16s` | Where reads start on E. coli 16S, and the regions that implies |
 | `primer_target`, `target_call` | Target from primer names; the combined target call |
 | `rrna_ssu_frac`, `rrna_lsu_frac` | SSU and LSU-only rRNA read fractions |

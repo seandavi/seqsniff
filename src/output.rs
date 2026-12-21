@@ -31,6 +31,7 @@ pub const FEATURE_COLUMNS: &[&str] = &[
     "anchor_kmer",
     "anchor_frac",
     "anchor_tandem",
+    "anchor_downstream_frac",
     "ecoli_mapped_frac",
     "ecoli_start",
     "ecoli_start_frac",

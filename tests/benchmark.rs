@@ -1,8 +1,8 @@
 //! The benchmark as an integration test (issue #13): the decision rule, applied to the
 //! committed benchmark features, must reproduce the committed verdicts exactly.
-//! The fixture is the latest scoring experiment's verdicts (E021: the current rule on all
-//! 1,330 runs, batch 2 included; E018, E016 and E015: earlier rules on the first 968
-//! runs; E005 keeps the original 628-run calibration). Update it deliberately when the
+//! The fixture is the latest scoring experiment's verdicts (E023: the current rule on all
+//! 1,330 runs, batch 2 included; E021 has the rule before it on the same runs; E018, E016
+//! and E015 earlier rules on the first 968; E005 the original 628-run calibration). Update it deliberately when the
 //! rule, the thresholds or the benchmark change.
 
 use seqsniff::decide::{decide, Thresholds};
@@ -33,10 +33,11 @@ fn read_tsv(path: &str) -> Vec<HashMap<String, String>> {
 #[test]
 fn benchmark_verdicts_are_stable() {
     let feats = read_tsv("benchmark/features.tsv");
-    let expected: HashMap<String, String> = read_tsv("calibration/experiments/e021_tiers/runs.tsv")
-        .into_iter()
-        .map(|r| (r["run_accession"].clone(), r["verdict"].clone()))
-        .collect();
+    let expected: HashMap<String, String> =
+        read_tsv("calibration/experiments/e023_ont_anchor/after/verdicts.tsv")
+            .into_iter()
+            .map(|r| (r["run_accession"].clone(), r["verdict"].clone()))
+            .collect();
     let t = Thresholds::default();
     let mut changed = Vec::new();
     for row in &feats {

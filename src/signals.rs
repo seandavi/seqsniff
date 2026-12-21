@@ -42,6 +42,13 @@ pub const ANCHOR_TAG_MIN: f64 = 0.01;
 /// reads (SOLiD, cfDNA) a non-repeat 12-mer can sit in 10-20% of reads without any
 /// amplicon. Long-read amplicons are still caught by primers and the SSU sketch.
 pub const ANCHOR_READ_LEN: (usize, usize) = (60, 1000);
+/// A shared start is a primer only if the sequence after it stays shared (E023): in
+/// amplicons the 12-mer 20 bases past the anchor still recurs (>= 0.16 in the benchmark),
+/// while library leaders (ONT adapters/barcodes) are followed by random sequence (<= 0.005).
+pub const ANCHOR_DOWNSTREAM_GAP: usize = 20;
+pub const ANCHOR_DOWNSTREAM_MIN: f64 = 0.05;
+/// Fewer anchor reads with room downstream than this: the check isn't applied.
+pub const ANCHOR_DOWNSTREAM_MIN_READS: usize = 10;
 pub const MIN_INSERT: usize = 30;
 pub const DIMER_INSERT: usize = 15;
 pub const RRNA_PREFIX: usize = 300;
@@ -422,7 +429,27 @@ pub fn features(reads: &[Read]) -> Features {
     let tandem = is_tandem(&a_kmer, 6);
     f.insert("anchor_tandem".into(), json!(tandem as u8));
     let len_ok = (ANCHOR_READ_LEN.0..=ANCHOR_READ_LEN.1).contains(&raw_lens[n / 2]);
-    if anchor_frac >= ANCHOR_TAG_MIN && !tandem && len_ok {
+    let mut down: HashMap<&str, usize> = HashMap::new();
+    if !a_kmer.is_empty() {
+        for s in &seqs {
+            let w = &s[..s.len().min(PRIMER_WINDOW)];
+            if let Some(i) = w.find(a_kmer.as_str()) {
+                let j = i + 12 + ANCHOR_DOWNSTREAM_GAP;
+                if s.len() >= j + 12 {
+                    *down.entry(&s[j..j + 12]).or_default() += 1;
+                }
+            }
+        }
+    }
+    let nd: usize = down.values().sum();
+    let down_frac = if nd >= ANCHOR_DOWNSTREAM_MIN_READS {
+        rnd(*down.values().max().unwrap() as f64 / nd as f64, 3)
+    } else {
+        -1.0
+    };
+    f.insert("anchor_downstream_frac".into(), json!(down_frac));
+    let shared_after = nd < ANCHOR_DOWNSTREAM_MIN_READS || down_frac >= ANCHOR_DOWNSTREAM_MIN;
+    if anchor_frac >= ANCHOR_TAG_MIN && !tandem && len_ok && shared_after {
         for (t, s) in tagged.iter_mut().zip(&seqs) {
             *t = *t || s[..s.len().min(PRIMER_WINDOW)].contains(a_kmer.as_str());
         }
