@@ -39,6 +39,7 @@ pub const FEATURE_COLUMNS: &[&str] = &[
     "target_call",
     "rrna_ssu_frac",
     "rrna_lsu_frac",
+    "srna_frac",
     "rrna_mapped_reads",
     "rrna_plus_frac",
     "amplicon_read_frac",

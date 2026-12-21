@@ -30,7 +30,8 @@ amplicon-derived if any of these hold:
 - it carries the run's most common start 12-mer.
 
 The share of tagged reads (`amplicon_read_frac`) decides amplicon (≥ 0.5) vs mixed
-(≥ 0.1) vs shotgun. An LSU-only rRNA sketch and the strand of rRNA reads flag
+(≥ 0.1) vs shotgun. An LSU-only rRNA sketch, the strand of rRNA reads, and the share
+of always-expressed bacterial small RNAs (tmRNA, 6S, RNase P, SRP; E018) flag
 metatranscriptomes. Near-empty runs and adapter-dimer runs are low-info. The rules are
 six ordered checks with explicit thresholds (`thresholds.toml`), and every verdict
 carries its reason.
@@ -63,6 +64,7 @@ carries its reason.
 | 16S region | Consistent with the Methods in 242/252 16S runs (V4, V3–V4, V1–V2, V1–V3, full-length; Illumina, Ion, 454, PacBio, ONT) | E004 |
 | rRNA sketch | SILVA SSU (3.9 MB) / LSU-minus-SSU (1.4 MB) at 1/16: 16S amplicons ≥ 0.82 SSU vs shotgun ≤ 0.027; metatranscriptome LSU median 0.26 vs shotgun 0.003 | E002 |
 | Expanded benchmark | On 24 studies added from the corpus (E013, picked where tools and labels disagree): 0.79 train / 0.83 held-out with v1 thresholds; errors from ONT adapters, very short reads, host-rich and unstranded RNA libraries | E015 |
+| Small-RNA signal | tmRNA/6S/RNase P/SRP read share (Rfam sketch, 2.2 MB): shotgun max 0.23%, amplicon 0; a 1% rule fixes 4 of 5 unstranded rRNA-depleted held-out metatranscriptomes (original held-out 0.971 → 0.994), no new errors | E018 |
 | Anchor gate | Skip the start-anchor tag when the median read is under 60 bp or over 1 kb (ONT adapters, SOLiD/cfDNA): +22 correct runs, none broken (E016; the held-out part was informed by E015) | E016 |
 | Read depth | 10k, 30k or 100k reads instead of 3k: 1/628 verdicts changes (a metatranscriptome on the LSU threshold); CPU per run grows 27× | E012 |
 | Sampling bias | Middle or tail of the run instead of the head: 0/180 verdicts change (90 runs, 29 studies, 6 platforms) | E006 |
@@ -102,7 +104,8 @@ carries its reason.
   concurrent fetches per host (716 runs a minute, no failures). At 128, 5% of fetches
   time out and throughput drops (E011).
 - **Local.** About 0.2 s of CPU per run (628 cached runs in 14 s on 16 threads).
-- **Binary.** 12 MB, static (musl), with all references embedded.
+- **Binary.** Static (musl), with all references embedded: 12 MB before E018; the
+  small-RNA sketch adds 2.2 MB.
 
 ## Findings worth a paragraph
 
@@ -136,7 +139,8 @@ carries its reason.
 
 - Labels are model-proposed and agent-reviewed; a human spot-check is pending.
 - Studies without open-access Methods are under-represented.
-- Unstranded, rRNA-depleted metatranscriptomes look like DNA.
+- Unstranded, rRNA-depleted metatranscriptomes with little bacterial RNA (host-rich
+  samples) still look like DNA; the small-RNA signal needs bacterial transcripts.
 - Unknown amplicon markers (no listed primer, no rRNA hit) get no target.
 - The synDNA reference is derived from pure-pool reads, not from the published
   sequences.

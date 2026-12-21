@@ -162,6 +162,20 @@ def default_rrna_refs() -> dict:
     return _RRNA_REFS
 
 
+_SRNA_REF: tuple | None = None
+
+
+def default_srna_ref() -> tuple:
+    """(sorted hashes, scale) for the embedded bacterial small-RNA sketch (E018), or ()."""
+    global _SRNA_REF
+    if _SRNA_REF is None:
+        from .rrna import load_reference
+
+        p = REFERENCE_DIR / "rfam15.2_srna_k21_s16.u64"
+        _SRNA_REF = (load_reference(p), 16) if p.exists() else ()
+    return _SRNA_REF
+
+
 CONTROL_MIN_HITS = 5  # a read is a control read with at least this many exact 21-mer hits
 _CONTROL_SETS: dict | None = None
 
@@ -314,11 +328,21 @@ def v1_features(reads: list[Read], rrna_ref: dict | None = None) -> dict[str, fl
         from .rrna import rrna_read_flags
 
         probe = [Read("", s[:RRNA_PREFIX], "") for s in seqs]
+        is_rrna = [False] * m
         for name, (ref, scale) in refs.items():
             flags = rrna_read_flags(probe, ref, scale)
             f[f"{name}_frac"] = round(sum(flags) / m, 3)
+            is_rrna = [a or b for a, b in zip(is_rrna, flags, strict=True)]
             if name == "rrna_ssu":  # whole-read 16S/18S: amplicons with random-looking starts
                 tagged = [t or g for t, g in zip(tagged, flags, strict=True)]
+        # Bacterial small RNAs (tmRNA, 6S, RNase P, SRP; E018): single-copy genes, but among
+        # the most abundant transcripts, and kept through rRNA depletion. rRNA reads don't
+        # count: some Rfam RNase P sequences share k-mers with SSU rRNA.
+        if srna := default_srna_ref():
+            hit = rrna_read_flags(probe, *srna)
+            f["srna_frac"] = round(
+                sum(h and not r for h, r in zip(hit, is_rrna, strict=True)) / m, 4
+            )
     # Known controls: PhiX and the synDNA spike-ins (exact canonical 21-mers, E008).
     for name, kset in default_control_sets().items():
         flags = control_read_flags([x[:RRNA_PREFIX] for x in seqs], kset)

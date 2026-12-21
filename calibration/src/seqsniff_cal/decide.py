@@ -75,6 +75,14 @@ def decide(f: dict, t: dict[str, Any], read_count: int | None = None) -> dict[st
             "target": target,
             "reason": f"random read starts, but {amp:.0%} of reads look amplicon-derived",
         }
+    # Small RNAs (E018): unstranded, rRNA-depleted RNA libraries have little LSU and
+    # balanced strands, but keep tmRNA/6S/RNase P reads, which DNA almost never has.
+    srna = _num(f, "srna_frac")
+    if srna >= rna["min_srna_frac"]:
+        return out | {
+            "verdict": "metatranscriptome",
+            "reason": f"{srna:.1%} small-RNA reads (tmRNA, 6S, RNase P, SRP): an RNA library",
+        }
     return out | {
         "verdict": "shotgun",
         "reason": f"random read starts; {amp:.1%} amplicon-like reads",

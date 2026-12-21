@@ -31,6 +31,14 @@ pub struct Rna {
     pub min_lsu_frac: f64,
     pub min_mapped_reads: u64,
     pub max_strand_balance: f64,
+    /// Small-RNA share at or above which an otherwise-shotgun run is RNA (E018). Older
+    /// config files without it get the shipped value.
+    #[serde(default = "default_min_srna_frac")]
+    pub min_srna_frac: f64,
+}
+
+fn default_min_srna_frac() -> f64 {
+    0.01
 }
 
 impl Default for Thresholds {
@@ -56,7 +64,7 @@ fn pct(x: f64, decimals: usize) -> String {
 }
 
 /// Rules in order: low-info, metatranscriptome by LSU, amplicon, metatranscriptome by
-/// strand, mixed, shotgun. The first that matches gives the verdict and the reason.
+/// strand, mixed, metatranscriptome by small RNAs, shotgun. The first that matches gives the verdict and the reason.
 pub fn decide(f: &Features, t: &Thresholds, read_count: Option<u64>) -> Verdict {
     let amp = num(f, "amplicon_read_frac", 0.0);
     let v = |verdict, reason: String, target: &str| Verdict {
@@ -129,6 +137,19 @@ pub fn decide(f: &Features, t: &Thresholds, read_count: Option<u64>) -> Verdict 
                 pct(amp, 0)
             ),
             &target,
+        );
+    }
+    // Small RNAs (E018): unstranded, rRNA-depleted RNA libraries have little LSU and
+    // balanced strands, but keep tmRNA/6S/RNase P reads, which DNA almost never has.
+    let srna = num(f, "srna_frac", 0.0);
+    if srna >= t.metatranscriptome.min_srna_frac {
+        return v(
+            "metatranscriptome",
+            format!(
+                "{} small-RNA reads (tmRNA, 6S, RNase P, SRP): an RNA library",
+                pct(srna, 1)
+            ),
+            "",
         );
     }
     v(

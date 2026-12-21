@@ -231,6 +231,7 @@ One row per run (`--format tsv`, the default, or `--format json` for JSON lines)
 | `ecoli_mapped_frac`, `ecoli_start`, `ecoli_start_frac`, `region_16s` | Where reads start on E. coli 16S, and the regions that implies |
 | `primer_target`, `target_call` | Target from primer names; the combined target call |
 | `rrna_ssu_frac`, `rrna_lsu_frac` | SSU and LSU-only rRNA read fractions |
+| `srna_frac` | Share of reads from always-expressed bacterial small RNAs (tmRNA, 6S, RNase P, SRP; Rfam), rRNA reads never counted: about 0 in DNA, up to a quarter of reads in RNA libraries (E018) |
 | `rrna_mapped_reads`, `rrna_plus_frac` | 16S reads away from the common start, and the share on the plus strand |
 | `amplicon_read_frac` | As `amplicon_frac` |
 | `dup_read_frac`, `kmer_shared_frac` | Exact duplicate reads; share of 21-mers seen in more than one distinct read |
