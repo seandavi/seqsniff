@@ -13,14 +13,13 @@ Writes middle.tsv (middle features), runs.tsv (head vs middle per run) and summa
 """
 
 import concurrent.futures as cf
-import multiprocessing as mp
 import os
 from pathlib import Path
 
 import polars as pl
 
 from seqsniff_cal.decide import decide, load_thresholds
-from seqsniff_cal.reads import fastq_dump, local_fastq
+from seqsniff_cal.reads import fastq_dump
 from seqsniff_cal.signals import v1_features
 
 HERE = Path(__file__).parent
