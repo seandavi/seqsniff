@@ -1,0 +1,1331 @@
+run_accession	origin	split	assay	verdict	confidence	study_accession	instrument_model	library_layout	library_source	error	label_flag
+ERR5948066	v1	train	low-info	low-info	clear	PRJEB11419	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+ERR1077254	v1	train	low-info	low-info	clear	PRJEB11419	Illumina MiSeq	SINGLE	METAGENOMIC		
+ERR1075390	v1	train	low-info	low-info	clear	PRJEB11419	Illumina MiSeq	SINGLE	METAGENOMIC		
+ERR1551758	v1	train	low-info	low-info	clear	PRJEB11419	Illumina MiSeq	SINGLE	METAGENOMIC		
+ERR2032446	v1	train	low-info	low-info	clear	PRJEB11419	Illumina MiSeq	SINGLE	METAGENOMIC		
+ERR2239418	v1	train	low-info	low-info	clear	PRJEB11419	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR10683333	v1	train	low-info	low-info	clear	PRJEB11419	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR1546094	v1	train	low-info	low-info	clear	PRJEB11419	Illumina MiSeq	SINGLE	METAGENOMIC		
+ERR10015978	v1	train	low-info	low-info	clear	PRJEB11419	Illumina MiSeq	SINGLE	METAGENOMIC		
+ERR4019778	v1	train	low-info	low-info	clear	PRJEB11419	Illumina MiSeq	SINGLE	METAGENOMIC		
+ERR6361834	v1	train	low-info	low-info	clear	PRJEB11419	Illumina MiSeq	SINGLE	METAGENOMIC		
+ERR1160849	v1	train	low-info	low-info	clear	PRJEB11419	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR1160814	v1	train	low-info	low-info	clear	PRJEB11419	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR14295288	v1	train	low-info	low-info	clear	PRJEB11419	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR1091257	v1	train	low-info	low-info	clear	PRJEB11419	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR1091253	v1	train	low-info	low-info	clear	PRJEB11419	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR5295090	v1	train	low-info	low-info	clear	PRJEB11419	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR5532810	v1	train	low-info	low-info	clear	PRJEB11419	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+ERR1160845	v1	train	low-info	low-info	clear	PRJEB11419	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR2242554	v1	train	low-info	low-info	clear	PRJEB11419	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR2239414	v1	train	low-info	low-info	clear	PRJEB11419	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR5321302	v1	train	low-info	low-info	clear	PRJEB11419	Illumina HiSeq 4000	SINGLE	METAGENOMIC		
+ERR5321306	v1	train	low-info	low-info	clear	PRJEB11419	Illumina HiSeq 4000	SINGLE	METAGENOMIC		
+ERR5321316	v1	train	low-info	low-info	clear	PRJEB11419	Illumina HiSeq 4000	SINGLE	METAGENOMIC		
+ERR5532796	v1	train	low-info	low-info	clear	PRJEB11419	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+ERR5321288	v1	train	low-info	low-info	clear	PRJEB11419	Illumina HiSeq 4000	SINGLE	METAGENOMIC		
+ERR15895717	v1	train	low-info	low-info	clear	PRJEB100865	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5933243	v1	heldout	low-info	low-info	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5932483	v1	heldout	low-info	low-info	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5932558	v1	heldout	low-info	low-info	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5933236	v1	heldout	low-info	low-info	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5932559	v1	heldout	low-info	low-info	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5932561	v1	heldout	low-info	low-info	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5932563	v1	heldout	low-info	low-info	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5932490	v1	heldout	low-info	low-info	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5933239	v1	heldout	low-info	low-info	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR27940695	v1	train	low-info	low-info	clear	PRJNA1074773	Illumina MiSeq	PAIRED	GENOMIC		
+SRR28199597	v1	train	low-info	low-info	clear	PRJNA1074773	Illumina MiSeq	PAIRED	GENOMIC		
+SRR28197418	v1	train	low-info	low-info	clear	PRJNA1074773	Illumina MiSeq	PAIRED	GENOMIC		
+SRR32535890	v1	train	mixed	mixed	clear	PRJNA208535	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR32535881	v1	train	mixed	amplicon	clear	PRJNA208535	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR32535839	v1	train	mixed	mixed	clear	PRJNA208535	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR32535887	v1	train	mixed	mixed	clear	PRJNA208535	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR32535886	v1	train	mixed	mixed	clear	PRJNA208535	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR32535838	v1	train	mixed	mixed	clear	PRJNA208535	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR1078086	v1	train	amplicon	amplicon	clear	PRJEB11419	Illumina MiSeq	SINGLE	METAGENOMIC		
+ERR4020409	v1	train	amplicon	amplicon	clear	PRJEB11419	Illumina MiSeq	SINGLE	METAGENOMIC		
+ERR2697061	v1	train	amplicon	amplicon	clear	PRJEB11419	Illumina MiSeq	SINGLE	METAGENOMIC		
+ERR1077009	v1	train	amplicon	amplicon	clear	PRJEB11419	Illumina MiSeq	SINGLE	METAGENOMIC		
+ERR1073516	v1	train	amplicon	amplicon	clear	PRJEB11419	Illumina MiSeq	SINGLE	METAGENOMIC		
+ERR9734981	v1	train	amplicon	amplicon	clear	PRJEB11419	Illumina MiSeq	SINGLE	METAGENOMIC		
+ERR2579743	v1	train	amplicon	amplicon	clear	PRJEB11419	Illumina MiSeq	SINGLE	METAGENOMIC		
+ERR5327532	v1	train	low-info	low-info	clear	PRJEB11419	Illumina MiSeq	SINGLE	METAGENOMIC		
+ERR2319476	v1	train	amplicon	amplicon	clear	PRJEB11419	Illumina MiSeq	SINGLE	METAGENOMIC		
+ERR2308786	v1	train	amplicon	amplicon	clear	PRJEB11419	Illumina MiSeq	SINGLE	METAGENOMIC		
+ERR5752526	v1	train	amplicon	amplicon	clear	PRJEB11419	Illumina MiSeq	SINGLE	METAGENOMIC		
+ERR2580004	v1	train	amplicon	amplicon	clear	PRJEB11419	Illumina MiSeq	SINGLE	METAGENOMIC		
+ERR1091057	v1	train	amplicon	amplicon	clear	PRJEB11419	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR1160718	v1	train	amplicon	amplicon	clear	PRJEB11419	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR1091453	v1	train	amplicon	amplicon	clear	PRJEB11419	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR1160545	v1	train	amplicon	amplicon	clear	PRJEB11419	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR1091553	v1	train	amplicon	amplicon	clear	PRJEB11419	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR1160445	v1	train	amplicon	amplicon	clear	PRJEB11419	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR1091157	v1	train	amplicon	amplicon	clear	PRJEB11419	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR1160618	v1	train	amplicon	amplicon	clear	PRJEB11419	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR1090987	v1	train	amplicon	amplicon	clear	PRJEB11419	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR1091753	v1	train	amplicon	amplicon	clear	PRJEB11419	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR1090960	v1	train	amplicon	amplicon	clear	PRJEB11419	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR1160645	v1	train	amplicon	amplicon	clear	PRJEB11419	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR5948037	v1	train	shotgun	shotgun	clear	PRJEB11419	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+ERR5948137	v1	train	shotgun	shotgun	clear	PRJEB11419	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+ERR5947957	v1	train	shotgun	shotgun	clear	PRJEB11419	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+ERR5948237	v1	train	shotgun	shotgun	clear	PRJEB11419	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+ERR5948089	v1	train	shotgun	shotgun	clear	PRJEB11419	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+ERR5948233	v1	train	shotgun	shotgun	clear	PRJEB11419	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+ERR5948189	v1	train	shotgun	shotgun	clear	PRJEB11419	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+ERR5947953	v1	train	shotgun	shotgun	clear	PRJEB11419	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+ERR5948133	v1	train	shotgun	shotgun	clear	PRJEB11419	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+ERR5948033	v1	train	shotgun	shotgun	clear	PRJEB11419	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+ERR5948266	v1	train	low-info	low-info	clear	PRJEB11419	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+ERR5948081	v1	train	shotgun	shotgun	clear	PRJEB11419	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+ERR2167585	v1	train	shotgun	shotgun	clear	PRJEB22973	BGISEQ-500	PAIRED	METAGENOMIC		
+ERR2167562	v1	train	shotgun	shotgun	clear	PRJEB22973	BGISEQ-500	PAIRED	METAGENOMIC		
+ERR2167889	v1	train	shotgun	shotgun	clear	PRJEB22973	BGISEQ-500	SINGLE	METAGENOMIC		
+ERR2167685	v1	train	shotgun	shotgun	clear	PRJEB22973	BGISEQ-500	SINGLE	METAGENOMIC		
+ERR2167833	v1	train	shotgun	shotgun	clear	PRJEB22973	BGISEQ-500	SINGLE	METAGENOMIC		
+ERR2167662	v1	train	shotgun	shotgun	clear	PRJEB22973	BGISEQ-500	SINGLE	METAGENOMIC		
+ERR2167762	v1	train	shotgun	shotgun	clear	PRJEB22973	BGISEQ-500	SINGLE	METAGENOMIC		
+ERR2167785	v1	train	shotgun	shotgun	clear	PRJEB22973	BGISEQ-500	SINGLE	METAGENOMIC		
+ERR2167933	v1	train	shotgun	shotgun	clear	PRJEB22973	BGISEQ-500	SINGLE	METAGENOMIC		
+ERR2167766	v1	train	shotgun	shotgun	clear	PRJEB22973	BGISEQ-500	SINGLE	METAGENOMIC		
+ERR2167937	v1	train	shotgun	shotgun	clear	PRJEB22973	BGISEQ-500	SINGLE	METAGENOMIC		
+ERR2167781	v1	train	shotgun	shotgun	clear	PRJEB22973	BGISEQ-500	SINGLE	METAGENOMIC		
+ERR2167837	v1	train	shotgun	shotgun	clear	PRJEB22973	BGISEQ-500	SINGLE	METAGENOMIC		
+ERR2167681	v1	train	shotgun	shotgun	clear	PRJEB22973	BGISEQ-500	SINGLE	METAGENOMIC		
+ERR2167666	v1	train	shotgun	shotgun	clear	PRJEB22973	BGISEQ-500	SINGLE	METAGENOMIC		
+ERR4089597	v1	train	shotgun	shotgun	clear	PRJEB37249	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR4086518	v1	train	shotgun	shotgun	clear	PRJEB37249	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR4088512	v1	train	shotgun	shotgun	clear	PRJEB37249	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR4091233	v1	train	shotgun	shotgun	clear	PRJEB37249	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR4087976	v1	train	shotgun	shotgun	clear	PRJEB37249	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR4086745	v1	train	shotgun	shotgun	clear	PRJEB37249	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR4089193	v1	train	shotgun	shotgun	clear	PRJEB37249	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR4088116	v1	train	shotgun	shotgun	clear	PRJEB37249	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR4087199	v1	train	shotgun	shotgun	clear	PRJEB37249	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR4090804	v1	train	shotgun	shotgun	clear	PRJEB37249	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR4089174	v1	train	shotgun	shotgun	clear	PRJEB37249	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR4090655	v1	train	shotgun	shotgun	clear	PRJEB37249	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR4087991	v1	train	shotgun	shotgun	clear	PRJEB37249	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR4086914	v1	train	shotgun	shotgun	clear	PRJEB37249	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR4087727	v1	train	shotgun	shotgun	clear	PRJEB37249	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR4564387	v1	train	shotgun	shotgun	clear	PRJEB38742	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR4565302	v1	train	shotgun	shotgun	clear	PRJEB38742	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR4561044	v1	train	shotgun	shotgun	clear	PRJEB38742	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR4563180	v1	train	shotgun	shotgun	clear	PRJEB38742	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR4562105	v1	train	shotgun	shotgun	clear	PRJEB38742	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR4561440	v1	train	shotgun	shotgun	clear	PRJEB38742	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR4563584	v1	train	shotgun	shotgun	clear	PRJEB38742	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR4562501	v1	train	shotgun	shotgun	clear	PRJEB38742	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR4561219	v1	train	shotgun	shotgun	clear	PRJEB38742	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR4564783	v1	train	shotgun	shotgun	clear	PRJEB38742	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR4565706	v1	train	shotgun	shotgun	clear	PRJEB38742	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR4564935	v1	train	shotgun	shotgun	clear	PRJEB38742	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR4562358	v1	train	shotgun	shotgun	clear	PRJEB38742	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR4564764	v1	train	shotgun	shotgun	clear	PRJEB38742	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR4563563	v1	train	shotgun	shotgun	clear	PRJEB38742	Ion Torrent Proton	SINGLE	METAGENOMIC		
+ERR479451	v1	heldout	shotgun	shotgun	clear	PRJEB6070	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+ERR479208	v1	heldout	shotgun	shotgun	clear	PRJEB6070	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+ERR479055	v1	heldout	shotgun	shotgun	clear	PRJEB6070	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+ERR480712	v1	heldout	shotgun	shotgun	clear	PRJEB6070	Illumina HiSeq 2000	SINGLE	METAGENOMIC		
+ERR480943	v1	heldout	shotgun	shotgun	clear	PRJEB6070	Illumina HiSeq 2000	SINGLE	METAGENOMIC		
+ERR480843	v1	heldout	shotgun	shotgun	clear	PRJEB6070	Illumina HiSeq 2000	SINGLE	METAGENOMIC		
+ERR481029	v1	heldout	shotgun	shotgun	clear	PRJEB6070	Illumina HiSeq 2000	SINGLE	METAGENOMIC		
+ERR479155	v1	heldout	shotgun	shotgun	clear	PRJEB6070	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+ERR480612	v1	heldout	shotgun	shotgun	clear	PRJEB6070	Illumina HiSeq 2000	SINGLE	METAGENOMIC		
+ERR479551	v1	heldout	shotgun	shotgun	clear	PRJEB6070	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+ERR479308	v1	heldout	shotgun	shotgun	clear	PRJEB6070	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+ERR479355	v1	heldout	shotgun	shotgun	clear	PRJEB6070	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+ERR475578	v1	heldout	amplicon	amplicon	clear	PRJEB6070	Illumina MiSeq	PAIRED	METAGENOMIC		
+ERR674133	v1	heldout	amplicon	amplicon	clear	PRJEB6070	Illumina MiSeq	PAIRED	METAGENOMIC		
+ERR475478	v1	heldout	amplicon	amplicon	clear	PRJEB6070	Illumina MiSeq	PAIRED	METAGENOMIC		
+ERR475525	v1	heldout	amplicon	amplicon	clear	PRJEB6070	Illumina MiSeq	PAIRED	METAGENOMIC		
+ERR674089	v1	heldout	amplicon	amplicon	clear	PRJEB6070	Illumina MiSeq	PAIRED	METAGENOMIC		
+ERR475521	v1	heldout	amplicon	amplicon	clear	PRJEB6070	Illumina MiSeq	PAIRED	METAGENOMIC		
+ERR674137	v1	heldout	amplicon	amplicon	clear	PRJEB6070	Illumina MiSeq	PAIRED	METAGENOMIC		
+ERR475493	v1	heldout	amplicon	amplicon	clear	PRJEB6070	Illumina MiSeq	PAIRED	METAGENOMIC		
+ERR475474	v1	heldout	amplicon	amplicon	clear	PRJEB6070	Illumina MiSeq	PAIRED	METAGENOMIC		
+ERR475574	v1	heldout	amplicon	amplicon	clear	PRJEB6070	Illumina MiSeq	PAIRED	METAGENOMIC		
+ERR475593	v1	heldout	amplicon	amplicon	clear	PRJEB6070	Illumina MiSeq	PAIRED	METAGENOMIC		
+ERR674085	v1	heldout	amplicon	amplicon	clear	PRJEB6070	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR26375302	v1	train	amplicon	amplicon	clear	PRJNA1027760	PacBio RS II	SINGLE	METAGENOMIC		
+SRR26375202	v1	train	amplicon	amplicon	clear	PRJNA1027760	PacBio RS II	SINGLE	METAGENOMIC		
+SRR26375406	v1	train	amplicon	amplicon	clear	PRJNA1027760	PacBio RS II	SINGLE	METAGENOMIC		
+SRR26375506	v1	train	amplicon	amplicon	clear	PRJNA1027760	PacBio RS II	SINGLE	METAGENOMIC		
+SRR26375102	v1	train	amplicon	amplicon	clear	PRJNA1027760	PacBio RS II	SINGLE	METAGENOMIC		
+SRR26375106	v1	train	amplicon	amplicon	clear	PRJNA1027760	PacBio RS II	SINGLE	METAGENOMIC		
+SRR26375502	v1	train	amplicon	amplicon	clear	PRJNA1027760	PacBio RS II	SINGLE	METAGENOMIC		
+SRR26375402	v1	train	amplicon	amplicon	clear	PRJNA1027760	PacBio RS II	SINGLE	METAGENOMIC		
+SRR26375206	v1	train	amplicon	amplicon	clear	PRJNA1027760	PacBio RS II	SINGLE	METAGENOMIC		
+SRR26375306	v1	train	amplicon	amplicon	clear	PRJNA1027760	PacBio RS II	SINGLE	METAGENOMIC		
+SRR26375457	v1	train	amplicon	amplicon	clear	PRJNA1027760	PacBio RS II	SINGLE	METAGENOMIC		
+SRR26375153	v1	train	amplicon	amplicon	clear	PRJNA1027760	PacBio RS II	SINGLE	METAGENOMIC		
+SRR26375557	v1	train	amplicon	amplicon	clear	PRJNA1027760	PacBio RS II	SINGLE	METAGENOMIC		
+SRR26375353	v1	train	amplicon	amplicon	clear	PRJNA1027760	PacBio RS II	SINGLE	METAGENOMIC		
+SRR26375253	v1	train	amplicon	amplicon	clear	PRJNA1027760	PacBio RS II	SINGLE	METAGENOMIC		
+SRR26982687	v1	train	shotgun	shotgun	clear	PRJNA1046438	NextSeq 2000	PAIRED	METAGENOMIC		
+SRR26982660	v1	train	shotgun	shotgun	clear	PRJNA1046438	NextSeq 2000	PAIRED	METAGENOMIC		
+SRR26982760	v1	train	shotgun	shotgun	clear	PRJNA1046438	NextSeq 2000	PAIRED	METAGENOMIC		
+SRR26982364	v1	train	shotgun	shotgun	clear	PRJNA1046438	NextSeq 2000	PAIRED	METAGENOMIC		
+SRR26982383	v1	train	shotgun	shotgun	clear	PRJNA1046438	NextSeq 2000	PAIRED	METAGENOMIC		
+SRR26982587	v1	train	shotgun	shotgun	clear	PRJNA1046438	NextSeq 2000	PAIRED	METAGENOMIC		
+SRR26982339	v1	train	shotgun	shotgun	clear	PRJNA1046438	NextSeq 2000	PAIRED	METAGENOMIC		
+SRR26982560	v1	train	shotgun	shotgun	clear	PRJNA1046438	NextSeq 2000	PAIRED	METAGENOMIC		
+SRR37798039	v1	train	shotgun	shotgun	clear	PRJNA1046438	NextSeq 2000	PAIRED	METAGENOMIC		
+SRR26982460	v1	train	shotgun	shotgun	clear	PRJNA1046438	NextSeq 2000	PAIRED	METAGENOMIC		
+SRR26982487	v1	train	shotgun	shotgun	clear	PRJNA1046438	NextSeq 2000	PAIRED	METAGENOMIC		
+SRR26982464	v1	train	shotgun	shotgun	clear	PRJNA1046438	NextSeq 2000	PAIRED	METAGENOMIC		
+SRR26982639	v1	train	shotgun	shotgun	clear	PRJNA1046438	NextSeq 2000	PAIRED	METAGENOMIC		
+SRR26982483	v1	train	shotgun	shotgun	clear	PRJNA1046438	NextSeq 2000	PAIRED	METAGENOMIC		
+SRR26982583	v1	train	shotgun	shotgun	clear	PRJNA1046438	NextSeq 2000	PAIRED	METAGENOMIC		
+SRR28199600	v1	train	shotgun	shotgun	clear	PRJNA1074773	Illumina MiSeq	PAIRED	GENOMIC		
+SRR28199604	v1	train	shotgun	shotgun	clear	PRJNA1074773	Illumina MiSeq	PAIRED	GENOMIC		
+SRR27920349	v1	train	shotgun	shotgun	clear	PRJNA1074773	Illumina MiSeq	PAIRED	GENOMIC		
+SRR28199608	v1	train	shotgun	shotgun	clear	PRJNA1074773	Illumina MiSeq	PAIRED	GENOMIC		
+SRR27920359	v1	train	shotgun	shotgun	clear	PRJNA1074773	Illumina MiSeq	PAIRED	GENOMIC		
+SRR28197416	v1	train	shotgun	shotgun	clear	PRJNA1074773	Illumina MiSeq	PAIRED	GENOMIC		
+SRR28199618	v1	train	shotgun	shotgun	clear	PRJNA1074773	Illumina MiSeq	PAIRED	GENOMIC		
+SRR28199610	v1	train	shotgun	shotgun	clear	PRJNA1074773	Illumina MiSeq	PAIRED	GENOMIC		
+SRR27920355	v1	train	shotgun	shotgun	clear	PRJNA1074773	Illumina MiSeq	PAIRED	GENOMIC		
+SRR27920351	v1	train	shotgun	shotgun	clear	PRJNA1074773	Illumina MiSeq	PAIRED	GENOMIC		
+SRR28199614	v1	train	shotgun	shotgun	clear	PRJNA1074773	Illumina MiSeq	PAIRED	GENOMIC		
+SRR28197436	v1	train	shotgun	shotgun	clear	PRJNA1074773	Illumina MiSeq	PAIRED	GENOMIC		
+SRR28197432	v1	train	shotgun	shotgun	clear	PRJNA1074773	Illumina MiSeq	PAIRED	GENOMIC		
+SRR27920371	v1	train	shotgun	shotgun	clear	PRJNA1074773	Illumina MiSeq	PAIRED	GENOMIC		
+SRR27920365	v1	train	shotgun	shotgun	clear	PRJNA1074773	Illumina MiSeq	PAIRED	GENOMIC		
+SRR28267157	v1	train	amplicon	amplicon	clear	PRJNA1082425	GridION	SINGLE	GENOMIC		
+SRR28267153	v1	train	amplicon	amplicon	clear	PRJNA1082425	GridION	SINGLE	GENOMIC		
+SRR28267106	v1	train	amplicon	amplicon	clear	PRJNA1082425	GridION	SINGLE	GENOMIC		
+SRR28267206	v1	train	low-info	low-info	clear	PRJNA1082425	GridION	SINGLE	GENOMIC		
+SRR28267202	v1	train	amplicon	amplicon	clear	PRJNA1082425	GridION	SINGLE	GENOMIC		
+SRR28267102	v1	train	amplicon	amplicon	clear	PRJNA1082425	GridION	SINGLE	GENOMIC		
+SRR28267116	v1	train	amplicon	amplicon	clear	PRJNA1082425	GridION	SINGLE	GENOMIC		
+SRR28267216	v1	train	amplicon	amplicon	clear	PRJNA1082425	GridION	SINGLE	GENOMIC		
+SRR28267212	v1	train	amplicon	amplicon	clear	PRJNA1082425	GridION	SINGLE	GENOMIC		
+SRR28267112	v1	train	amplicon	amplicon	clear	PRJNA1082425	GridION	SINGLE	GENOMIC		
+SRR28267247	v1	train	amplicon	amplicon	clear	PRJNA1082425	GridION	SINGLE	GENOMIC		
+SRR28267147	v1	train	amplicon	amplicon	clear	PRJNA1082425	GridION	SINGLE	GENOMIC		
+SRR28267143	v1	train	amplicon	amplicon	clear	PRJNA1082425	GridION	SINGLE	GENOMIC		
+SRR28267243	v1	train	amplicon	amplicon	clear	PRJNA1082425	GridION	SINGLE	GENOMIC		
+SRR28267236	v1	train	amplicon	amplicon	clear	PRJNA1082425	GridION	SINGLE	GENOMIC		
+SRR29228402	v1	heldout	shotgun	shotgun	clear	PRJNA1118035	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR29228406	v1	heldout	shotgun	shotgun	clear	PRJNA1118035	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR29228357	v1	heldout	shotgun	shotgun	clear	PRJNA1118035	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR29228353	v1	heldout	shotgun	shotgun	clear	PRJNA1118035	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR29228347	v1	heldout	shotgun	shotgun	clear	PRJNA1118035	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR29228343	v1	heldout	shotgun	shotgun	clear	PRJNA1118035	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR29228412	v1	heldout	shotgun	shotgun	clear	PRJNA1118035	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR29228416	v1	heldout	shotgun	shotgun	clear	PRJNA1118035	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR29228380	v1	heldout	shotgun	shotgun	clear	PRJNA1118035	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR29228367	v1	heldout	shotgun	shotgun	clear	PRJNA1118035	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR29228384	v1	heldout	shotgun	shotgun	clear	PRJNA1118035	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR29228363	v1	heldout	shotgun	shotgun	clear	PRJNA1118035	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR29228432	v1	heldout	shotgun	shotgun	clear	PRJNA1118035	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR29228336	v1	heldout	shotgun	shotgun	clear	PRJNA1118035	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR29228332	v1	heldout	shotgun	shotgun	clear	PRJNA1118035	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR29702723	v1	heldout	amplicon	amplicon	clear	PRJNA1131598	Illumina MiSeq	SINGLE	METAGENOMIC		
+SRR29702599	v1	heldout	amplicon	amplicon	clear	PRJNA1131598	Illumina MiSeq	SINGLE	METAGENOMIC		
+SRR29702499	v1	heldout	amplicon	amplicon	clear	PRJNA1131598	Illumina MiSeq	SINGLE	METAGENOMIC		
+SRR29702623	v1	heldout	amplicon	amplicon	clear	PRJNA1131598	Illumina MiSeq	SINGLE	METAGENOMIC		
+SRR29702423	v1	heldout	amplicon	amplicon	clear	PRJNA1131598	Illumina MiSeq	SINGLE	METAGENOMIC		
+SRR29702699	v1	heldout	amplicon	amplicon	clear	PRJNA1131598	Illumina MiSeq	SINGLE	METAGENOMIC		
+SRR29702523	v1	heldout	amplicon	amplicon	clear	PRJNA1131598	Illumina MiSeq	SINGLE	METAGENOMIC		
+SRR29702399	v1	heldout	low-info	low-info	clear	PRJNA1131598	Illumina MiSeq	SINGLE	METAGENOMIC		
+SRR29702527	v1	heldout	low-info	low-info	clear	PRJNA1131598	Illumina MiSeq	SINGLE	METAGENOMIC		
+SRR29702427	v1	heldout	amplicon	amplicon	clear	PRJNA1131598	Illumina MiSeq	SINGLE	METAGENOMIC		
+SRR29702627	v1	heldout	amplicon	amplicon	clear	PRJNA1131598	Illumina MiSeq	SINGLE	METAGENOMIC		
+SRR29702727	v1	heldout	amplicon	amplicon	clear	PRJNA1131598	Illumina MiSeq	SINGLE	METAGENOMIC		
+SRR29702472	v1	heldout	amplicon	amplicon	clear	PRJNA1131598	Illumina MiSeq	SINGLE	METAGENOMIC		
+SRR29702495	v1	heldout	amplicon	amplicon	clear	PRJNA1131598	Illumina MiSeq	SINGLE	METAGENOMIC		
+SRR29702595	v1	heldout	amplicon	amplicon	clear	PRJNA1131598	Illumina MiSeq	SINGLE	METAGENOMIC		
+SRR34280563	v1	train	amplicon	amplicon	clear	PRJNA1283282	PromethION	SINGLE	GENOMIC		
+SRR34280584	v1	train	amplicon	amplicon	clear	PRJNA1283282	PromethION	SINGLE	GENOMIC		
+SRR34280180	v1	train	amplicon	amplicon	clear	PRJNA1283282	PromethION	SINGLE	GENOMIC		
+SRR34280484	v1	train	amplicon	amplicon	clear	PRJNA1283282	PromethION	SINGLE	GENOMIC		
+SRR34280463	v1	train	amplicon	amplicon	clear	PRJNA1283282	PromethION	SINGLE	GENOMIC		
+SRR34280663	v1	train	amplicon	amplicon	clear	PRJNA1283282	PromethION	SINGLE	GENOMIC		
+SRR34280267	v1	train	amplicon	amplicon	clear	PRJNA1283282	PromethION	SINGLE	GENOMIC		
+SRR34280280	v1	train	amplicon	amplicon	clear	PRJNA1283282	PromethION	SINGLE	GENOMIC		
+SRR34280684	v1	train	amplicon	amplicon	clear	PRJNA1283282	PromethION	SINGLE	GENOMIC		
+SRR34280832	v1	train	amplicon	amplicon	clear	PRJNA1283282	PromethION	SINGLE	GENOMIC		
+SRR34280784	v1	train	low-info	low-info	clear	PRJNA1283282	PromethION	SINGLE	GENOMIC		
+SRR34280380	v1	train	amplicon	amplicon	clear	PRJNA1283282	PromethION	SINGLE	GENOMIC		
+SRR34280367	v1	train	amplicon	amplicon	clear	PRJNA1283282	PromethION	SINGLE	GENOMIC		
+SRR34280763	v1	train	amplicon	amplicon	clear	PRJNA1283282	PromethION	SINGLE	GENOMIC		
+SRR34280384	v1	train	amplicon	amplicon	clear	PRJNA1283282	PromethION	SINGLE	GENOMIC		
+SRR35267297	v1	heldout	amplicon	amplicon	clear	PRJNA1320699	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR35267270	v1	heldout	amplicon	amplicon	clear	PRJNA1320699	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR35267293	v1	heldout	amplicon	amplicon	clear	PRJNA1320699	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR35267274	v1	heldout	amplicon	amplicon	clear	PRJNA1320699	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR35267321	v1	heldout	amplicon	amplicon	clear	PRJNA1320699	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR35267325	v1	heldout	amplicon	amplicon	clear	PRJNA1320699	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR35267278	v1	heldout	amplicon	amplicon	clear	PRJNA1320699	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR35267268	v1	heldout	amplicon	amplicon	clear	PRJNA1320699	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR35267287	v1	heldout	amplicon	amplicon	clear	PRJNA1320699	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR35267260	v1	heldout	amplicon	amplicon	clear	PRJNA1320699	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR35267239	v1	heldout	amplicon	amplicon	clear	PRJNA1320699	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR35267283	v1	heldout	amplicon	amplicon	clear	PRJNA1320699	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR35267264	v1	heldout	amplicon	amplicon	clear	PRJNA1320699	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR35267311	v1	heldout	amplicon	amplicon	clear	PRJNA1320699	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR35267248	v1	heldout	amplicon	amplicon	clear	PRJNA1320699	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR905903	v1	train	amplicon	amplicon	clear	PRJNA208535	454 GS FLX Titanium	SINGLE	METAGENOMIC		
+SRR904730	v1	train	amplicon	amplicon	clear	PRJNA208535	454 GS FLX Titanium	SINGLE	METAGENOMIC		
+SRR904169	v1	train	amplicon	amplicon	clear	PRJNA208535	454 GS FLX Titanium	SINGLE	METAGENOMIC		
+SRR904334	v1	train	amplicon	amplicon	clear	PRJNA208535	454 GS FLX Titanium	SINGLE	METAGENOMIC		
+SRR906217	v1	train	amplicon	amplicon	clear	PRJNA208535	454 GS FLX Titanium	SINGLE	METAGENOMIC		
+SRR905356	v1	train	amplicon	amplicon	clear	PRJNA208535	454 GS FLX Titanium	SINGLE	METAGENOMIC		
+SRR905752	v1	train	amplicon	amplicon	clear	PRJNA208535	454 GS FLX Titanium	SINGLE	METAGENOMIC		
+SRR904861	v1	train	amplicon	amplicon	clear	PRJNA208535	454 GS FLX Titanium	SINGLE	METAGENOMIC		
+SRR905652	v1	train	amplicon	amplicon	clear	PRJNA208535	454 GS FLX Titanium	SINGLE	METAGENOMIC		
+SRR906317	v1	train	low-info	low-info	clear	PRJNA208535	454 GS FLX Titanium	SINGLE	METAGENOMIC		
+SRR904234	v1	train	low-info	low-info	clear	PRJNA208535	454 GS FLX Titanium	SINGLE	METAGENOMIC		
+SRR904630	v1	train	amplicon	amplicon	clear	PRJNA208535	454 GS FLX Titanium	SINGLE	METAGENOMIC		
+SRR13535618	v1	train	amplicon	amplicon	clear	PRJNA208535	Illumina HiSeq 2500	PAIRED	GENOMIC		
+SRR13552100	v1	train	amplicon	amplicon	clear	PRJNA208535	Illumina HiSeq 2500	PAIRED	GENOMIC		
+SRR13536759	v1	train	amplicon	amplicon	clear	PRJNA208535	Illumina MiSeq	PAIRED	GENOMIC		
+SRR13554382	v1	train	amplicon	amplicon	clear	PRJNA208535	Illumina HiSeq 2500	PAIRED	GENOMIC		
+SRR13536100	v1	train	amplicon	amplicon	clear	PRJNA208535	Illumina MiSeq	PAIRED	GENOMIC		
+SRR13552759	v1	train	amplicon	amplicon	clear	PRJNA208535	Illumina HiSeq 2500	PAIRED	GENOMIC		
+SRR13537185	v1	train	low-info	low-info	clear	PRJNA208535	Illumina HiSeq 2500	PAIRED	GENOMIC		
+SRR13555703	v1	train	amplicon	amplicon	clear	PRJNA208535	Illumina MiSeq	PAIRED	GENOMIC		
+SRR13535445	v1	train	amplicon	amplicon	clear	PRJNA208535	Illumina HiSeq 2500	PAIRED	GENOMIC		
+SRR13536504	v1	train	amplicon	amplicon	clear	PRJNA208535	Illumina HiSeq 2500	PAIRED	GENOMIC		
+SRR13552504	v1	train	amplicon	amplicon	clear	PRJNA208535	Illumina HiSeq 2500	PAIRED	GENOMIC		
+SRR5342487	v1	train	amplicon	amplicon	clear	PRJNA208535	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR32535847	v1	train	shotgun	shotgun	clear	PRJNA208535	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR32535843	v1	train	shotgun	shotgun	clear	PRJNA208535	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR32535857	v1	train	shotgun	shotgun	clear	PRJNA208535	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR32535853	v1	train	shotgun	shotgun	clear	PRJNA208535	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR32536136	v1	train	shotgun	shotgun	clear	PRJNA208535	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR32535877	v1	train	shotgun	shotgun	clear	PRJNA208535	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR32535873	v1	train	shotgun	shotgun	clear	PRJNA208535	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR32535894	v1	train	shotgun	shotgun	clear	PRJNA208535	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR32535867	v1	train	shotgun	shotgun	clear	PRJNA208535	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR32535880	v1	train	shotgun	shotgun	clear	PRJNA208535	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR32535863	v1	train	shotgun	shotgun	clear	PRJNA208535	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR32535884	v1	train	shotgun	shotgun	clear	PRJNA208535	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR5535991	v1	train	amplicon	amplicon	clear	PRJNA385350	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5535976	v1	train	amplicon	amplicon	clear	PRJNA385350	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5535995	v1	train	amplicon	amplicon	clear	PRJNA385350	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5535972	v1	train	amplicon	amplicon	clear	PRJNA385350	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5536033	v1	train	amplicon	amplicon	clear	PRJNA385350	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5536037	v1	train	amplicon	amplicon	clear	PRJNA385350	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5535999	v1	train	amplicon	amplicon	clear	PRJNA385350	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5536023	v1	train	low-info	low-info	clear	PRJNA385350	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5535937	v1	train	amplicon	amplicon	clear	PRJNA385350	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5536027	v1	train	amplicon	amplicon	clear	PRJNA385350	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5535989	v1	train	amplicon	amplicon	clear	PRJNA385350	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5535981	v1	train	amplicon	amplicon	clear	PRJNA385350	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5535727	v1	train	shotgun	shotgun	clear	PRJNA385350	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR5535772	v1	train	shotgun	shotgun	clear	PRJNA385350	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR5535766	v1	train	shotgun	shotgun	clear	PRJNA385350	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR5535762	v1	train	shotgun	shotgun	clear	PRJNA385350	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR5535737	v1	train	shotgun	shotgun	clear	PRJNA385350	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR5535733	v1	train	shotgun	shotgun	clear	PRJNA385350	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR5535746	v1	train	shotgun	shotgun	clear	PRJNA385350	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR5535742	v1	train	shotgun	shotgun	clear	PRJNA385350	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR5535756	v1	train	shotgun	shotgun	clear	PRJNA385350	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR5535752	v1	train	shotgun	shotgun	clear	PRJNA385350	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR5535753	v1	train	shotgun	shotgun	clear	PRJNA385350	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR5535757	v1	train	shotgun	shotgun	clear	PRJNA385350	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR5933347	v1	heldout	amplicon	amplicon	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5933247	v1	heldout	amplicon	amplicon	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5933343	v1	heldout	amplicon	amplicon	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5933316	v1	heldout	amplicon	amplicon	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5933216	v1	heldout	amplicon	amplicon	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5933212	v1	heldout	amplicon	amplicon	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5933312	v1	heldout	amplicon	amplicon	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5933306	v1	heldout	low-info	low-info	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5933302	v1	heldout	amplicon	amplicon	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5933257	v1	heldout	amplicon	amplicon	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5933357	v1	heldout	amplicon	amplicon	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5933353	v1	heldout	amplicon	amplicon	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5932521	v1	heldout	low-info	low-info	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5932621	v1	heldout	amplicon	amplicon	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5932625	v1	heldout	amplicon	amplicon	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5932578	v1	heldout	amplicon	amplicon	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5932525	v1	heldout	amplicon	amplicon	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5932497	v1	heldout	amplicon	amplicon	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5932597	v1	heldout	low-info	low-info	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5932570	v1	heldout	amplicon	amplicon	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5932593	v1	heldout	amplicon	amplicon	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5932574	v1	heldout	amplicon	amplicon	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5932493	v1	heldout	low-info	low-info	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5932529	v1	heldout	amplicon	amplicon	clear	PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR5946754	v1	train	shotgun	shotgun	clear	PRJNA398089	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR5935890	v1	train	shotgun	shotgun	clear	PRJNA398089	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR5946905	v1	train	shotgun	shotgun	clear	PRJNA398089	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR5935877	v1	train	shotgun	shotgun	clear	PRJNA398089	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR5950644	v1	train	shotgun	shotgun	clear	PRJNA398089	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR5950519	v1	train	shotgun	shotgun	clear	PRJNA398089	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR5946805	v1	train	shotgun	shotgun	clear	PRJNA398089	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR5935977	v1	train	shotgun	shotgun	clear	PRJNA398089	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR5950744	v1	train	shotgun	shotgun	clear	PRJNA398089	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR5947088	v1	train	shotgun	shotgun	clear	PRJNA398089	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR5946654	v1	train	shotgun	shotgun	clear	PRJNA398089	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR5935990	v1	train	shotgun	shotgun	clear	PRJNA398089	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR5949586	v1	train	metatranscriptome	metatranscriptome	clear	PRJNA398089	Illumina HiSeq 2000	PAIRED	METATRANSCRIPTOMIC		
+SRR5949182	v1	train	metatranscriptome	metatranscriptome	clear	PRJNA398089	Illumina HiSeq 2000	PAIRED	METATRANSCRIPTOMIC		
+SRR5949165	v1	train	metatranscriptome	metatranscriptome	clear	PRJNA398089	Illumina HiSeq 2000	PAIRED	METATRANSCRIPTOMIC		
+SRR5949561	v1	train	metatranscriptome	metatranscriptome	clear	PRJNA398089	Illumina HiSeq 2000	PAIRED	METATRANSCRIPTOMIC		
+SRR5949338	v1	train	metatranscriptome	metatranscriptome	clear	PRJNA398089	Illumina HiSeq 2000	PAIRED	METATRANSCRIPTOMIC		
+SRR5950419	v1	train	metatranscriptome	metatranscriptome	clear	PRJNA398089	Illumina HiSeq 2000	PAIRED	METATRANSCRIPTOMIC		
+SRR5949461	v1	train	metatranscriptome	metatranscriptome	clear	PRJNA398089	Illumina HiSeq 2000	PAIRED	METATRANSCRIPTOMIC		
+SRR5950340	v1	train	metatranscriptome	metatranscriptome	clear	PRJNA398089	Illumina HiSeq 2000	PAIRED	METATRANSCRIPTOMIC		
+SRR5949238	v1	train	metatranscriptome	metatranscriptome	clear	PRJNA398089	Illumina HiSeq 2000	PAIRED	METATRANSCRIPTOMIC		
+SRR5949486	v1	train	metatranscriptome	metatranscriptome	clear	PRJNA398089	Illumina HiSeq 2000	PAIRED	METATRANSCRIPTOMIC		
+SRR5949282	v1	train	metatranscriptome	metatranscriptome	clear	PRJNA398089	Illumina HiSeq 2000	PAIRED	METATRANSCRIPTOMIC		
+SRR5949265	v1	train	metatranscriptome	metatranscriptome	clear	PRJNA398089	Illumina HiSeq 2000	PAIRED	METATRANSCRIPTOMIC		
+SRR6704330	v1	train	amplicon	amplicon	clear	PRJNA398089	Illumina MiniSeq	PAIRED	METAGENOMIC		
+SRR6704334	v1	train	amplicon	amplicon	clear	PRJNA398089	Illumina MiniSeq	PAIRED	METAGENOMIC		
+SRR6704369	v1	train	amplicon	amplicon	clear	PRJNA398089	Illumina MiniSeq	PAIRED	METAGENOMIC		
+SRR6704269	v1	train	amplicon	amplicon	clear	PRJNA398089	Illumina MiniSeq	PAIRED	METAGENOMIC		
+SRR6704361	v1	train	amplicon	amplicon	clear	PRJNA398089	Illumina MiniSeq	PAIRED	METAGENOMIC		
+SRR6704386	v1	train	amplicon	amplicon	clear	PRJNA398089	Illumina MiniSeq	PAIRED	METAGENOMIC		
+SRR6704286	v1	train	amplicon	amplicon	clear	PRJNA398089	Illumina MiniSeq	PAIRED	METAGENOMIC		
+SRR6704261	v1	train	amplicon	amplicon	clear	PRJNA398089	Illumina MiniSeq	PAIRED	METAGENOMIC		
+SRR6704338	v1	train	amplicon	amplicon	clear	PRJNA398089	Illumina MiniSeq	PAIRED	METAGENOMIC		
+SRR6704238	v1	train	amplicon	amplicon	clear	PRJNA398089	Illumina MiniSeq	PAIRED	METAGENOMIC		
+SRR6704282	v1	train	amplicon	amplicon	clear	PRJNA398089	Illumina MiniSeq	PAIRED	METAGENOMIC		
+SRR6704265	v1	train	amplicon	amplicon	clear	PRJNA398089	Illumina MiniSeq	PAIRED	METAGENOMIC		
+SRR7584412	v1	train	amplicon	amplicon	clear	PRJNA482456	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR7555981	v1	train	amplicon	amplicon	clear	PRJNA482456	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR7555737	v1	train	amplicon	amplicon	clear	PRJNA482456	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR7556272	v1	train	amplicon	amplicon	clear	PRJNA482456	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR7584016	v1	train	amplicon	amplicon	clear	PRJNA482456	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR7584116	v1	train	amplicon	amplicon	clear	PRJNA482456	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR7584512	v1	train	amplicon	amplicon	clear	PRJNA482456	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR7555881	v1	train	amplicon	amplicon	clear	PRJNA482456	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR7556591	v1	train	amplicon	amplicon	clear	PRJNA482456	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR7584943	v1	train	amplicon	amplicon	clear	PRJNA482456	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR7556195	v1	train	amplicon	amplicon	clear	PRJNA482456	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR7556172	v1	train	amplicon	amplicon	clear	PRJNA482456	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR7584712	v1	train	amplicon	amplicon	clear	PRJNA482456	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR7584612	v1	train	amplicon	amplicon	clear	PRJNA482456	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR7556476	v1	train	amplicon	amplicon	clear	PRJNA482456	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR23250628	v1	heldout	amplicon	amplicon	clear	PRJNA608629	Illumina MiSeq	PAIRED	GENOMIC		
+SRR23250879	v1	heldout	amplicon	amplicon	clear	PRJNA608629	Illumina MiSeq	PAIRED	GENOMIC		
+SRR23250592	v1	heldout	amplicon	amplicon	clear	PRJNA608629	Illumina MiSeq	PAIRED	GENOMIC		
+SRR23250575	v1	heldout	amplicon	amplicon	clear	PRJNA608629	Illumina MiSeq	PAIRED	GENOMIC		
+SRR23250728	v1	heldout	amplicon	amplicon	clear	PRJNA608629	Illumina MiSeq	PAIRED	GENOMIC		
+SRR23250775	v1	heldout	amplicon	amplicon	clear	PRJNA608629	Illumina MiSeq	PAIRED	GENOMIC		
+SRR23250792	v1	heldout	amplicon	amplicon	clear	PRJNA608629	Illumina MiSeq	PAIRED	GENOMIC		
+SRR23250924	v1	heldout	amplicon	amplicon	clear	PRJNA608629	Illumina MiSeq	PAIRED	GENOMIC		
+SRR23250692	v1	heldout	amplicon	amplicon	clear	PRJNA608629	Illumina MiSeq	PAIRED	GENOMIC		
+SRR23250824	v1	heldout	amplicon	amplicon	clear	PRJNA608629	Illumina MiSeq	PAIRED	GENOMIC		
+SRR23250675	v1	heldout	amplicon	amplicon	clear	PRJNA608629	Illumina MiSeq	PAIRED	GENOMIC		
+SRR23250820	v1	heldout	amplicon	amplicon	clear	PRJNA608629	Illumina MiSeq	PAIRED	GENOMIC		
+SRR23250696	v1	heldout	amplicon	amplicon	clear	PRJNA608629	Illumina MiSeq	PAIRED	GENOMIC		
+SRR23250671	v1	heldout	amplicon	amplicon	clear	PRJNA608629	Illumina MiSeq	PAIRED	GENOMIC		
+SRR23250771	v1	heldout	amplicon	amplicon	clear	PRJNA608629	Illumina MiSeq	PAIRED	GENOMIC		
+SRR12121952	v1	train	shotgun	shotgun	clear	PRJNA642723	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR12114957	v1	train	shotgun	shotgun	clear	PRJNA642723	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR12114302	v1	train	shotgun	shotgun	clear	PRJNA642723	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR12122246	v1	train	shotgun	shotgun	clear	PRJNA642723	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR12114706	v1	train	shotgun	shotgun	clear	PRJNA642723	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR12122642	v1	train	shotgun	shotgun	clear	PRJNA642723	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR12122742	v1	train	shotgun	shotgun	clear	PRJNA642723	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR12114202	v1	train	shotgun	shotgun	clear	PRJNA642723	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR12122346	v1	train	shotgun	shotgun	clear	PRJNA642723	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR12114857	v1	train	shotgun	shotgun	clear	PRJNA642723	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR12115060	v1	train	shotgun	shotgun	clear	PRJNA642723	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR12114406	v1	train	shotgun	shotgun	clear	PRJNA642723	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR12105411	v1	train	metatranscriptome	metatranscriptome	clear	PRJNA642723	Illumina HiSeq 2500	PAIRED	METATRANSCRIPTOMIC		
+SRR12105511	v1	train	metatranscriptome	metatranscriptome	clear	PRJNA642723	Illumina HiSeq 2500	PAIRED	METATRANSCRIPTOMIC		
+SRR12105448	v1	train	metatranscriptome	metatranscriptome	clear	PRJNA642723	Illumina HiSeq 2500	PAIRED	METATRANSCRIPTOMIC		
+SRR12105548	v1	train	metatranscriptome	metatranscriptome	clear	PRJNA642723	Illumina HiSeq 2500	PAIRED	METATRANSCRIPTOMIC		
+SRR12105515	v1	train	metatranscriptome	metatranscriptome	clear	PRJNA642723	Illumina HiSeq 2500	PAIRED	METATRANSCRIPTOMIC		
+SRR12105415	v1	train	metatranscriptome	metatranscriptome	clear	PRJNA642723	Illumina HiSeq 2500	PAIRED	METATRANSCRIPTOMIC		
+SRR12105440	v1	train	metatranscriptome	metatranscriptome	clear	PRJNA642723	Illumina HiSeq 2500	PAIRED	METATRANSCRIPTOMIC		
+SRR12105540	v1	train	metatranscriptome	metatranscriptome	clear	PRJNA642723	Illumina HiSeq 2500	PAIRED	METATRANSCRIPTOMIC		
+SRR12105544	v1	train	metatranscriptome	metatranscriptome	clear	PRJNA642723	Illumina HiSeq 2500	PAIRED	METATRANSCRIPTOMIC		
+SRR12105444	v1	train	metatranscriptome	metatranscriptome	clear	PRJNA642723	Illumina HiSeq 2500	PAIRED	METATRANSCRIPTOMIC		
+SRR12105419	v1	train	metatranscriptome	metatranscriptome	clear	PRJNA642723	Illumina HiSeq 2500	PAIRED	METATRANSCRIPTOMIC		
+SRR12105519	v1	train	metatranscriptome	metatranscriptome	clear	PRJNA642723	Illumina HiSeq 2500	PAIRED	METATRANSCRIPTOMIC		
+SRR12881843	v1	train	amplicon	amplicon	clear	PRJNA669258	Ion Torrent S5 XL	SINGLE	GENOMIC		
+SRR12881712	v1	train	amplicon	amplicon	clear	PRJNA669258	Ion Torrent S5 XL	SINGLE	GENOMIC		
+SRR12881716	v1	train	amplicon	amplicon	clear	PRJNA669258	Ion Torrent S5 XL	SINGLE	GENOMIC		
+SRR12881847	v1	train	amplicon	amplicon	clear	PRJNA669258	Ion Torrent S5 XL	SINGLE	GENOMIC		
+SRR12881812	v1	train	amplicon	amplicon	clear	PRJNA669258	Ion Torrent S5 XL	SINGLE	GENOMIC		
+SRR12881743	v1	train	amplicon	amplicon	clear	PRJNA669258	Ion Torrent S5 XL	SINGLE	GENOMIC		
+SRR12881747	v1	train	amplicon	amplicon	clear	PRJNA669258	Ion Torrent S5 XL	SINGLE	GENOMIC		
+SRR12881816	v1	train	amplicon	amplicon	clear	PRJNA669258	Ion Torrent S5 XL	SINGLE	GENOMIC		
+SRR12881753	v1	train	amplicon	amplicon	clear	PRJNA669258	Ion Torrent S5 XL	SINGLE	GENOMIC		
+SRR12881802	v1	train	amplicon	amplicon	clear	PRJNA669258	Ion Torrent S5 XL	SINGLE	GENOMIC		
+SRR12881806	v1	train	amplicon	amplicon	clear	PRJNA669258	Ion Torrent S5 XL	SINGLE	GENOMIC		
+SRR12881757	v1	train	amplicon	amplicon	clear	PRJNA669258	Ion Torrent S5 XL	SINGLE	GENOMIC		
+SRR12881702	v1	train	amplicon	amplicon	clear	PRJNA669258	Ion Torrent S5 XL	SINGLE	GENOMIC		
+SRR12881853	v1	train	amplicon	amplicon	clear	PRJNA669258	Ion Torrent S5 XL	SINGLE	GENOMIC		
+SRR12881857	v1	train	amplicon	amplicon	clear	PRJNA669258	Ion Torrent S5 XL	SINGLE	GENOMIC		
+SRR14039667	v1	heldout	metatranscriptome	metatranscriptome	clear	PRJNA716119	HiSeq X Ten	PAIRED	METATRANSCRIPTOMIC		
+SRR14039836	v1	heldout	metatranscriptome	metatranscriptome	near-threshold	PRJNA716119	HiSeq X Ten	PAIRED	METATRANSCRIPTOMIC		
+SRR14039680	v1	heldout	metatranscriptome	metatranscriptome	clear	PRJNA716119	HiSeq X Ten	PAIRED	METATRANSCRIPTOMIC		
+SRR14039936	v1	heldout	metatranscriptome	metatranscriptome	near-threshold	PRJNA716119	HiSeq X Ten	PAIRED	METATRANSCRIPTOMIC		
+SRR14039780	v1	heldout	metatranscriptome	metatranscriptome	clear	PRJNA716119	HiSeq X Ten	PAIRED	METATRANSCRIPTOMIC		
+SRR14039767	v1	heldout	metatranscriptome	metatranscriptome	clear	PRJNA716119	HiSeq X Ten	PAIRED	METATRANSCRIPTOMIC		
+SRR14039567	v1	heldout	metatranscriptome	metatranscriptome	clear	PRJNA716119	HiSeq X Ten	PAIRED	METATRANSCRIPTOMIC		
+SRR14039580	v1	heldout	metatranscriptome	metatranscriptome	clear	PRJNA716119	HiSeq X Ten	PAIRED	METATRANSCRIPTOMIC		
+SRR14040000	v1	heldout	metatranscriptome	metatranscriptome	clear	PRJNA716119	HiSeq X Ten	PAIRED	METATRANSCRIPTOMIC		
+SRR14039888	v1	heldout	metatranscriptome	metatranscriptome	near-threshold	PRJNA716119	HiSeq X Ten	PAIRED	METATRANSCRIPTOMIC		
+SRR14039988	v1	heldout	metatranscriptome	metatranscriptome	clear	PRJNA716119	HiSeq X Ten	PAIRED	METATRANSCRIPTOMIC		
+SRR14039563	v1	heldout	metatranscriptome	metatranscriptome	clear	PRJNA716119	HiSeq X Ten	PAIRED	METATRANSCRIPTOMIC		
+SRR14039584	v1	heldout	metatranscriptome	metatranscriptome	clear	PRJNA716119	HiSeq X Ten	PAIRED	METATRANSCRIPTOMIC		
+SRR14039784	v1	heldout	metatranscriptome	shotgun	near-threshold	PRJNA716119	HiSeq X Ten	PAIRED	METATRANSCRIPTOMIC		
+SRR14039932	v1	heldout	metatranscriptome	metatranscriptome	clear	PRJNA716119	HiSeq X Ten	PAIRED	METATRANSCRIPTOMIC		
+SRR15647957	v1	heldout	shotgun	shotgun	clear	PRJNA758208	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR15647953	v1	heldout	shotgun	shotgun	clear	PRJNA758208	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR15647906	v1	heldout	shotgun	shotgun	clear	PRJNA758208	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR15647902	v1	heldout	shotgun	shotgun	clear	PRJNA758208	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR15647916	v1	heldout	shotgun	shotgun	clear	PRJNA758208	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR15647912	v1	heldout	shotgun	shotgun	clear	PRJNA758208	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR15647947	v1	heldout	shotgun	shotgun	clear	PRJNA758208	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR15647943	v1	heldout	shotgun	shotgun	clear	PRJNA758208	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR15647936	v1	heldout	shotgun	shotgun	clear	PRJNA758208	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR15647932	v1	heldout	shotgun	shotgun	clear	PRJNA758208	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR15647988	v1	heldout	shotgun	shotgun	clear	PRJNA758208	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR15647980	v1	heldout	shotgun	shotgun	clear	PRJNA758208	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR15674185	v1	heldout	shotgun	shotgun	clear	PRJNA758208	BGISEQ-500	PAIRED	METAGENOMIC		
+SRR15674162	v1	heldout	shotgun	shotgun	clear	PRJNA758208	BGISEQ-500	PAIRED	METAGENOMIC		
+SRR15674181	v1	heldout	shotgun	shotgun	clear	PRJNA758208	BGISEQ-500	PAIRED	METAGENOMIC		
+SRR15674166	v1	heldout	shotgun	shotgun	clear	PRJNA758208	BGISEQ-500	PAIRED	METAGENOMIC		
+SRR15674133	v1	heldout	shotgun	shotgun	clear	PRJNA758208	BGISEQ-500	PAIRED	METAGENOMIC		
+SRR15674233	v1	heldout	shotgun	shotgun	clear	PRJNA758208	BGISEQ-500	PAIRED	METAGENOMIC		
+SRR15674189	v1	heldout	shotgun	shotgun	clear	PRJNA758208	BGISEQ-500	PAIRED	METAGENOMIC		
+SRR15674237	v1	heldout	shotgun	shotgun	clear	PRJNA758208	BGISEQ-500	PAIRED	METAGENOMIC		
+SRR15674137	v1	heldout	shotgun	shotgun	clear	PRJNA758208	BGISEQ-500	PAIRED	METAGENOMIC		
+SRR15674199	v1	heldout	shotgun	shotgun	clear	PRJNA758208	BGISEQ-500	PAIRED	METAGENOMIC		
+SRR15674223	v1	heldout	shotgun	shotgun	clear	PRJNA758208	BGISEQ-500	PAIRED	METAGENOMIC		
+SRR15674227	v1	heldout	shotgun	shotgun	clear	PRJNA758208	BGISEQ-500	PAIRED	METAGENOMIC		
+SRR18491114	v1	train	shotgun	shotgun	clear	PRJNA820119	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR18490999	v1	train	shotgun	shotgun	clear	PRJNA820119	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR18491249	v1	train	shotgun	shotgun	clear	PRJNA820119	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR18491214	v1	train	shotgun	shotgun	clear	PRJNA820119	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR18491049	v1	train	shotgun	shotgun	clear	PRJNA820119	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR18491210	v1	train	shotgun	shotgun	clear	PRJNA820119	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR18491110	v1	train	shotgun	shotgun	clear	PRJNA820119	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR18491245	v1	train	shotgun	shotgun	clear	PRJNA820119	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR18490995	v1	train	shotgun	shotgun	clear	PRJNA820119	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR18491118	v1	train	shotgun	shotgun	clear	PRJNA820119	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR18491218	v1	train	shotgun	shotgun	clear	PRJNA820119	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR18491045	v1	train	shotgun	shotgun	clear	PRJNA820119	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR18491014	v1	train	shotgun	shotgun	clear	PRJNA820119	PromethION	SINGLE	METAGENOMIC		
+SRR18491149	v1	train	shotgun	shotgun	clear	PRJNA820119	PromethION	SINGLE	METAGENOMIC		
+SRR18491314	v1	train	shotgun	shotgun	clear	PRJNA820119	PromethION	SINGLE	METAGENOMIC		
+SRR18491310	v1	train	shotgun	shotgun	clear	PRJNA820119	PromethION	SINGLE	METAGENOMIC		
+SRR18491010	v1	train	shotgun	shotgun	clear	PRJNA820119	PromethION	SINGLE	METAGENOMIC		
+SRR18491018	v1	train	shotgun	shotgun	clear	PRJNA820119	PromethION	SINGLE	METAGENOMIC		
+SRR18490972	v1	train	shotgun	shotgun	clear	PRJNA820119	PromethION	SINGLE	METAGENOMIC		
+SRR18491145	v1	train	shotgun	shotgun	clear	PRJNA820119	PromethION	SINGLE	METAGENOMIC		
+SRR18491318	v1	train	shotgun	shotgun	clear	PRJNA820119	PromethION	SINGLE	METAGENOMIC		
+SRR18491141	v1	train	shotgun	shotgun	clear	PRJNA820119	PromethION	SINGLE	METAGENOMIC		
+SRR18490976	v1	train	shotgun	shotgun	clear	PRJNA820119	PromethION	SINGLE	METAGENOMIC		
+SRR18490962	v1	train	shotgun	shotgun	clear	PRJNA820119	PromethION	SINGLE	METAGENOMIC		
+SRR21104574	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104578	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104535	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104564	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104583	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104587	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104534	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104586	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104582	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104575	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104579	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104553	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104548	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104554	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104550	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104558	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104570	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104568	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104560	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104569	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104561	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104565	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104571	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104551	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104544	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104540	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104539	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104538	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104541	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104545	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104547	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104543	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR21104546	v1	train	shotgun	shotgun	clear	PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR22350835	v1	heldout	amplicon	amplicon	clear	PRJNA903474	Sequel II	SINGLE	METAGENOMIC		
+SRR36398944	v1	heldout	amplicon	amplicon	clear	PRJNA903474	Sequel II	SINGLE	METAGENOMIC		
+SRR22350783	v1	heldout	amplicon	amplicon	clear	PRJNA903474	Sequel II	SINGLE	METAGENOMIC		
+SRR22350935	v1	heldout	amplicon	amplicon	clear	PRJNA903474	Sequel II	SINGLE	METAGENOMIC		
+SRR22350968	v1	heldout	amplicon	amplicon	clear	PRJNA903474	Sequel II	SINGLE	METAGENOMIC		
+SRR36399073	v1	heldout	amplicon	amplicon	clear	PRJNA903474	Sequel II	SINGLE	METAGENOMIC		
+SRR36399094	v1	heldout	amplicon	amplicon	clear	PRJNA903474	Sequel II	SINGLE	METAGENOMIC		
+SRR22351002	v1	heldout	amplicon	amplicon	clear	PRJNA903474	Sequel II	SINGLE	METAGENOMIC		
+SRR22350868	v1	heldout	amplicon	amplicon	clear	PRJNA903474	Sequel II	SINGLE	METAGENOMIC		
+SRR36399077	v1	heldout	amplicon	amplicon	clear	PRJNA903474	Sequel II	SINGLE	METAGENOMIC		
+SRR22351006	v1	heldout	amplicon	amplicon	clear	PRJNA903474	Sequel II	SINGLE	METAGENOMIC		
+SRR36399090	v1	heldout	amplicon	amplicon	clear	PRJNA903474	Sequel II	SINGLE	METAGENOMIC		
+SRR36398940	v1	heldout	amplicon	amplicon	clear	PRJNA903474	Sequel II	SINGLE	METAGENOMIC		
+SRR22350931	v1	heldout	amplicon	amplicon	clear	PRJNA903474	Sequel II	SINGLE	METAGENOMIC		
+SRR22350787	v1	heldout	amplicon	amplicon	clear	PRJNA903474	Sequel II	SINGLE	METAGENOMIC		
+SRR22719221	v1	train	amplicon	amplicon	clear	PRJNA911205	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR22719321	v1	train	amplicon	amplicon	clear	PRJNA911205	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR22719425	v1	train	amplicon	amplicon	clear	PRJNA911205	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR22719421	v1	train	amplicon	amplicon	clear	PRJNA911205	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR22719278	v1	train	amplicon	amplicon	clear	PRJNA911205	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR22719378	v1	train	amplicon	amplicon	clear	PRJNA911205	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR22719178	v1	train	amplicon	amplicon	clear	PRJNA911205	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR22719325	v1	train	amplicon	amplicon	clear	PRJNA911205	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR22719225	v1	train	amplicon	amplicon	clear	PRJNA911205	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR22719197	v1	train	amplicon	amplicon	clear	PRJNA911205	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR22719170	v1	train	amplicon	amplicon	clear	PRJNA911205	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR22719297	v1	train	amplicon	amplicon	clear	PRJNA911205	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR36000386	v1	train	shotgun	shotgun	clear	PRJNA911205	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR36000538	v1	train	shotgun	shotgun	clear	PRJNA911205	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR35999829	v1	train	shotgun	shotgun	clear	PRJNA911205	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR36000361	v1	train	shotgun	shotgun	clear	PRJNA911205	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR36000438	v1	train	shotgun	shotgun	clear	PRJNA911205	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR35999929	v1	train	shotgun	shotgun	clear	PRJNA911205	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR36000261	v1	train	shotgun	shotgun	clear	PRJNA911205	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR22682868	v1	train	shotgun	shotgun	clear	PRJNA911205	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR35999778	v1	train	shotgun	shotgun	clear	PRJNA911205	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR36000286	v1	train	shotgun	shotgun	clear	PRJNA911205	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR35999725	v1	train	shotgun	shotgun	clear	PRJNA911205	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR35999993	v1	train	shotgun	shotgun	clear	PRJNA911205	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR23640962	v1	train	amplicon	amplicon	clear	PRJNA932855	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR23640963	v1	train	amplicon	amplicon	clear	PRJNA932855	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR23640959	v1	train	amplicon	amplicon	clear	PRJNA932855	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR23640961	v1	train	amplicon	amplicon	clear	PRJNA932855	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR23640965	v1	train	amplicon	mixed	clear	PRJNA932855	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR23640964	v1	train	amplicon	amplicon	clear	PRJNA932855	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR23640960	v1	train	amplicon	amplicon	clear	PRJNA932855	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR23476966	v1	train	amplicon	amplicon	near-threshold	PRJNA932855	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR23476981	v1	train	amplicon	amplicon	clear	PRJNA932855	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR23477151	v1	train	amplicon	amplicon	clear	PRJNA932855	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR23477051	v1	train	amplicon	amplicon	clear	PRJNA932855	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR23477055	v1	train	amplicon	amplicon	clear	PRJNA932855	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR23477208	v1	train	amplicon	amplicon	clear	PRJNA932855	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR23477155	v1	train	amplicon	amplicon	clear	PRJNA932855	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR23477108	v1	train	amplicon	amplicon	clear	PRJNA932855	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR23476962	v1	train	amplicon	amplicon	near-threshold	PRJNA932855	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR23476985	v1	train	amplicon	amplicon	clear	PRJNA932855	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR23477008	v1	train	amplicon	amplicon	clear	PRJNA932855	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR23477100	v1	train	amplicon	amplicon	clear	PRJNA932855	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR24761039	v1	train	amplicon	amplicon	clear	PRJNA955917	Illumina MiSeq	PAIRED	METATRANSCRIPTOMIC		
+SRR24760953	v1	train	amplicon	amplicon	clear	PRJNA955917	Illumina MiSeq	PAIRED	METATRANSCRIPTOMIC		
+SRR24760957	v1	train	amplicon	amplicon	clear	PRJNA955917	Illumina MiSeq	PAIRED	METATRANSCRIPTOMIC		
+SRR24761035	v1	train	amplicon	amplicon	clear	PRJNA955917	Illumina MiSeq	PAIRED	METATRANSCRIPTOMIC		
+SRR24761031	v1	train	amplicon	amplicon	clear	PRJNA955917	Illumina MiSeq	PAIRED	METATRANSCRIPTOMIC		
+SRR24761025	v1	train	amplicon	amplicon	clear	PRJNA955917	Illumina MiSeq	PAIRED	METATRANSCRIPTOMIC		
+SRR24761021	v1	train	amplicon	amplicon	clear	PRJNA955917	Illumina MiSeq	PAIRED	METATRANSCRIPTOMIC		
+SRR24761029	v1	train	amplicon	amplicon	clear	PRJNA955917	Illumina MiSeq	PAIRED	METATRANSCRIPTOMIC		
+SRR24761005	v1	train	amplicon	amplicon	clear	PRJNA955917	Illumina MiSeq	PAIRED	METATRANSCRIPTOMIC		
+SRR24760988	v1	train	amplicon	amplicon	clear	PRJNA955917	Illumina MiSeq	PAIRED	METATRANSCRIPTOMIC		
+SRR24761001	v1	train	amplicon	amplicon	clear	PRJNA955917	Illumina MiSeq	PAIRED	METATRANSCRIPTOMIC		
+SRR24760963	v1	train	amplicon	amplicon	clear	PRJNA955917	Illumina MiSeq	PAIRED	METATRANSCRIPTOMIC		
+SRR24760984	v1	train	amplicon	amplicon	clear	PRJNA955917	Illumina MiSeq	PAIRED	METATRANSCRIPTOMIC		
+SRR24761009	v1	train	amplicon	amplicon	clear	PRJNA955917	Illumina MiSeq	PAIRED	METATRANSCRIPTOMIC		
+SRR24760967	v1	train	amplicon	amplicon	clear	PRJNA955917	Illumina MiSeq	PAIRED	METATRANSCRIPTOMIC		
+SRR35865893	e013	train	shotgun	shotgun	clear	PRJNA1195215	Illumina NovaSeq 6000	SINGLE	METAGENOMIC		
+SRR35866539	e013	train	shotgun	shotgun	near-threshold	PRJNA1195215	Illumina NovaSeq 6000	SINGLE	METAGENOMIC		
+SRR35866360	e013	train	shotgun	shotgun	clear	PRJNA1195215	Illumina NovaSeq 6000	SINGLE	METAGENOMIC		
+SRR35866387	e013	train	shotgun	metatranscriptome	conflicting	PRJNA1195215	Illumina NovaSeq 6000	SINGLE	METAGENOMIC		
+SRR35867302	e013	train	shotgun	shotgun	near-threshold	PRJNA1195215	Illumina NovaSeq 6000	SINGLE	METAGENOMIC		
+SRR35866935	e013	train	shotgun	shotgun	clear	PRJNA1195215	Illumina NovaSeq 6000	SINGLE	METAGENOMIC		
+SRR35865874	e013	train	shotgun	shotgun	clear	PRJNA1195215	Illumina NovaSeq 6000	SINGLE	METAGENOMIC		
+SRR35867606	e013	train	shotgun	metatranscriptome	conflicting	PRJNA1195215	Illumina NovaSeq 6000	SINGLE	METAGENOMIC		
+SRR35865974	e013	train	shotgun	metatranscriptome	conflicting	PRJNA1195215	Illumina NovaSeq 6000	SINGLE	METAGENOMIC		
+SRR35866287	e013	train	shotgun	shotgun	clear	PRJNA1195215	Illumina NovaSeq 6000	SINGLE	METAGENOMIC		
+SRR35867202	e013	train	shotgun	shotgun	clear	PRJNA1195215	Illumina NovaSeq 6000	SINGLE	METAGENOMIC		
+SRR35866439	e013	train	shotgun	shotgun	clear	PRJNA1195215	Illumina NovaSeq 6000	SINGLE	METAGENOMIC		
+ERR7738276	e013	train	shotgun	shotgun	clear	PRJEB49206	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR7738937	e013	train	shotgun	shotgun	clear	PRJEB49206	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR7738562	e013	train	shotgun	shotgun	clear	PRJEB49206	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR7738633	e013	train	shotgun	shotgun	clear	PRJEB49206	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR7738546	e013	train	shotgun	mixed	clear	PRJEB49206	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR7738547	e013	train	shotgun	shotgun	clear	PRJEB49206	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR7738665	e013	train	shotgun	shotgun	clear	PRJEB49206	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR7738620	e013	train	shotgun	shotgun	clear	PRJEB49206	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR7738549	e013	train	shotgun	mixed	conflicting	PRJEB49206	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR7738514	e013	train	shotgun	shotgun	clear	PRJEB49206	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR7738597	e013	train	shotgun	shotgun	clear	PRJEB49206	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR7738578	e013	train	shotgun	shotgun	clear	PRJEB49206	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR13386353	e013	train	amplicon	amplicon	clear	PRJEB77729	Illumina MiSeq	PAIRED	GENOMIC		
+ERR13386757	e013	train	amplicon	amplicon	clear	PRJEB77729	Illumina MiSeq	PAIRED	GENOMIC		
+ERR13387735	e013	train	amplicon	amplicon	clear	PRJEB77729	Illumina MiSeq	PAIRED	GENOMIC		
+ERR13387568	e013	train	amplicon	amplicon	clear	PRJEB77729	Illumina MiSeq	PAIRED	GENOMIC		
+ERR13387331	e013	train	amplicon	amplicon	clear	PRJEB77729	Illumina MiSeq	PAIRED	GENOMIC		
+ERR13387468	e013	train	amplicon	amplicon	clear	PRJEB77729	Illumina MiSeq	PAIRED	GENOMIC		
+ERR13387231	e013	train	amplicon	amplicon	clear	PRJEB77729	Illumina MiSeq	PAIRED	GENOMIC		
+ERR13387883	e013	train	amplicon	amplicon	clear	PRJEB77729	Illumina MiSeq	PAIRED	GENOMIC		
+ERR13386806	e013	train	amplicon	amplicon	clear	PRJEB77729	Illumina MiSeq	PAIRED	GENOMIC		
+ERR13387635	e013	train	amplicon	amplicon	clear	PRJEB77729	Illumina MiSeq	PAIRED	GENOMIC		
+ERR13387864	e013	train	amplicon	amplicon	clear	PRJEB77729	Illumina MiSeq	PAIRED	GENOMIC		
+ERR13386657	e013	train	amplicon	amplicon	clear	PRJEB77729	Illumina MiSeq	PAIRED	GENOMIC		
+ERR13881949	e013	train	shotgun	shotgun	clear	PRJEB77729	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR13882000	e013	train	shotgun	shotgun	clear	PRJEB77729	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR13882004	e013	train	shotgun	shotgun	clear	PRJEB77729	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR13881945	e013	train	shotgun	shotgun	clear	PRJEB77729	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR13882008	e013	train	shotgun	shotgun	clear	PRJEB77729	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR13881941	e013	train	shotgun	shotgun	clear	PRJEB77729	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR13881955	e013	train	shotgun	shotgun	clear	PRJEB77729	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR13882018	e013	train	shotgun	shotgun	clear	PRJEB77729	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR13881951	e013	train	shotgun	shotgun	clear	PRJEB77729	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR13881959	e013	train	shotgun	shotgun	clear	PRJEB77729	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR13882010	e013	train	shotgun	shotgun	clear	PRJEB77729	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR13882014	e013	train	shotgun	shotgun	clear	PRJEB77729	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR23994918	e013	train	shotgun	shotgun	clear	PRJNA947616	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR23994514	e013	train	shotgun	shotgun	clear	PRJNA947616	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR23994749	e013	train	shotgun	shotgun	clear	PRJNA947616	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR23994649	e013	train	shotgun	shotgun	clear	PRJNA947616	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR23994414	e013	train	shotgun	shotgun	clear	PRJNA947616	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR23994818	e013	train	shotgun	shotgun	clear	PRJNA947616	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR23994449	e013	train	shotgun	shotgun	clear	PRJNA947616	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR23994614	e013	train	shotgun	shotgun	clear	PRJNA947616	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR23994714	e013	train	shotgun	shotgun	clear	PRJNA947616	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR23994549	e013	train	shotgun	shotgun	clear	PRJNA947616	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR23994945	e013	train	shotgun	shotgun	clear	PRJNA947616	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR23994710	e013	train	shotgun	shotgun	clear	PRJNA947616	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR31096580	e013	train	amplicon	amplicon	clear	PRJNA1177009	Illumina MiSeq	PAIRED	GENOMIC		
+SRR31096567	e013	train	amplicon	amplicon	clear	PRJNA1177009	Illumina MiSeq	PAIRED	GENOMIC		
+SRR31096467	e013	train	amplicon	amplicon	clear	PRJNA1177009	Illumina MiSeq	PAIRED	GENOMIC		
+SRR31096480	e013	train	amplicon	amplicon	clear	PRJNA1177009	Illumina MiSeq	PAIRED	GENOMIC		
+SRR31096680	e013	train	amplicon	amplicon	clear	PRJNA1177009	Illumina MiSeq	PAIRED	GENOMIC		
+SRR31096667	e013	train	amplicon	amplicon	clear	PRJNA1177009	Illumina MiSeq	PAIRED	GENOMIC		
+SRR31096363	e013	train	amplicon	amplicon	clear	PRJNA1177009	Illumina MiSeq	PAIRED	GENOMIC		
+SRR31096767	e013	train	amplicon	amplicon	clear	PRJNA1177009	Illumina MiSeq	PAIRED	GENOMIC		
+SRR31096780	e013	train	amplicon	amplicon	clear	PRJNA1177009	Illumina MiSeq	PAIRED	GENOMIC		
+SRR31096384	e013	train	amplicon	amplicon	clear	PRJNA1177009	Illumina MiSeq	PAIRED	GENOMIC		
+SRR31096763	e013	train	amplicon	amplicon	clear	PRJNA1177009	Illumina MiSeq	PAIRED	GENOMIC		
+SRR31096367	e013	train	amplicon	amplicon	clear	PRJNA1177009	Illumina MiSeq	PAIRED	GENOMIC		
+SRR31120160	e013	train	shotgun	shotgun	near-threshold	PRJNA1177009	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR31120187	e013	train	shotgun	shotgun	clear	PRJNA1177009	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR31120087	e013	train	shotgun	shotgun	clear	PRJNA1177009	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR31120060	e013	train	shotgun	shotgun	clear	PRJNA1177009	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR31120260	e013	train	shotgun	shotgun	clear	PRJNA1177009	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR31120287	e013	train	shotgun	shotgun	clear	PRJNA1177009	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR31120139	e013	train	shotgun	shotgun	clear	PRJNA1177009	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR31120039	e013	train	shotgun	shotgun	near-threshold	PRJNA1177009	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR31120264	e013	train	shotgun	shotgun	clear	PRJNA1177009	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR31120283	e013	train	shotgun	shotgun	clear	PRJNA1177009	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR31120083	e013	train	shotgun	shotgun	clear	PRJNA1177009	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR31120239	e013	train	shotgun	shotgun	conflicting	PRJNA1177009	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR24889973	e013	train	shotgun	shotgun	near-threshold	PRJNA982400	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR24889722	e013	train	shotgun	shotgun	clear	PRJNA982400	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR24889994	e013	train	shotgun	shotgun	clear	PRJNA982400	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR24890003	e013	train	shotgun	shotgun	clear	PRJNA982400	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR24889894	e013	train	shotgun	shotgun	clear	PRJNA982400	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR24889873	e013	train	shotgun	shotgun	clear	PRJNA982400	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR24889698	e013	train	shotgun	shotgun	clear	PRJNA982400	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR24889798	e013	train	shotgun	shotgun	clear	PRJNA982400	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR24889890	e013	train	shotgun	shotgun	clear	PRJNA982400	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR24889877	e013	train	shotgun	shotgun	clear	PRJNA982400	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR24889977	e013	train	shotgun	shotgun	clear	PRJNA982400	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR24889990	e013	train	shotgun	shotgun	clear	PRJNA982400	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR1729429	e013	heldout	shotgun	shotgun	clear	PRJEB17632	Illumina HiSeq 2000	SINGLE	METAGENOMIC		
+ERR1727423	e013	heldout	shotgun	shotgun	clear	PRJEB17632	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+ERR1729270	e013	heldout	shotgun	shotgun	clear	PRJEB17632	Illumina HiSeq 2000	SINGLE	METAGENOMIC		
+ERR1728847	e013	heldout	shotgun	shotgun	clear	PRJEB17632	Illumina HiSeq 2000	SINGLE	METAGENOMIC		
+ERR1728616	e013	heldout	shotgun	shotgun	clear	PRJEB17632	Illumina HiSeq 2000	SINGLE	METAGENOMIC		
+ERR1727699	e013	heldout	shotgun	shotgun	clear	PRJEB17632	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+ERR1729297	e013	heldout	shotgun	shotgun	clear	PRJEB17632	Illumina HiSeq 2000	SINGLE	METAGENOMIC		
+ERR1728212	e013	heldout	shotgun	shotgun	clear	PRJEB17632	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+ERR1729397	e013	heldout	shotgun	shotgun	clear	PRJEB17632	Illumina HiSeq 2000	SINGLE	METAGENOMIC		
+ERR1728312	e013	heldout	shotgun	shotgun	clear	PRJEB17632	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+ERR1728716	e013	heldout	shotgun	shotgun	clear	PRJEB17632	Illumina HiSeq 2000	SINGLE	METAGENOMIC		
+ERR1727799	e013	heldout	shotgun	shotgun	clear	PRJEB17632	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+ERR1398110	e013	train	shotgun	shotgun	clear	PRJEB13870	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+ERR1398210	e013	train	shotgun	shotgun	clear	PRJEB13870	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+ERR1398149	e013	train	shotgun	shotgun	clear	PRJEB13870	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+ERR1398214	e013	train	shotgun	shotgun	clear	PRJEB13870	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+ERR1398249	e013	train	shotgun	shotgun	clear	PRJEB13870	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+ERR1398114	e013	train	shotgun	shotgun	clear	PRJEB13870	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+ERR1398241	e013	train	shotgun	shotgun	clear	PRJEB13870	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+ERR1398141	e013	train	shotgun	shotgun	clear	PRJEB13870	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+ERR1398218	e013	train	shotgun	shotgun	clear	PRJEB13870	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+ERR1398145	e013	train	shotgun	metatranscriptome	clear	PRJEB13870	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+ERR1398118	e013	train	shotgun	shotgun	clear	PRJEB13870	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+ERR1398245	e013	train	shotgun	shotgun	clear	PRJEB13870	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR37870026	e013	heldout	shotgun	shotgun	clear	PRJNA1445880	NextSeq 500	PAIRED	METAGENOMIC		
+SRR37870422	e013	heldout	shotgun	shotgun	clear	PRJNA1445880	NextSeq 500	PAIRED	METAGENOMIC		
+SRR37870126	e013	heldout	shotgun	shotgun	clear	PRJNA1445880	NextSeq 500	PAIRED	METAGENOMIC		
+SRR37870326	e013	heldout	shotgun	shotgun	clear	PRJNA1445880	NextSeq 500	PAIRED	METAGENOMIC		
+SRR37870226	e013	heldout	shotgun	shotgun	clear	PRJNA1445880	NextSeq 500	PAIRED	METAGENOMIC		
+SRR37949330	e013	heldout	shotgun	shotgun	clear	PRJNA1445880	NextSeq 500	PAIRED	METAGENOMIC		
+SRR37949334	e013	heldout	shotgun	shotgun	clear	PRJNA1445880	NextSeq 500	PAIRED	METAGENOMIC		
+SRR37870222	e013	heldout	shotgun	shotgun	clear	PRJNA1445880	NextSeq 500	PAIRED	METAGENOMIC		
+SRR37870098	e013	heldout	shotgun	shotgun	clear	PRJNA1445880	NextSeq 500	PAIRED	METAGENOMIC		
+SRR37870198	e013	heldout	shotgun	shotgun	clear	PRJNA1445880	NextSeq 500	PAIRED	METAGENOMIC		
+SRR37870322	e013	heldout	shotgun	shotgun	clear	PRJNA1445880	NextSeq 500	PAIRED	METAGENOMIC		
+SRR37949234	e013	heldout	shotgun	shotgun	clear	PRJNA1445880	NextSeq 500	PAIRED	METAGENOMIC		
+SRR25639828	e013	heldout	shotgun	shotgun	clear	PRJNA547717	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR25639928	e013	heldout	shotgun	shotgun	clear	PRJNA547717	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR25639779	e013	heldout	shotgun	shotgun	clear	PRJNA547717	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR9217395	e013	heldout	shotgun	shotgun	clear	PRJNA547717	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR9217476	e013	heldout	shotgun	shotgun	clear	PRJNA547717	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR25639875	e013	heldout	shotgun	shotgun	clear	PRJNA547717	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR25639892	e013	heldout	shotgun	shotgun	clear	PRJNA547717	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR9217491	e013	heldout	shotgun	shotgun	clear	PRJNA547717	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR25639871	e013	heldout	shotgun	shotgun	clear	PRJNA547717	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR9217472	e013	heldout	shotgun	shotgun	clear	PRJNA547717	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR9217495	e013	heldout	shotgun	shotgun	clear	PRJNA547717	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR25639896	e013	heldout	shotgun	shotgun	clear	PRJNA547717	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+ERR11008930	e013	heldout	shotgun	mixed	near-threshold	PRJEB60557	NextSeq 550	SINGLE	METAGENOMIC		
+ERR11008934	e013	heldout	shotgun	mixed	near-threshold	PRJEB60557	NextSeq 550	SINGLE	METAGENOMIC		
+ERR11008969	e013	heldout	shotgun	shotgun	clear	PRJEB60557	NextSeq 550	SINGLE	METAGENOMIC		
+ERR11008961	e013	heldout	shotgun	shotgun	clear	PRJEB60557	NextSeq 550	SINGLE	METAGENOMIC		
+ERR11008986	e013	heldout	shotgun	shotgun	clear	PRJEB60557	NextSeq 550	SINGLE	METAGENOMIC		
+ERR11008938	e013	heldout	shotgun	shotgun	clear	PRJEB60557	NextSeq 550	SINGLE	METAGENOMIC		
+ERR11008965	e013	heldout	shotgun	shotgun	clear	PRJEB60557	NextSeq 550	SINGLE	METAGENOMIC		
+ERR11008982	e013	heldout	shotgun	shotgun	clear	PRJEB60557	NextSeq 550	SINGLE	METAGENOMIC		
+ERR11008971	e013	heldout	shotgun	shotgun	clear	PRJEB60557	NextSeq 550	SINGLE	METAGENOMIC		
+ERR11008996	e013	heldout	shotgun	shotgun	clear	PRJEB60557	NextSeq 550	SINGLE	METAGENOMIC		
+ERR11008928	e013	heldout	shotgun	shotgun	clear	PRJEB60557	NextSeq 550	SINGLE	METAGENOMIC		
+ERR11008975	e013	heldout	shotgun	shotgun	clear	PRJEB60557	NextSeq 550	SINGLE	METAGENOMIC		
+SRR13647442	e013	train	shotgun	shotgun	clear	PRJNA698223	NextSeq 500	PAIRED	METAGENOMIC		
+SRR13647046	e013	train	shotgun	shotgun	clear	PRJNA698223	NextSeq 500	PAIRED	METAGENOMIC		
+SRR13647146	e013	train	shotgun	shotgun	clear	PRJNA698223	NextSeq 500	PAIRED	METAGENOMIC		
+SRR13647542	e013	train	shotgun	shotgun	clear	PRJNA698223	NextSeq 500	PAIRED	METAGENOMIC		
+SRR13646996	e013	train	shotgun	shotgun	clear	PRJNA698223	NextSeq 500	PAIRED	METAGENOMIC		
+SRR13647346	e013	train	shotgun	shotgun	clear	PRJNA698223	NextSeq 500	PAIRED	METAGENOMIC		
+SRR13646971	e013	train	shotgun	shotgun	clear	PRJNA698223	NextSeq 500	PAIRED	METAGENOMIC		
+SRR13646871	e013	train	shotgun	shotgun	clear	PRJNA698223	NextSeq 500	PAIRED	METAGENOMIC		
+SRR13647246	e013	train	shotgun	shotgun	clear	PRJNA698223	NextSeq 500	PAIRED	METAGENOMIC		
+SRR13646896	e013	train	shotgun	shotgun	clear	PRJNA698223	NextSeq 500	PAIRED	METAGENOMIC		
+SRR13647242	e013	train	shotgun	shotgun	clear	PRJNA698223	NextSeq 500	PAIRED	METAGENOMIC		
+SRR13646875	e013	train	shotgun	shotgun	clear	PRJNA698223	NextSeq 500	PAIRED	METAGENOMIC		
+SRR9060984	e013	train	amplicon	amplicon	clear	PRJNA475599	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR9060963	e013	train	amplicon	amplicon	clear	PRJNA475599	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR9060863	e013	train	amplicon	amplicon	clear	PRJNA475599	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR9060884	e013	train	amplicon	amplicon	clear	PRJNA475599	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR9060788	e013	train	amplicon	amplicon	clear	PRJNA475599	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR9060867	e013	train	amplicon	amplicon	clear	PRJNA475599	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR9060880	e013	train	amplicon	amplicon	clear	PRJNA475599	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR9060980	e013	train	amplicon	amplicon	clear	PRJNA475599	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR9060967	e013	train	amplicon	amplicon	clear	PRJNA475599	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR9060888	e013	train	amplicon	amplicon	clear	PRJNA475599	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR9060988	e013	train	amplicon	amplicon	clear	PRJNA475599	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR9060763	e013	train	amplicon	amplicon	clear	PRJNA475599	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR9092106	e013	train	shotgun	shotgun	clear	PRJNA475599	NextSeq 500	PAIRED	METAGENOMIC		
+SRR9092006	e013	train	shotgun	shotgun	clear	PRJNA475599	NextSeq 500	PAIRED	METAGENOMIC		
+SRR9092002	e013	train	shotgun	shotgun	clear	PRJNA475599	NextSeq 500	PAIRED	METAGENOMIC		
+SRR9092102	e013	train	shotgun	shotgun	clear	PRJNA475599	NextSeq 500	PAIRED	METAGENOMIC		
+SRR9092157	e013	train	shotgun	shotgun	clear	PRJNA475599	NextSeq 500	PAIRED	METAGENOMIC		
+SRR9092057	e013	train	shotgun	shotgun	clear	PRJNA475599	NextSeq 500	PAIRED	METAGENOMIC		
+SRR9092053	e013	train	shotgun	shotgun	clear	PRJNA475599	NextSeq 500	PAIRED	METAGENOMIC		
+SRR9092153	e013	train	shotgun	shotgun	clear	PRJNA475599	NextSeq 500	PAIRED	METAGENOMIC		
+SRR9091953	e013	train	shotgun	shotgun	clear	PRJNA475599	NextSeq 500	PAIRED	METAGENOMIC		
+SRR9092047	e013	train	shotgun	shotgun	clear	PRJNA475599	NextSeq 500	PAIRED	METAGENOMIC		
+SRR9092147	e013	train	shotgun	shotgun	clear	PRJNA475599	NextSeq 500	PAIRED	METAGENOMIC		
+SRR9092143	e013	train	shotgun	shotgun	clear	PRJNA475599	NextSeq 500	PAIRED	METAGENOMIC		
+SRR11941580	e013	heldout	shotgun	shotgun	clear	PRJNA637785	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR11941567	e013	heldout	shotgun	shotgun	clear	PRJNA637785	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR11941467	e013	heldout	shotgun	shotgun	clear	PRJNA637785	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR11941480	e013	heldout	shotgun	shotgun	clear	PRJNA637785	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR11941680	e013	heldout	shotgun	shotgun	clear	PRJNA637785	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR11941667	e013	heldout	shotgun	shotgun	clear	PRJNA637785	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR11941363	e013	heldout	shotgun	shotgun	clear	PRJNA637785	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR11941384	e013	heldout	shotgun	shotgun	clear	PRJNA637785	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR11941367	e013	heldout	shotgun	shotgun	clear	PRJNA637785	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR11941380	e013	heldout	shotgun	shotgun	clear	PRJNA637785	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR11941684	e013	heldout	shotgun	shotgun	clear	PRJNA637785	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR11941663	e013	heldout	shotgun	shotgun	clear	PRJNA637785	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR6713791	e013	train	shotgun	shotgun	clear	PRJEB47445	MinION	SINGLE	METAGENOMIC		
+ERR6714692	e013	train	shotgun	shotgun	clear	PRJEB47445	MinION	SINGLE	METAGENOMIC		
+ERR6713727	e013	train	shotgun	shotgun	clear	PRJEB47445	MinION	SINGLE	METAGENOMIC		
+ERR6712645	e013	train	shotgun	shotgun	clear	PRJEB47445	MinION	SINGLE	METAGENOMIC		
+ERR6712618	e013	train	shotgun	shotgun	clear	PRJEB47445	MinION	SINGLE	METAGENOMIC		
+ERR6713799	e013	train	shotgun	shotgun	clear	PRJEB47445	MinION	SINGLE	METAGENOMIC		
+ERR6713699	e013	train	shotgun	shotgun	clear	PRJEB47445	MinION	SINGLE	METAGENOMIC		
+ERR6713723	e013	train	shotgun	shotgun	clear	PRJEB47445	MinION	SINGLE	METAGENOMIC		
+ERR6712555	e013	train	shotgun	mixed	clear	PRJEB47445	MinION	SINGLE	METAGENOMIC		
+ERR6713789	e013	train	shotgun	shotgun	clear	PRJEB47445	MinION	SINGLE	METAGENOMIC		
+ERR6713566	e013	train	shotgun	shotgun	clear	PRJEB47445	MinION	SINGLE	METAGENOMIC		
+ERR6713766	e013	train	shotgun	shotgun	clear	PRJEB47445	MinION	SINGLE	METAGENOMIC		
+ERR3159889	e013	heldout	shotgun	shotgun	unlike-training	PRJEB23292	AB 5500xl Genetic Analyzer	SINGLE	METAGENOMIC		
+ERR3160317	e013	heldout	shotgun	shotgun	unlike-training	PRJEB23292	AB 5500xl Genetic Analyzer	SINGLE	METAGENOMIC		
+ERR3160217	e013	heldout	shotgun	shotgun	unlike-training	PRJEB23292	AB 5500xl Genetic Analyzer	SINGLE	METAGENOMIC		
+ERR3159585	e013	heldout	shotgun	shotgun	unlike-training	PRJEB23292	AB 5500xl Genetic Analyzer	SINGLE	METAGENOMIC		
+ERR3159562	e013	heldout	shotgun	shotgun	unlike-training	PRJEB23292	AB 5500xl Genetic Analyzer	SINGLE	METAGENOMIC		
+ERR3159989	e013	heldout	shotgun	shotgun	unlike-training	PRJEB23292	AB 5500xl Genetic Analyzer	SINGLE	METAGENOMIC		
+ERR3159762	e013	heldout	shotgun	shotgun	unlike-training	PRJEB23292	AB 5500xl Genetic Analyzer	SINGLE	METAGENOMIC		
+ERR3160413	e013	heldout	shotgun	shotgun	unlike-training	PRJEB23292	AB 5500xl Genetic Analyzer	SINGLE	METAGENOMIC		
+ERR3160017	e013	heldout	shotgun	shotgun	unlike-training	PRJEB23292	AB 5500xl Genetic Analyzer	SINGLE	METAGENOMIC		
+ERR3159933	e013	heldout	shotgun	shotgun	unlike-training	PRJEB23292	AB 5500xl Genetic Analyzer	SINGLE	METAGENOMIC		
+ERR3159785	e013	heldout	shotgun	shotgun	unlike-training	PRJEB23292	AB 5500xl Genetic Analyzer	SINGLE	METAGENOMIC		
+ERR3160117	e013	heldout	shotgun	shotgun	unlike-training	PRJEB23292	AB 5500xl Genetic Analyzer	SINGLE	METAGENOMIC		
+SRR13839153	e013	heldout	shotgun	shotgun	unlike-training	PRJNA705546	DNBSEQ-G50	SINGLE	GENOMIC		
+SRR13839053	e013	heldout	shotgun	shotgun	unlike-training	PRJNA705546	DNBSEQ-G50	SINGLE	GENOMIC		
+SRR13838987	e013	heldout	shotgun	shotgun	unlike-training	PRJNA705546	DNBSEQ-G50	SINGLE	GENOMIC		
+SRR13839057	e013	heldout	shotgun	shotgun	unlike-training	PRJNA705546	DNBSEQ-G50	SINGLE	GENOMIC		
+SRR13839157	e013	heldout	shotgun	shotgun	unlike-training	PRJNA705546	DNBSEQ-G50	SINGLE	GENOMIC		
+SRR13839102	e013	heldout	shotgun	shotgun	unlike-training	PRJNA705546	DNBSEQ-G50	SINGLE	GENOMIC		
+SRR13839002	e013	heldout	shotgun	shotgun	unlike-training	PRJNA705546	DNBSEQ-G50	SINGLE	GENOMIC		
+SRR13839006	e013	heldout	shotgun	shotgun	unlike-training	PRJNA705546	DNBSEQ-G50	SINGLE	GENOMIC		
+SRR13839106	e013	heldout	shotgun	shotgun	unlike-training	PRJNA705546	DNBSEQ-G50	SINGLE	GENOMIC		
+SRR13839012	e013	heldout	shotgun	shotgun	unlike-training	PRJNA705546	DNBSEQ-G50	SINGLE	GENOMIC		
+SRR13839112	e013	heldout	shotgun	shotgun	unlike-training	PRJNA705546	DNBSEQ-G50	SINGLE	GENOMIC		
+SRR13839116	e013	heldout	shotgun	shotgun	unlike-training	PRJNA705546	DNBSEQ-G50	SINGLE	GENOMIC		
+ERR2099164	e013	train	shotgun	shotgun	clear	PRJEB22207	MinION	SINGLE	METAGENOMIC		
+ERR2105049	e013	train	shotgun	shotgun	clear	PRJEB22207	MinION	SINGLE	METAGENOMIC		
+ERR2099159	e013	train	shotgun	shotgun	clear	PRJEB22207	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+ERR2099158	e013	train	shotgun	shotgun	clear	PRJEB22207	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR11389311	e013	train	shotgun	metatranscriptome	conflicting	PRJNA528960	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR11389248	e013	train	shotgun	metatranscriptome	conflicting	PRJNA528960	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR11389348	e013	train	shotgun	metatranscriptome	conflicting	PRJNA528960	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR11389440	e013	train	shotgun	metatranscriptome	conflicting	PRJNA528960	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR11389350	e013	train	shotgun	shotgun	clear	PRJNA528960	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR11389250	e013	train	shotgun	metatranscriptome	conflicting	PRJNA528960	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR11389309	e013	train	shotgun	shotgun	clear	PRJNA528960	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR11389254	e013	train	shotgun	metatranscriptome	conflicting	PRJNA528960	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR11389354	e013	train	shotgun	metatranscriptome	conflicting	PRJNA528960	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR11389405	e013	train	shotgun	metatranscriptome	conflicting	PRJNA528960	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR11389301	e013	train	shotgun	metatranscriptome	conflicting	PRJNA528960	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR11389305	e013	train	shotgun	shotgun	clear	PRJNA528960	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR11389415	e013	train	amplicon	amplicon	clear	PRJNA528960	NextSeq 500	PAIRED	METAGENOMIC		
+SRR11389448	e013	train	amplicon	amplicon	clear	PRJNA528960	NextSeq 500	PAIRED	METAGENOMIC		
+SRR11389315	e013	train	amplicon	amplicon	clear	PRJNA528960	NextSeq 500	PAIRED	METAGENOMIC		
+SRR11389411	e013	train	amplicon	amplicon	clear	PRJNA528960	NextSeq 500	PAIRED	METAGENOMIC		
+SRR11389419	e013	train	amplicon	amplicon	clear	PRJNA528960	NextSeq 500	PAIRED	METAGENOMIC		
+SRR11389340	e013	train	amplicon	amplicon	clear	PRJNA528960	NextSeq 500	PAIRED	METAGENOMIC		
+SRR11389444	e013	train	amplicon	amplicon	clear	PRJNA528960	NextSeq 500	PAIRED	METAGENOMIC		
+SRR11389319	e013	train	amplicon	amplicon	clear	PRJNA528960	NextSeq 500	PAIRED	METAGENOMIC		
+SRR11389344	e013	train	amplicon	amplicon	clear	PRJNA528960	NextSeq 500	PAIRED	METAGENOMIC		
+SRR11389509	e013	train	amplicon	amplicon	clear	PRJNA528960	NextSeq 500	PAIRED	METAGENOMIC		
+SRR11389409	e013	train	amplicon	amplicon	clear	PRJNA528960	NextSeq 500	PAIRED	METAGENOMIC		
+SRR11389454	e013	train	amplicon	amplicon	clear	PRJNA528960	NextSeq 500	PAIRED	METAGENOMIC		
+SRR10168676	e013	train	shotgun	shotgun	clear	PRJNA573821	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR10168681	e013	train	shotgun	shotgun	clear	PRJNA573821	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR10168685	e013	train	shotgun	shotgun	clear	PRJNA573821	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR10168684	e013	train	shotgun	shotgun	clear	PRJNA573821	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR10168680	e013	train	shotgun	shotgun	clear	PRJNA573821	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR10168673	e013	train	shotgun	shotgun	clear	PRJNA573821	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR10168677	e013	train	shotgun	shotgun	clear	PRJNA573821	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR10168682	e013	train	shotgun	shotgun	clear	PRJNA573821	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR10168686	e013	train	shotgun	shotgun	clear	PRJNA573821	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR10168679	e013	train	shotgun	shotgun	clear	PRJNA573821	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR10168675	e013	train	shotgun	shotgun	clear	PRJNA573821	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR10168678	e013	train	shotgun	shotgun	clear	PRJNA573821	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR6029681	e013	train	shotgun	shotgun	clear	PRJNA400628	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR6029633	e013	train	shotgun	mixed	conflicting	PRJNA400628	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR6029637	e013	train	shotgun	shotgun	clear	PRJNA400628	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR6029723	e013	train	shotgun	metatranscriptome	conflicting	PRJNA400628	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR6029623	e013	train	shotgun	shotgun	clear	PRJNA400628	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR6029699	e013	train	shotgun	mixed	conflicting	PRJNA400628	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR6029627	e013	train	shotgun	shotgun	clear	PRJNA400628	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR6029672	e013	train	shotgun	metatranscriptome	conflicting	PRJNA400628	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR6029676	e013	train	shotgun	mixed	conflicting	PRJNA400628	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR6029703	e013	train	shotgun	mixed	conflicting	PRJNA400628	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR6019522	e013	train	shotgun	metatranscriptome	conflicting	PRJNA400628	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR6019526	e013	train	shotgun	shotgun	clear	PRJNA400628	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR14882013	e013	train	shotgun	shotgun	clear	PRJNA400628	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR14881807	e013	train	shotgun	shotgun	clear	PRJNA400628	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR14881907	e013	train	shotgun	metatranscriptome	conflicting	PRJNA400628	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR14881756	e013	train	shotgun	metatranscriptome	conflicting	PRJNA400628	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR14881903	e013	train	shotgun	shotgun	clear	PRJNA400628	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR14881752	e013	train	shotgun	shotgun	clear	PRJNA400628	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR14881803	e013	train	shotgun	shotgun	clear	PRJNA400628	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR14882017	e013	train	shotgun	shotgun	clear	PRJNA400628	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR14881856	e013	train	shotgun	shotgun	clear	PRJNA400628	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR14881956	e013	train	shotgun	mixed	conflicting	PRJNA400628	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR14881707	e013	train	shotgun	shotgun	clear	PRJNA400628	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR14882042	e013	train	shotgun	shotgun	clear	PRJNA400628	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR9637829	e013	train	metatranscriptome	metatranscriptome	clear	PRJNA540900	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR9637821	e013	train	metatranscriptome	metatranscriptome	clear	PRJNA540900	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR9637797	e013	train	metatranscriptome	amplicon	conflicting	PRJNA540900	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR9637793	e013	train	metatranscriptome	metatranscriptome	clear	PRJNA540900	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR9637825	e013	train	metatranscriptome	metatranscriptome	clear	PRJNA540900	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR9637787	e013	train	metatranscriptome	metatranscriptome	clear	PRJNA540900	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR9637831	e013	train	metatranscriptome	metatranscriptome	clear	PRJNA540900	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR9637835	e013	train	metatranscriptome	metatranscriptome	clear	PRJNA540900	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR9637839	e013	train	metatranscriptome	metatranscriptome	clear	PRJNA540900	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR9637811	e013	train	metatranscriptome	metatranscriptome	clear	PRJNA540900	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR9637815	e013	train	metatranscriptome	metatranscriptome	clear	PRJNA540900	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR9637840	e013	train	metatranscriptome	metatranscriptome	clear	PRJNA540900	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR13343283	e013	train	metatranscriptome	shotgun	clear	PRJNA687136	BGISEQ-500	PAIRED	METATRANSCRIPTOMIC		
+SRR13342602	e013	train	metatranscriptome	shotgun	clear	PRJNA687136	BGISEQ-500	PAIRED	METATRANSCRIPTOMIC		
+SRR13342853	e013	train	metatranscriptome	shotgun	clear	PRJNA687136	BGISEQ-500	PAIRED	METATRANSCRIPTOMIC		
+SRR13343039	e013	train	metatranscriptome	shotgun	clear	PRJNA687136	BGISEQ-500	PAIRED	METATRANSCRIPTOMIC		
+SRR13343264	e013	train	metatranscriptome	shotgun	clear	PRJNA687136	BGISEQ-500	PAIRED	METATRANSCRIPTOMIC		
+SRR13343364	e013	train	metatranscriptome	shotgun	clear	PRJNA687136	BGISEQ-500	PAIRED	METATRANSCRIPTOMIC		
+SRR13342953	e013	train	metatranscriptome	shotgun	clear	PRJNA687136	BGISEQ-500	PAIRED	METATRANSCRIPTOMIC		
+SRR13343139	e013	train	metatranscriptome	shotgun	clear	PRJNA687136	BGISEQ-500	PAIRED	METATRANSCRIPTOMIC		
+SRR13342702	e013	train	metatranscriptome	shotgun	clear	PRJNA687136	BGISEQ-500	PAIRED	METATRANSCRIPTOMIC		
+SRR13343383	e013	train	metatranscriptome	shotgun	clear	PRJNA687136	BGISEQ-500	PAIRED	METATRANSCRIPTOMIC		
+SRR13343587	e013	train	metatranscriptome	shotgun	clear	PRJNA687136	BGISEQ-500	PAIRED	METATRANSCRIPTOMIC		
+SRR13343183	e013	train	metatranscriptome	shotgun	clear	PRJNA687136	BGISEQ-500	PAIRED	METATRANSCRIPTOMIC		
+SRR23064381	e013	heldout	metatranscriptome	metatranscriptome	clear	PRJNA922078	Illumina NovaSeq 6000	PAIRED	METATRANSCRIPTOMIC		
+SRR23064385	e013	heldout	metatranscriptome	shotgun	clear	PRJNA922078	Illumina NovaSeq 6000	PAIRED	METATRANSCRIPTOMIC		
+SRR23064433	e013	heldout	metatranscriptome	metatranscriptome	clear	PRJNA922078	Illumina NovaSeq 6000	PAIRED	METATRANSCRIPTOMIC		
+SRR23064389	e013	heldout	metatranscriptome	metatranscriptome	clear	PRJNA922078	Illumina NovaSeq 6000	PAIRED	METATRANSCRIPTOMIC		
+SRR23064437	e013	heldout	metatranscriptome	low-info	clear	PRJNA922078	Illumina NovaSeq 6000	PAIRED	METATRANSCRIPTOMIC		
+SRR23064423	e013	heldout	metatranscriptome	metatranscriptome	clear	PRJNA922078	Illumina NovaSeq 6000	PAIRED	METATRANSCRIPTOMIC		
+SRR23064427	e013	heldout	metatranscriptome	shotgun	clear	PRJNA922078	Illumina NovaSeq 6000	PAIRED	METATRANSCRIPTOMIC		
+SRR23064399	e013	heldout	metatranscriptome	metatranscriptome	clear	PRJNA922078	Illumina NovaSeq 6000	PAIRED	METATRANSCRIPTOMIC		
+SRR23064391	e013	heldout	metatranscriptome	shotgun	clear	PRJNA922078	Illumina NovaSeq 6000	PAIRED	METATRANSCRIPTOMIC		
+SRR23064395	e013	heldout	metatranscriptome	metatranscriptome	conflicting	PRJNA922078	Illumina NovaSeq 6000	PAIRED	METATRANSCRIPTOMIC		
+SRR23064403	e013	heldout	metatranscriptome	metatranscriptome	clear	PRJNA922078	Illumina NovaSeq 6000	PAIRED	METATRANSCRIPTOMIC		
+SRR23064407	e013	heldout	metatranscriptome	metatranscriptome	clear	PRJNA922078	Illumina NovaSeq 6000	PAIRED	METATRANSCRIPTOMIC		
+ERR2039268	batch2	heldout	shotgun	metatranscriptome	clear	PRJEB21872	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR2039287	batch2	heldout	shotgun	metatranscriptome	near-threshold	PRJEB21872	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR2039260	batch2	heldout	shotgun	shotgun	clear	PRJEB21872	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR2039283	batch2	heldout	shotgun	metatranscriptome	clear	PRJEB21872	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR2039264	batch2	heldout	shotgun	shotgun	clear	PRJEB21872	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR2039297	batch2	heldout	shotgun	metatranscriptome	clear	PRJEB21872	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR2039270	batch2	heldout	shotgun	metatranscriptome	clear	PRJEB21872	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR2039293	batch2	heldout	shotgun	metatranscriptome	clear	PRJEB21872	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR2039274	batch2	heldout	shotgun	metatranscriptome	clear	PRJEB21872	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR2039278	batch2	heldout	shotgun	metatranscriptome	clear	PRJEB21872	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR2039250	batch2	heldout	shotgun	metatranscriptome	conflicting	PRJEB21872	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR2039254	batch2	heldout	shotgun	shotgun	clear	PRJEB21872	Illumina HiSeq 2500	SINGLE	METAGENOMIC		
+ERR4791699	batch2	heldout	shotgun	shotgun	clear	PRJEB29011	Illumina HiSeq 4000	PAIRED	GENOMIC		
+ERR4853120	batch2	heldout	shotgun	shotgun	clear	PRJEB29011	Illumina HiSeq 4000	PAIRED	GENOMIC		
+ERR4791623	batch2	heldout	shotgun	shotgun	clear	PRJEB29011	Illumina HiSeq 4000	PAIRED	GENOMIC		
+ERR4791627	batch2	heldout	shotgun	shotgun	clear	PRJEB29011	Illumina HiSeq 4000	PAIRED	GENOMIC		
+ERR4853079	batch2	heldout	shotgun	shotgun	clear	PRJEB29011	Illumina HiSeq 4000	PAIRED	GENOMIC		
+ERR4853124	batch2	heldout	shotgun	shotgun	clear	PRJEB29011	Illumina HiSeq 4000	PAIRED	GENOMIC		
+ERR4791672	batch2	heldout	shotgun	shotgun	clear	PRJEB29011	Illumina HiSeq 4000	PAIRED	GENOMIC		
+ERR4791695	batch2	heldout	shotgun	shotgun	clear	PRJEB29011	Illumina HiSeq 4000	PAIRED	GENOMIC		
+ERR4853071	batch2	heldout	shotgun	shotgun	clear	PRJEB29011	Illumina HiSeq 4000	PAIRED	GENOMIC		
+ERR4853096	batch2	heldout	shotgun	shotgun	clear	PRJEB29011	Illumina HiSeq 4000	PAIRED	GENOMIC		
+ERR4853075	batch2	heldout	shotgun	shotgun	clear	PRJEB29011	Illumina HiSeq 4000	PAIRED	GENOMIC		
+ERR4853092	batch2	heldout	shotgun	shotgun	clear	PRJEB29011	Illumina HiSeq 4000	PAIRED	GENOMIC		
+SRR27336799	batch2	heldout	shotgun	shotgun	clear	PRJNA1056444	NextSeq 1000	SINGLE	GENOMIC		
+SRR27336772	batch2	heldout	shotgun	shotgun	clear	PRJNA1056444	NextSeq 1000	PAIRED	GENOMIC		
+SRR27336795	batch2	heldout	shotgun	shotgun	clear	PRJNA1056444	NextSeq 1000	SINGLE	GENOMIC		
+SRR27336776	batch2	heldout	shotgun	shotgun	clear	PRJNA1056444	NextSeq 1000	SINGLE	GENOMIC		
+SRR27336791	batch2	heldout	shotgun	shotgun	clear	PRJNA1056444	NextSeq 1000	SINGLE	GENOMIC		
+SRR27336785	batch2	heldout	shotgun	shotgun	clear	PRJNA1056444	NextSeq 1000	SINGLE	GENOMIC		
+SRR27336766	batch2	heldout	shotgun	shotgun	clear	PRJNA1056444	NextSeq 1000	SINGLE	GENOMIC		
+SRR27336781	batch2	heldout	shotgun	shotgun	clear	PRJNA1056444	NextSeq 1000	SINGLE	GENOMIC		
+SRR27336789	batch2	heldout	shotgun	shotgun	clear	PRJNA1056444	NextSeq 1000	SINGLE	GENOMIC		
+SRR27336803	batch2	heldout	shotgun	shotgun	clear	PRJNA1056444	NextSeq 1000	PAIRED	GENOMIC		
+SRR27336807	batch2	heldout	shotgun	shotgun	clear	PRJNA1056444	NextSeq 1000	SINGLE	GENOMIC		
+SRR27336806	batch2	heldout	shotgun	shotgun	clear	PRJNA1056444	NextSeq 1000	PAIRED	GENOMIC		
+SRR11977472	batch2	heldout	shotgun	shotgun	clear	PRJNA602732	Illumina HiSeq 4000	PAIRED	GENOMIC		
+SRR11977462	batch2	heldout	shotgun	shotgun	clear	PRJNA602732	Illumina HiSeq 4000	PAIRED	GENOMIC		
+SRR11977466	batch2	heldout	shotgun	shotgun	clear	PRJNA602732	Illumina HiSeq 4000	PAIRED	GENOMIC		
+SRR11977456	batch2	heldout	shotgun	shotgun	clear	PRJNA602732	Illumina HiSeq 4000	PAIRED	GENOMIC		
+SRR11977457	batch2	heldout	shotgun	shotgun	clear	PRJNA602732	Illumina HiSeq 4000	PAIRED	GENOMIC		
+SRR11977467	batch2	heldout	shotgun	shotgun	clear	PRJNA602732	Illumina HiSeq 4000	PAIRED	GENOMIC		
+SRR11977463	batch2	heldout	shotgun	shotgun	clear	PRJNA602732	Illumina HiSeq 4000	PAIRED	GENOMIC		
+SRR11977473	batch2	heldout	shotgun	shotgun	clear	PRJNA602732	Illumina HiSeq 4000	PAIRED	GENOMIC		
+SRR11977469	batch2	heldout	shotgun	shotgun	clear	PRJNA602732	Illumina HiSeq 4000	PAIRED	GENOMIC		
+SRR11977461	batch2	heldout	shotgun	shotgun	clear	PRJNA602732	Illumina HiSeq 4000	PAIRED	GENOMIC		
+SRR11977465	batch2	heldout	shotgun	shotgun	clear	PRJNA602732	Illumina HiSeq 4000	PAIRED	GENOMIC		
+SRR11977471	batch2	heldout	shotgun	shotgun	clear	PRJNA602732	Illumina HiSeq 4000	PAIRED	GENOMIC		
+SRR19226456	batch2	heldout	shotgun	shotgun	clear	PRJNA837746	BGISEQ-500	SINGLE	GENOMIC		
+SRR19226503	batch2	heldout	shotgun	shotgun	clear	PRJNA837746	BGISEQ-500	SINGLE	GENOMIC		
+SRR19226495	batch2	heldout	shotgun	shotgun	clear	PRJNA837746	BGISEQ-500	SINGLE	GENOMIC		
+SRR19226472	batch2	heldout	shotgun	shotgun	clear	PRJNA837746	BGISEQ-500	SINGLE	GENOMIC		
+SRR19226491	batch2	heldout	shotgun	shotgun	clear	PRJNA837746	BGISEQ-500	SINGLE	GENOMIC		
+SRR19226476	batch2	heldout	shotgun	shotgun	clear	PRJNA837746	BGISEQ-500	SINGLE	GENOMIC		
+SRR19226499	batch2	heldout	shotgun	shotgun	clear	PRJNA837746	BGISEQ-500	SINGLE	GENOMIC		
+SRR19226489	batch2	heldout	shotgun	shotgun	clear	PRJNA837746	BGISEQ-500	SINGLE	GENOMIC		
+SRR19226485	batch2	heldout	shotgun	shotgun	clear	PRJNA837746	BGISEQ-500	SINGLE	GENOMIC		
+SRR19226462	batch2	heldout	shotgun	shotgun	clear	PRJNA837746	BGISEQ-500	SINGLE	GENOMIC		
+SRR19226481	batch2	heldout	shotgun	shotgun	clear	PRJNA837746	BGISEQ-500	SINGLE	GENOMIC		
+SRR19226466	batch2	heldout	shotgun	shotgun	clear	PRJNA837746	BGISEQ-500	SINGLE	GENOMIC		
+ERR15698855	batch2	heldout	shotgun	mixed	clear	PRJEB100700	NextSeq 2000	SINGLE	METAGENOMIC		
+ERR15698851	batch2	heldout	shotgun	shotgun	conflicting	PRJEB100700	NextSeq 2000	SINGLE	METAGENOMIC		
+ERR15698845	batch2	heldout	shotgun	shotgun	clear	PRJEB100700	NextSeq 2000	SINGLE	METAGENOMIC		
+ERR15698841	batch2	heldout	shotgun	mixed	clear	PRJEB100700	NextSeq 2000	SINGLE	METAGENOMIC		
+ERR15698849	batch2	heldout	shotgun	mixed	clear	PRJEB100700	NextSeq 2000	SINGLE	METAGENOMIC		
+ERR15698838	batch2	heldout	shotgun	mixed	clear	PRJEB100700	NextSeq 2000	SINGLE	METAGENOMIC		
+ERR15698834	batch2	heldout	shotgun	shotgun	conflicting	PRJEB100700	NextSeq 2000	SINGLE	METAGENOMIC		
+ERR15698839	batch2	heldout	shotgun	mixed	clear	PRJEB100700	NextSeq 2000	SINGLE	METAGENOMIC		
+ERR15698835	batch2	heldout	shotgun	shotgun	conflicting	PRJEB100700	NextSeq 2000	SINGLE	METAGENOMIC		
+ERR15698840	batch2	heldout	shotgun	shotgun	conflicting	PRJEB100700	NextSeq 2000	SINGLE	METAGENOMIC		
+ERR15698844	batch2	heldout	shotgun	mixed	clear	PRJEB100700	NextSeq 2000	SINGLE	METAGENOMIC		
+ERR15698848	batch2	heldout	shotgun	shotgun	conflicting	PRJEB100700	NextSeq 2000	SINGLE	METAGENOMIC		
+SRR14117207	batch2	heldout	shotgun	shotgun	clear	PRJNA695070	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR17284279	batch2	heldout	shotgun	amplicon	clear	PRJNA695070	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR17284379	batch2	heldout	shotgun	shotgun	clear	PRJNA695070	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR17284124	batch2	heldout	shotgun	shotgun	clear	PRJNA695070	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR14117107	batch2	heldout	shotgun	shotgun	clear	PRJNA695070	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR17284179	batch2	heldout	shotgun	shotgun	clear	PRJNA695070	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR17284324	batch2	heldout	shotgun	shotgun	clear	PRJNA695070	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR17284224	batch2	heldout	shotgun	shotgun	clear	PRJNA695070	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR17284220	batch2	heldout	shotgun	shotgun	clear	PRJNA695070	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR17284320	batch2	heldout	shotgun	shotgun	clear	PRJNA695070	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR14117103	batch2	heldout	shotgun	shotgun	clear	PRJNA695070	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR17284120	batch2	heldout	shotgun	shotgun	clear	PRJNA695070	Illumina HiSeq 2500	PAIRED	METAGENOMIC		
+SRR14572266	batch2	heldout	shotgun	shotgun	clear	PRJNA727021	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR14572281	batch2	heldout	shotgun	shotgun	clear	PRJNA727021	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR19362720	batch2	heldout	shotgun	shotgun	clear	PRJNA727021	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR19362724	batch2	heldout	shotgun	shotgun	clear	PRJNA727021	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR14572262	batch2	heldout	shotgun	shotgun	clear	PRJNA727021	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR14572285	batch2	heldout	shotgun	shotgun	clear	PRJNA727021	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR19362679	batch2	heldout	shotgun	shotgun	clear	PRJNA727021	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR19362696	batch2	heldout	shotgun	shotgun	clear	PRJNA727021	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR14572237	batch2	heldout	shotgun	shotgun	clear	PRJNA727021	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR19362671	batch2	heldout	shotgun	shotgun	clear	PRJNA727021	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR14572337	batch2	heldout	shotgun	shotgun	clear	PRJNA727021	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR14572289	batch2	heldout	shotgun	shotgun	clear	PRJNA727021	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR15372567	batch2	heldout	metatranscriptome	shotgun	clear	PRJNA752873	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR15372663	batch2	heldout	metatranscriptome	shotgun	clear	PRJNA752873	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR15372563	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA752873	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR15372662	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA752873	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR15372566	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA752873	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR15372568	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA752873	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR15372564	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA752873	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR15372660	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA752873	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR15372661	batch2	heldout	metatranscriptome	shotgun	clear	PRJNA752873	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR15372565	batch2	heldout	metatranscriptome	shotgun	clear	PRJNA752873	HiSeq X Ten	PAIRED	METAGENOMIC		
+SRR41271123	batch2	heldout	shotgun	shotgun	clear	PRJNA730653	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR41271099	batch2	heldout	shotgun	shotgun	clear	PRJNA730653	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR41271127	batch2	heldout	shotgun	shotgun	clear	PRJNA730653	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR41271027	batch2	heldout	shotgun	shotgun	clear	PRJNA730653	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR41271095	batch2	heldout	shotgun	shotgun	clear	PRJNA730653	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR41271072	batch2	heldout	shotgun	shotgun	clear	PRJNA730653	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR41271091	batch2	heldout	shotgun	shotgun	clear	PRJNA730653	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR41271076	batch2	heldout	shotgun	shotgun	clear	PRJNA730653	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR41271085	batch2	heldout	shotgun	shotgun	clear	PRJNA730653	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR41271062	batch2	heldout	shotgun	shotgun	clear	PRJNA730653	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR41271081	batch2	heldout	shotgun	shotgun	clear	PRJNA730653	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR41271066	batch2	heldout	shotgun	shotgun	clear	PRJNA730653	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR3021300	batch2	heldout	shotgun	shotgun	clear	PRJEB28384	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+ERR2759384	batch2	heldout	shotgun	shotgun	clear	PRJEB28384	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR2759380	batch2	heldout	shotgun	shotgun	clear	PRJEB28384	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR3021304	batch2	heldout	shotgun	shotgun	clear	PRJEB28384	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+ERR2759388	batch2	heldout	shotgun	shotgun	clear	PRJEB28384	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR3021308	batch2	heldout	shotgun	shotgun	clear	PRJEB28384	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+ERR2759398	batch2	heldout	shotgun	shotgun	clear	PRJEB28384	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR2759426	batch2	heldout	shotgun	shotgun	clear	PRJEB28384	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR3021318	batch2	heldout	shotgun	shotgun	clear	PRJEB28384	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+ERR3021310	batch2	heldout	shotgun	shotgun	clear	PRJEB28384	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+ERR2759394	batch2	heldout	shotgun	shotgun	clear	PRJEB28384	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+ERR2759377	batch2	heldout	shotgun	shotgun	clear	PRJEB28384	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR8247667	batch2	heldout	shotgun	shotgun	clear	PRJNA506988	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR8247680	batch2	heldout	shotgun	shotgun	clear	PRJNA506988	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR8247580	batch2	heldout	shotgun	shotgun	clear	PRJNA506988	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR8247584	batch2	heldout	shotgun	shotgun	clear	PRJNA506988	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR8247763	batch2	heldout	shotgun	shotgun	clear	PRJNA506988	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR8247663	batch2	heldout	shotgun	shotgun	clear	PRJNA506988	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR8247684	batch2	heldout	shotgun	shotgun	clear	PRJNA506988	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR8247636	batch2	heldout	shotgun	shotgun	clear	PRJNA506988	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR8247736	batch2	heldout	shotgun	shotgun	clear	PRJNA506988	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR8247588	batch2	heldout	shotgun	shotgun	clear	PRJNA506988	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR8247732	batch2	heldout	shotgun	shotgun	clear	PRJNA506988	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR8247632	batch2	heldout	shotgun	shotgun	clear	PRJNA506988	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR32487257	batch2	heldout	shotgun	amplicon	unlike-training	PRJNA1228250	NextSeq 550	PAIRED	METAGENOMIC		
+SRR32487253	batch2	heldout	shotgun	amplicon	unlike-training	PRJNA1228250	NextSeq 550	PAIRED	METAGENOMIC		
+SRR32487216	batch2	heldout	shotgun	mixed	unlike-training	PRJNA1228250	NextSeq 550	PAIRED	METAGENOMIC		
+SRR32487212	batch2	heldout	shotgun	amplicon	unlike-training	PRJNA1228250	NextSeq 550	PAIRED	METAGENOMIC		
+SRR32487247	batch2	heldout	shotgun	mixed	unlike-training	PRJNA1228250	NextSeq 550	PAIRED	METAGENOMIC		
+SRR32487243	batch2	heldout	shotgun	amplicon	unlike-training	PRJNA1228250	NextSeq 550	PAIRED	METAGENOMIC		
+SRR32487236	batch2	heldout	shotgun	mixed	unlike-training	PRJNA1228250	NextSeq 550	PAIRED	METAGENOMIC		
+SRR32487232	batch2	heldout	shotgun	mixed	clear	PRJNA1228250	NextSeq 550	PAIRED	METAGENOMIC		
+SRR32487226	batch2	heldout	shotgun	amplicon	unlike-training	PRJNA1228250	NextSeq 550	PAIRED	METAGENOMIC		
+SRR32487222	batch2	heldout	shotgun	amplicon	unlike-training	PRJNA1228250	NextSeq 550	PAIRED	METAGENOMIC		
+SRR32487223	batch2	heldout	shotgun	amplicon	unlike-training	PRJNA1228250	NextSeq 550	PAIRED	METAGENOMIC		
+SRR32487227	batch2	heldout	shotgun	mixed	clear	PRJNA1228250	NextSeq 550	PAIRED	METAGENOMIC		
+SRR33520431	batch2	heldout	shotgun	shotgun	clear	PRJNA1258884	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR33520531	batch2	heldout	shotgun	shotgun	clear	PRJNA1258884	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR33520731	batch2	heldout	shotgun	shotgun	clear	PRJNA1258884	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR33520631	batch2	heldout	shotgun	shotgun	clear	PRJNA1258884	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR33520860	batch2	heldout	shotgun	shotgun	clear	PRJNA1258884	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR33520635	batch2	heldout	shotgun	shotgun	clear	PRJNA1258884	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR33520468	batch2	heldout	shotgun	shotgun	clear	PRJNA1258884	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR33520864	batch2	heldout	shotgun	shotgun	clear	PRJNA1258884	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR33520568	batch2	heldout	shotgun	shotgun	clear	PRJNA1258884	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR33520735	batch2	heldout	shotgun	shotgun	clear	PRJNA1258884	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR33520768	batch2	heldout	shotgun	shotgun	clear	PRJNA1258884	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR33520535	batch2	heldout	shotgun	shotgun	clear	PRJNA1258884	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR6840827	batch2	heldout	shotgun	shotgun	clear	PRJNA433058	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR6840791	batch2	heldout	shotgun	shotgun	clear	PRJNA433058	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR6840776	batch2	heldout	shotgun	shotgun	clear	PRJNA433058	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR6840795	batch2	heldout	shotgun	shotgun	clear	PRJNA433058	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR6840772	batch2	heldout	shotgun	shotgun	clear	PRJNA433058	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR6840823	batch2	heldout	shotgun	shotgun	clear	PRJNA433058	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR6840899	batch2	heldout	shotgun	shotgun	clear	PRJNA433058	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR6840891	batch2	heldout	shotgun	shotgun	clear	PRJNA433058	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR6840876	batch2	heldout	shotgun	shotgun	clear	PRJNA433058	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR6840727	batch2	heldout	shotgun	shotgun	clear	PRJNA433058	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR6840799	batch2	heldout	shotgun	shotgun	clear	PRJNA433058	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR6840723	batch2	heldout	shotgun	shotgun	clear	PRJNA433058	Illumina HiSeq 2000	PAIRED	METAGENOMIC		
+SRR16643164	batch2	heldout	shotgun	shotgun	clear	PRJNA776530	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR16643083	batch2	heldout	shotgun	shotgun	clear	PRJNA776530	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR16643139	batch2	heldout	shotgun	shotgun	clear	PRJNA776530	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR16643087	batch2	heldout	shotgun	shotgun	clear	PRJNA776530	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR16643160	batch2	heldout	shotgun	shotgun	clear	PRJNA776530	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR16643168	batch2	heldout	shotgun	shotgun	clear	PRJNA776530	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR16643135	batch2	heldout	shotgun	shotgun	clear	PRJNA776530	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR16643131	batch2	heldout	shotgun	shotgun	clear	PRJNA776530	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR16643178	batch2	heldout	shotgun	shotgun	clear	PRJNA776530	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR16643078	batch2	heldout	shotgun	shotgun	clear	PRJNA776530	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR16643125	batch2	heldout	shotgun	shotgun	clear	PRJNA776530	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR16643121	batch2	heldout	shotgun	shotgun	clear	PRJNA776530	Illumina NovaSeq 6000	PAIRED	METAGENOMIC		
+SRR18552404	batch2	heldout	amplicon	amplicon	clear	PRJNA776530	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR18552400	batch2	heldout	amplicon	amplicon	clear	PRJNA776530	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR18552359	batch2	heldout	amplicon	amplicon	clear	PRJNA776530	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR18552408	batch2	heldout	amplicon	amplicon	clear	PRJNA776530	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR18552351	batch2	heldout	amplicon	amplicon	clear	PRJNA776530	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR18552355	batch2	heldout	amplicon	amplicon	clear	PRJNA776530	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR18552308	batch2	heldout	amplicon	amplicon	clear	PRJNA776530	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR18552341	batch2	heldout	amplicon	amplicon	clear	PRJNA776530	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR18552345	batch2	heldout	amplicon	amplicon	clear	PRJNA776530	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR18552318	batch2	heldout	amplicon	amplicon	clear	PRJNA776530	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR18552310	batch2	heldout	amplicon	amplicon	clear	PRJNA776530	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR18552349	batch2	heldout	amplicon	amplicon	clear	PRJNA776530	Illumina MiSeq	PAIRED	METAGENOMIC		
+ERR7563912	batch2	heldout	shotgun	shotgun	clear	PRJEB45799	unspecified	PAIRED	METAGENOMIC		
+ERR8262023	batch2	heldout	shotgun	shotgun	clear	PRJEB45799	unspecified	PAIRED	METAGENOMIC		
+ERR8052072	batch2	heldout	shotgun	shotgun	clear	PRJEB45799	unspecified	PAIRED	METAGENOMIC		
+ERR7438034	batch2	heldout	shotgun	shotgun	clear	PRJEB45799	unspecified	PAIRED	METAGENOMIC		
+ERR7445548	batch2	heldout	shotgun	shotgun	clear	PRJEB45799	unspecified	PAIRED	METAGENOMIC		
+ERR7565122	batch2	heldout	shotgun	shotgun	clear	PRJEB45799	unspecified	PAIRED	METAGENOMIC		
+ERR7529540	batch2	heldout	shotgun	shotgun	clear	PRJEB45799	unspecified	PAIRED	METAGENOMIC		
+ERR7438269	batch2	heldout	shotgun	shotgun	clear	PRJEB45799	unspecified	PAIRED	METAGENOMIC		
+ERR7500140	batch2	heldout	shotgun	shotgun	clear	PRJEB45799	unspecified	PAIRED	METAGENOMIC		
+ERR7564140	batch2	heldout	shotgun	shotgun	clear	PRJEB45799	unspecified	PAIRED	METAGENOMIC		
+ERR8052095	batch2	heldout	shotgun	shotgun	clear	PRJEB45799	unspecified	PAIRED	METAGENOMIC		
+ERR8229917	batch2	heldout	shotgun	shotgun	clear	PRJEB45799	unspecified	PAIRED	METAGENOMIC		
+SRR13503105	batch2	heldout	shotgun	shotgun	clear	PRJNA693850	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR13502584	batch2	heldout	shotgun	shotgun	clear	PRJNA693850	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR13502563	batch2	heldout	shotgun	shotgun	clear	PRJNA693850	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR13557620	batch2	heldout	shotgun	shotgun	clear	PRJNA693850	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR13502988	batch2	heldout	shotgun	shotgun	clear	PRJNA693850	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR13557324	batch2	heldout	shotgun	shotgun	clear	PRJNA693850	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR13502888	batch2	heldout	shotgun	shotgun	clear	PRJNA693850	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR13502463	batch2	heldout	shotgun	shotgun	clear	PRJNA693850	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR13557720	batch2	heldout	shotgun	shotgun	clear	PRJNA693850	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR13502484	batch2	heldout	shotgun	shotgun	clear	PRJNA693850	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR13503005	batch2	heldout	shotgun	shotgun	clear	PRJNA693850	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR13502832	batch2	heldout	shotgun	shotgun	clear	PRJNA693850	Illumina HiSeq 4000	PAIRED	METAGENOMIC		
+SRR605644	batch2	heldout	amplicon	amplicon	clear	PRJNA63661	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR606558	batch2	heldout	amplicon	amplicon	clear	PRJNA63661	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR1005697	batch2	heldout	amplicon	amplicon	clear	PRJNA63661	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR644938	batch2	heldout	amplicon	amplicon	clear	PRJNA63661	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR599472	batch2	heldout	amplicon	amplicon	clear	PRJNA63661	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR645152	batch2	heldout	amplicon	amplicon	clear	PRJNA63661	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR954353	batch2	heldout	low-info	low-info	clear	PRJNA63661	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR599899	batch2	heldout	amplicon	amplicon	clear	PRJNA63661	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR609134	batch2	heldout	amplicon	amplicon	clear	PRJNA63661	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR1047045	batch2	heldout	amplicon	amplicon	clear	PRJNA63661	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR599999	batch2	heldout	amplicon	amplicon	clear	PRJNA63661	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR609034	batch2	heldout	amplicon	amplicon	clear	PRJNA63661	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR19901051	batch2	heldout	low-info	low-info	clear	PRJNA854064	MinION	SINGLE	METAGENOMIC		
+SRR19901151	batch2	heldout	shotgun	amplicon	clear	PRJNA854064	MinION	SINGLE	METAGENOMIC		
+SRR21564009	batch2	heldout	shotgun	amplicon	clear	PRJNA854064	MinION	SINGLE	METAGENOMIC		
+SRR19901155	batch2	heldout	shotgun	amplicon	clear	PRJNA854064	MinION	SINGLE	METAGENOMIC		
+SRR19901055	batch2	heldout	shotgun	amplicon	clear	PRJNA854064	MinION	SINGLE	METAGENOMIC		
+SRR19901208	batch2	heldout	shotgun	amplicon	clear	PRJNA854064	MinION	SINGLE	METAGENOMIC		
+SRR19901008	batch2	heldout	shotgun	amplicon	clear	PRJNA854064	MinION	SINGLE	METAGENOMIC		
+SRR19901108	batch2	heldout	shotgun	shotgun	clear	PRJNA854064	MinION	SINGLE	METAGENOMIC		
+SRR19901000	batch2	heldout	shotgun	amplicon	clear	PRJNA854064	MinION	SINGLE	METAGENOMIC		
+SRR19901100	batch2	heldout	shotgun	amplicon	clear	PRJNA854064	MinION	SINGLE	METAGENOMIC		
+SRR21564005	batch2	heldout	shotgun	amplicon	clear	PRJNA854064	MinION	SINGLE	METAGENOMIC		
+SRR19901200	batch2	heldout	shotgun	shotgun	clear	PRJNA854064	MinION	SINGLE	METAGENOMIC		
+SRR34848348	batch2	heldout	shotgun	shotgun	unlike-training	PRJNA1300960	DNBSEQ-G400	PAIRED	METAGENOMIC		
+SRR34848315	batch2	heldout	shotgun	shotgun	unlike-training	PRJNA1300960	DNBSEQ-G400	PAIRED	METAGENOMIC		
+SRR34848311	batch2	heldout	shotgun	shotgun	unlike-training	PRJNA1300960	DNBSEQ-G400	PAIRED	METAGENOMIC		
+SRR34848344	batch2	heldout	shotgun	shotgun	unlike-training	PRJNA1300960	DNBSEQ-G400	PAIRED	METAGENOMIC		
+SRR34848319	batch2	heldout	shotgun	shotgun	unlike-training	PRJNA1300960	DNBSEQ-G400	PAIRED	METAGENOMIC		
+SRR34848340	batch2	heldout	shotgun	shotgun	unlike-training	PRJNA1300960	DNBSEQ-G400	PAIRED	METAGENOMIC		
+SRR34848354	batch2	heldout	shotgun	shotgun	unlike-training	PRJNA1300960	DNBSEQ-G400	PAIRED	METAGENOMIC		
+SRR34848309	batch2	heldout	shotgun	shotgun	unlike-training	PRJNA1300960	DNBSEQ-G400	PAIRED	METAGENOMIC		
+SRR34848350	batch2	heldout	shotgun	shotgun	unlike-training	PRJNA1300960	DNBSEQ-G400	PAIRED	METAGENOMIC		
+SRR34848358	batch2	heldout	shotgun	shotgun	unlike-training	PRJNA1300960	DNBSEQ-G400	PAIRED	METAGENOMIC		
+SRR34848305	batch2	heldout	shotgun	shotgun	unlike-training	PRJNA1300960	DNBSEQ-G400	PAIRED	METAGENOMIC		
+SRR34848301	batch2	heldout	shotgun	shotgun	unlike-training	PRJNA1300960	DNBSEQ-G400	PAIRED	METAGENOMIC		
+ERR5247017	batch2	heldout	shotgun	shotgun	clear	PRJEB42910	GridION	SINGLE	GENOMIC		
+ERR5260740	batch2	heldout	shotgun	shotgun	clear	PRJEB42910	GridION	SINGLE	GENOMIC		
+ERR5260540	batch2	heldout	shotgun	shotgun	clear	PRJEB42910	GridION	SINGLE	GENOMIC		
+ERR5260619	batch2	heldout	shotgun	shotgun	clear	PRJEB42910	GridION	SINGLE	GENOMIC		
+ERR5260544	batch2	heldout	shotgun	shotgun	clear	PRJEB42910	GridION	SINGLE	GENOMIC		
+ERR5260719	batch2	heldout	shotgun	shotgun	clear	PRJEB42910	GridION	SINGLE	GENOMIC		
+ERR5260948	batch2	heldout	low-info	low-info	clear	PRJEB42910	GridION	SINGLE	GENOMIC		
+ERR5260744	batch2	heldout	shotgun	shotgun	clear	PRJEB42910	GridION	SINGLE	GENOMIC		
+ERR5260519	batch2	heldout	shotgun	shotgun	clear	PRJEB42910	GridION	SINGLE	GENOMIC		
+ERR6897502	batch2	heldout	shotgun	shotgun	clear	PRJEB42910	GridION	SINGLE	GENOMIC		
+ERR5247013	batch2	heldout	low-info	low-info	clear	PRJEB42910	GridION	SINGLE	GENOMIC		
+ERR5260511	batch2	heldout	shotgun	amplicon	near-threshold	PRJEB42910	GridION	SINGLE	GENOMIC		
+SRR26297828	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA1024640	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR26297824	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA1024640	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR26297820	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA1024640	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR26297796	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA1024640	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR26297834	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA1024640	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR26297830	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA1024640	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR26297838	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA1024640	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR26297849	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA1024640	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR26297814	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA1024640	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR26297810	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA1024640	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR26297845	batch2	heldout	metatranscriptome	metatranscriptome	near-threshold	PRJNA1024640	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR26297818	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA1024640	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR8322176	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA493096	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR8322172	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA493096	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR8322173	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA493096	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR8322177	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA493096	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR18936409	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA832581	NextSeq 500	PAIRED	TRANSCRIPTOMIC		
+SRR18936450	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA832581	NextSeq 500	PAIRED	TRANSCRIPTOMIC		
+SRR18936444	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA832581	NextSeq 500	PAIRED	TRANSCRIPTOMIC		
+SRR18936419	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA832581	NextSeq 500	PAIRED	TRANSCRIPTOMIC		
+SRR18936440	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA832581	NextSeq 500	PAIRED	TRANSCRIPTOMIC		
+SRR18936448	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA832581	NextSeq 500	PAIRED	TRANSCRIPTOMIC		
+SRR18936415	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA832581	NextSeq 500	PAIRED	TRANSCRIPTOMIC		
+SRR18936411	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA832581	NextSeq 500	PAIRED	TRANSCRIPTOMIC		
+SRR18936439	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA832581	NextSeq 500	PAIRED	TRANSCRIPTOMIC		
+SRR18936435	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA832581	NextSeq 500	PAIRED	TRANSCRIPTOMIC		
+SRR18936431	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA832581	NextSeq 500	PAIRED	TRANSCRIPTOMIC		
+SRR18936425	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA832581	NextSeq 500	PAIRED	TRANSCRIPTOMIC		
+SRR6849222	batch2	heldout	amplicon	amplicon	clear	PRJNA407499	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR6826904	batch2	heldout	amplicon	amplicon	clear	PRJNA407499	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR6821152	batch2	heldout	amplicon	amplicon	clear	PRJNA407499	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR6819418	batch2	heldout	amplicon	amplicon	clear	PRJNA407499	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR6910823	batch2	heldout	amplicon	amplicon	clear	PRJNA407499	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR6881026	batch2	heldout	amplicon	amplicon	clear	PRJNA407499	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR6860526	batch2	heldout	amplicon	amplicon	clear	PRJNA407499	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR6847420	batch2	heldout	amplicon	amplicon	clear	PRJNA407499	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR6819049	batch2	heldout	amplicon	amplicon	clear	PRJNA407499	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR6823996	batch2	heldout	amplicon	amplicon	clear	PRJNA407499	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR6885860	batch2	heldout	amplicon	amplicon	clear	PRJNA407499	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR6823992	batch2	heldout	amplicon	amplicon	clear	PRJNA407499	Illumina MiSeq	PAIRED	METAGENOMIC		
+SRR6760469	batch2	heldout	metatranscriptome	metatranscriptome	near-threshold	PRJNA407499	Illumina HiSeq 2000	PAIRED	METATRANSCRIPTOMIC		
+SRR6890587	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA407499	Illumina HiSeq 2000	PAIRED	METATRANSCRIPTOMIC		
+SRR6760692	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA407499	Illumina HiSeq 2000	PAIRED	METATRANSCRIPTOMIC		
+SRR6760696	batch2	heldout	metatranscriptome	metatranscriptome	near-threshold	PRJNA407499	Illumina HiSeq 2000	PAIRED	METATRANSCRIPTOMIC		
+SRR6757990	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA407499	Illumina HiSeq 2000	PAIRED	METATRANSCRIPTOMIC		
+SRR6798965	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA407499	Illumina HiSeq 2000	PAIRED	METATRANSCRIPTOMIC		
+SRR6899458	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA407499	Illumina HiSeq 2000	PAIRED	METATRANSCRIPTOMIC		
+SRR6757991	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA407499	Illumina HiSeq 2000	PAIRED	METATRANSCRIPTOMIC		
+SRR6760701	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA407499	Illumina HiSeq 2000	PAIRED	METATRANSCRIPTOMIC		
+SRR6798971	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA407499	Illumina HiSeq 2000	PAIRED	METATRANSCRIPTOMIC		
+SRR6760693	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA407499	Illumina HiSeq 2000	PAIRED	METATRANSCRIPTOMIC		
+SRR6760468	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA407499	Illumina HiSeq 2000	PAIRED	METATRANSCRIPTOMIC		
+SRR6760330	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA407499	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR6897984	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA407499	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR6760682	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA407499	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR6888976	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA407499	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR6760438	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA407499	Illumina HiSeq 2500	PAIRED	METATRANSCRIPTOMIC		
+SRR6760465	batch2	heldout	metatranscriptome	metatranscriptome	near-threshold	PRJNA407499	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR6760338	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA407499	Illumina HiSeq 2500	PAIRED	METATRANSCRIPTOMIC		
+SRR6888972	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA407499	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR6760686	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA407499	Illumina HiSeq 2500	PAIRED	METATRANSCRIPTOMIC		
+SRR6760661	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA407499	Illumina HiSeq 2500	PAIRED	METATRANSCRIPTOMIC		
+SRR6448559	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA407499	Illumina HiSeq 2500	PAIRED	METATRANSCRIPTOMIC		
+SRR6501997	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA407499	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC		
+SRR14920299	batch2	heldout	metatranscriptome	shotgun	conflicting	PRJNA727609	Illumina HiSeq 4000	SINGLE	METATRANSCRIPTOMIC		
+SRR14920323	batch2	heldout	metatranscriptome	shotgun	clear	PRJNA727609	Illumina HiSeq 4000	SINGLE	METATRANSCRIPTOMIC		
+SRR14920327	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA727609	Illumina HiSeq 4000	SINGLE	METATRANSCRIPTOMIC		
+SRR14920272	batch2	heldout	metatranscriptome	shotgun	clear	PRJNA727609	Illumina HiSeq 4000	SINGLE	METATRANSCRIPTOMIC		
+SRR14920295	batch2	heldout	metatranscriptome	shotgun	clear	PRJNA727609	Illumina HiSeq 4000	SINGLE	METATRANSCRIPTOMIC		
+SRR14920276	batch2	heldout	metatranscriptome	shotgun	near-threshold	PRJNA727609	Illumina HiSeq 4000	SINGLE	METATRANSCRIPTOMIC		
+SRR14920291	batch2	heldout	metatranscriptome	metatranscriptome	near-threshold	PRJNA727609	Illumina HiSeq 4000	SINGLE	METATRANSCRIPTOMIC		
+SRR14920262	batch2	heldout	metatranscriptome	shotgun	clear	PRJNA727609	Illumina HiSeq 4000	SINGLE	METATRANSCRIPTOMIC		
+SRR14920285	batch2	heldout	metatranscriptome	shotgun	clear	PRJNA727609	Illumina HiSeq 4000	SINGLE	METATRANSCRIPTOMIC		
+SRR14920266	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA727609	Illumina HiSeq 4000	SINGLE	METATRANSCRIPTOMIC		
+SRR14920281	batch2	heldout	metatranscriptome	shotgun	clear	PRJNA727609	Illumina HiSeq 4000	SINGLE	METATRANSCRIPTOMIC		
+SRR14920289	batch2	heldout	metatranscriptome	metatranscriptome	clear	PRJNA727609	Illumina HiSeq 4000	SINGLE	METATRANSCRIPTOMIC		
+SRR14835840	batch2	heldout	amplicon	amplicon	clear	PRJNA727609	Illumina MiSeq	PAIRED	GENOMIC		
+SRR14835844	batch2	heldout	amplicon	amplicon	clear	PRJNA727609	Illumina MiSeq	PAIRED	GENOMIC		
+SRR14835848	batch2	heldout	amplicon	amplicon	clear	PRJNA727609	Illumina MiSeq	PAIRED	GENOMIC		
+SRR14835858	batch2	heldout	amplicon	amplicon	clear	PRJNA727609	Illumina MiSeq	PAIRED	GENOMIC		
+SRR14835850	batch2	heldout	amplicon	amplicon	clear	PRJNA727609	Illumina MiSeq	PAIRED	GENOMIC		
+SRR14835854	batch2	heldout	low-info	low-info	clear	PRJNA727609	Illumina MiSeq	PAIRED	GENOMIC		
+SRR14835878	batch2	heldout	amplicon	amplicon	clear	PRJNA727609	Illumina MiSeq	PAIRED	GENOMIC		
+SRR14835870	batch2	heldout	low-info	low-info	clear	PRJNA727609	Illumina MiSeq	PAIRED	GENOMIC		
+SRR14835874	batch2	heldout	amplicon	amplicon	clear	PRJNA727609	Illumina MiSeq	PAIRED	GENOMIC		
+SRR14835860	batch2	heldout	amplicon	amplicon	clear	PRJNA727609	Illumina MiSeq	PAIRED	GENOMIC		
+SRR14835864	batch2	heldout	amplicon	amplicon	clear	PRJNA727609	Illumina MiSeq	PAIRED	GENOMIC		
+SRR14835839	batch2	heldout	amplicon	amplicon	clear	PRJNA727609	Illumina MiSeq	PAIRED	GENOMIC		

@@ -60,7 +60,18 @@ seqsniff run.sra                              # local .sra (needs fastq-dump)
 seqsniff --source sra SRR13536361             # read from NCBI instead of ENA
 seqsniff --format json PRJNA385350 > runs.jsonl
 seqsniff --meta runs.tsv --source sra -j 64   # bulk: metadata from a TSV, reads from NCBI
+seqsniff crosscheck runs.tsv --studies studies.tsv  # check runs against their siblings
 ```
+
+`seqsniff crosscheck` is a second step over per-run output; it reads no sequence data.
+It groups runs by study, instrument, layout and library source. A run that disagrees
+with a confident group (at least 5 voting runs, 80% agreement) gets a `group_flag` with
+the reason. The flag means "differs from its siblings", not "wrong": when a whole group
+is miscalled, the flag lands on the runs that are right. `--groups` writes one row per
+group. `--studies` writes one row per study: verdict counts, label and group flags, and
+the design ("mixed design: amplicon + shotgun" when confident groups disagree). On the
+benchmark, 11 of 13 flagged runs were errors (E022). Most errors are study-wide,
+though, and the study summary is where those show up.
 
 Remote mode is limited by the network: ENA takes 1–13 s per range request and refuses
 connections from clients that go too fast; at the default `-j 4`, a study of 81 runs took

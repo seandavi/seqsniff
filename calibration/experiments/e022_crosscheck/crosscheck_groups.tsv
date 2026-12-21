@@ -1,0 +1,116 @@
+study_accession	instrument_model	library_layout	library_source	runs	voting	majority	agreement	confident	verdicts	tiers
+PRJEB100700	NextSeq 2000	SINGLE	METAGENOMIC	12	12	mixed	0.500	false	mixed:6,shotgun:6	clear:7,conflicting:5
+PRJEB100865	Illumina MiSeq	PAIRED	METAGENOMIC	1	0		0.000	false	low-info:1	clear:1
+PRJEB11419	Illumina HiSeq 2500	PAIRED	METAGENOMIC	13	11	shotgun	1.000	true	low-info:2,shotgun:11	clear:13
+PRJEB11419	Illumina HiSeq 2500	SINGLE	METAGENOMIC	20	12	amplicon	1.000	true	amplicon:12,low-info:8	clear:20
+PRJEB11419	Illumina HiSeq 4000	PAIRED	METAGENOMIC	2	0		0.000	false	low-info:2	clear:2
+PRJEB11419	Illumina HiSeq 4000	SINGLE	METAGENOMIC	4	0		0.000	false	low-info:4	clear:4
+PRJEB11419	Illumina MiSeq	SINGLE	METAGENOMIC	20	11	amplicon	1.000	true	amplicon:11,low-info:9	clear:20
+PRJEB11419	Illumina NovaSeq 6000	PAIRED	METAGENOMIC	3	0		0.000	false	low-info:3	clear:3
+PRJEB13870	Illumina HiSeq 2500	PAIRED	METAGENOMIC	12	12	shotgun	0.917	true	metatranscriptome:1,shotgun:11	clear:12
+PRJEB17632	Illumina HiSeq 2000	PAIRED	METAGENOMIC	5	5	shotgun	1.000	true	shotgun:5	clear:5
+PRJEB17632	Illumina HiSeq 2000	SINGLE	METAGENOMIC	7	7	shotgun	1.000	true	shotgun:7	clear:7
+PRJEB21872	Illumina HiSeq 2500	SINGLE	METAGENOMIC	12	12	metatranscriptome	0.750	false	metatranscriptome:9,shotgun:3	clear:10,conflicting:1,near-threshold:1
+PRJEB22207	Illumina HiSeq 2500	PAIRED	METAGENOMIC	2	2	shotgun	1.000	false	shotgun:2	clear:2
+PRJEB22207	MinION	SINGLE	METAGENOMIC	2	2	shotgun	1.000	false	shotgun:2	clear:2
+PRJEB22973	BGISEQ-500	PAIRED	METAGENOMIC	2	2	shotgun	1.000	false	shotgun:2	clear:2
+PRJEB22973	BGISEQ-500	SINGLE	METAGENOMIC	13	13	shotgun	1.000	true	shotgun:13	clear:13
+PRJEB23292	AB 5500xl Genetic Analyzer	SINGLE	METAGENOMIC	12	12	shotgun	1.000	true	shotgun:12	unlike-training:12
+PRJEB28384	Illumina HiSeq 4000	PAIRED	METAGENOMIC	5	5	shotgun	1.000	true	shotgun:5	clear:5
+PRJEB28384	Illumina NovaSeq 6000	PAIRED	METAGENOMIC	7	7	shotgun	1.000	true	shotgun:7	clear:7
+PRJEB29011	Illumina HiSeq 4000	PAIRED	GENOMIC	12	12	shotgun	1.000	true	shotgun:12	clear:12
+PRJEB37249	Ion Torrent Proton	SINGLE	METAGENOMIC	15	15	shotgun	1.000	true	shotgun:15	clear:15
+PRJEB38742	Ion Torrent Proton	SINGLE	METAGENOMIC	15	15	shotgun	1.000	true	shotgun:15	clear:15
+PRJEB42910	GridION	SINGLE	GENOMIC	12	10	shotgun	0.900	true	amplicon:1,low-info:2,shotgun:9	clear:11,near-threshold:1
+PRJEB45799	unspecified	PAIRED	METAGENOMIC	12	12	shotgun	1.000	true	shotgun:12	clear:12
+PRJEB47445	MinION	SINGLE	METAGENOMIC	12	12	shotgun	0.917	true	mixed:1,shotgun:11	clear:12
+PRJEB49206	Illumina NovaSeq 6000	PAIRED	METAGENOMIC	12	12	shotgun	0.833	true	mixed:2,shotgun:10	clear:11,conflicting:1
+PRJEB60557	NextSeq 550	SINGLE	METAGENOMIC	12	12	shotgun	0.833	true	mixed:2,shotgun:10	clear:10,near-threshold:2
+PRJEB6070	Illumina HiSeq 2000	PAIRED	METAGENOMIC	7	7	shotgun	1.000	true	shotgun:7	clear:7
+PRJEB6070	Illumina HiSeq 2000	SINGLE	METAGENOMIC	5	5	shotgun	1.000	true	shotgun:5	clear:5
+PRJEB6070	Illumina MiSeq	PAIRED	METAGENOMIC	12	12	amplicon	1.000	true	amplicon:12	clear:12
+PRJEB77729	Illumina MiSeq	PAIRED	GENOMIC	12	12	amplicon	1.000	true	amplicon:12	clear:12
+PRJEB77729	Illumina NovaSeq 6000	PAIRED	METAGENOMIC	12	12	shotgun	1.000	true	shotgun:12	clear:12
+PRJNA1024640	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC	12	12	metatranscriptome	1.000	true	metatranscriptome:12	clear:11,near-threshold:1
+PRJNA1027760	PacBio RS II	SINGLE	METAGENOMIC	15	15	amplicon	1.000	true	amplicon:15	clear:15
+PRJNA1046438	NextSeq 2000	PAIRED	METAGENOMIC	15	15	shotgun	1.000	true	shotgun:15	clear:15
+PRJNA1056444	NextSeq 1000	PAIRED	GENOMIC	3	3	shotgun	1.000	false	shotgun:3	clear:3
+PRJNA1056444	NextSeq 1000	SINGLE	GENOMIC	9	9	shotgun	1.000	true	shotgun:9	clear:9
+PRJNA1074773	Illumina MiSeq	PAIRED	GENOMIC	18	15	shotgun	1.000	true	low-info:3,shotgun:15	clear:18
+PRJNA1082425	GridION	SINGLE	GENOMIC	15	14	amplicon	1.000	true	amplicon:14,low-info:1	clear:15
+PRJNA1118035	Illumina NovaSeq 6000	PAIRED	METAGENOMIC	15	15	shotgun	1.000	true	shotgun:15	clear:15
+PRJNA1131598	Illumina MiSeq	SINGLE	METAGENOMIC	15	13	amplicon	1.000	true	amplicon:13,low-info:2	clear:15
+PRJNA1177009	Illumina MiSeq	PAIRED	GENOMIC	12	12	amplicon	1.000	true	amplicon:12	clear:12
+PRJNA1177009	Illumina NovaSeq 6000	PAIRED	METAGENOMIC	12	12	shotgun	1.000	true	shotgun:12	clear:9,conflicting:1,near-threshold:2
+PRJNA1195215	Illumina NovaSeq 6000	SINGLE	METAGENOMIC	12	12	shotgun	0.750	false	metatranscriptome:3,shotgun:9	clear:7,conflicting:3,near-threshold:2
+PRJNA1228250	NextSeq 550	PAIRED	METAGENOMIC	12	12	amplicon	0.583	false	amplicon:7,mixed:5	clear:2,unlike-training:10
+PRJNA1258884	Illumina NovaSeq 6000	PAIRED	METAGENOMIC	12	12	shotgun	1.000	true	shotgun:12	clear:12
+PRJNA1283282	PromethION	SINGLE	GENOMIC	15	14	amplicon	1.000	true	amplicon:14,low-info:1	clear:15
+PRJNA1300960	DNBSEQ-G400	PAIRED	METAGENOMIC	12	12	shotgun	1.000	true	shotgun:12	unlike-training:12
+PRJNA1320699	Illumina NovaSeq 6000	PAIRED	METAGENOMIC	15	15	amplicon	1.000	true	amplicon:15	clear:15
+PRJNA1445880	NextSeq 500	PAIRED	METAGENOMIC	12	12	shotgun	1.000	true	shotgun:12	clear:12
+PRJNA208535	454 GS FLX Titanium	SINGLE	METAGENOMIC	12	10	amplicon	1.000	true	amplicon:10,low-info:2	clear:12
+PRJNA208535	Illumina HiSeq 2500	PAIRED	GENOMIC	8	7	amplicon	1.000	true	amplicon:7,low-info:1	clear:8
+PRJNA208535	Illumina HiSeq 2500	PAIRED	METAGENOMIC	1	1	amplicon	1.000	false	amplicon:1	clear:1
+PRJNA208535	Illumina MiSeq	PAIRED	GENOMIC	3	3	amplicon	1.000	false	amplicon:3	clear:3
+PRJNA208535	Illumina NovaSeq 6000	PAIRED	METAGENOMIC	18	18	shotgun	0.667	false	amplicon:1,mixed:5,shotgun:12	clear:18
+PRJNA385350	Illumina HiSeq 2500	PAIRED	METAGENOMIC	12	12	shotgun	1.000	true	shotgun:12	clear:12
+PRJNA385350	Illumina MiSeq	PAIRED	METAGENOMIC	12	11	amplicon	1.000	true	amplicon:11,low-info:1	clear:12
+PRJNA395230	Illumina MiSeq	PAIRED	METAGENOMIC	33	20	amplicon	1.000	true	amplicon:20,low-info:13	clear:33
+PRJNA398089	Illumina HiSeq 2000	PAIRED	METAGENOMIC	12	12	shotgun	1.000	true	shotgun:12	clear:12
+PRJNA398089	Illumina HiSeq 2000	PAIRED	METATRANSCRIPTOMIC	12	12	metatranscriptome	1.000	true	metatranscriptome:12	clear:12
+PRJNA398089	Illumina MiniSeq	PAIRED	METAGENOMIC	12	12	amplicon	1.000	true	amplicon:12	clear:12
+PRJNA400628	HiSeq X Ten	PAIRED	METAGENOMIC	12	12	shotgun	0.750	false	metatranscriptome:2,mixed:1,shotgun:9	clear:9,conflicting:3
+PRJNA400628	Illumina HiSeq 2500	PAIRED	METAGENOMIC	12	12	shotgun	0.417	false	metatranscriptome:3,mixed:4,shotgun:5	clear:5,conflicting:7
+PRJNA407499	Illumina HiSeq 2000	PAIRED	METATRANSCRIPTOMIC	12	12	metatranscriptome	1.000	true	metatranscriptome:12	clear:10,near-threshold:2
+PRJNA407499	Illumina HiSeq 2500	PAIRED	METATRANSCRIPTOMIC	5	5	metatranscriptome	1.000	true	metatranscriptome:5	clear:5
+PRJNA407499	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC	7	7	metatranscriptome	1.000	true	metatranscriptome:7	clear:6,near-threshold:1
+PRJNA407499	Illumina MiSeq	PAIRED	METAGENOMIC	12	12	amplicon	1.000	true	amplicon:12	clear:12
+PRJNA433058	Illumina HiSeq 2000	PAIRED	METAGENOMIC	12	12	shotgun	1.000	true	shotgun:12	clear:12
+PRJNA475599	Illumina MiSeq	PAIRED	METAGENOMIC	12	12	amplicon	1.000	true	amplicon:12	clear:12
+PRJNA475599	NextSeq 500	PAIRED	METAGENOMIC	12	12	shotgun	1.000	true	shotgun:12	clear:12
+PRJNA482456	Illumina HiSeq 2000	PAIRED	METAGENOMIC	15	15	amplicon	1.000	true	amplicon:15	clear:15
+PRJNA493096	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC	4	4	metatranscriptome	1.000	false	metatranscriptome:4	clear:4
+PRJNA506988	Illumina HiSeq 4000	PAIRED	METAGENOMIC	12	12	shotgun	1.000	true	shotgun:12	clear:12
+PRJNA528960	Illumina HiSeq 2500	PAIRED	METAGENOMIC	12	12	metatranscriptome	0.750	false	metatranscriptome:9,shotgun:3	clear:3,conflicting:9
+PRJNA528960	NextSeq 500	PAIRED	METAGENOMIC	12	12	amplicon	1.000	true	amplicon:12	clear:12
+PRJNA540900	Illumina HiSeq 4000	PAIRED	METATRANSCRIPTOMIC	12	12	metatranscriptome	0.917	true	amplicon:1,metatranscriptome:11	clear:11,conflicting:1
+PRJNA547717	Illumina HiSeq 2000	PAIRED	METAGENOMIC	7	7	shotgun	1.000	true	shotgun:7	clear:7
+PRJNA547717	Illumina HiSeq 2500	PAIRED	METAGENOMIC	5	5	shotgun	1.000	true	shotgun:5	clear:5
+PRJNA573821	Illumina HiSeq 4000	PAIRED	METAGENOMIC	12	12	shotgun	1.000	true	shotgun:12	clear:12
+PRJNA602732	Illumina HiSeq 4000	PAIRED	GENOMIC	12	12	shotgun	1.000	true	shotgun:12	clear:12
+PRJNA608629	Illumina MiSeq	PAIRED	GENOMIC	15	15	amplicon	1.000	true	amplicon:15	clear:15
+PRJNA63661	Illumina MiSeq	PAIRED	METAGENOMIC	12	11	amplicon	1.000	true	amplicon:11,low-info:1	clear:12
+PRJNA637785	Illumina NovaSeq 6000	PAIRED	METAGENOMIC	12	12	shotgun	1.000	true	shotgun:12	clear:12
+PRJNA642723	Illumina HiSeq 2500	PAIRED	METAGENOMIC	12	12	shotgun	1.000	true	shotgun:12	clear:12
+PRJNA642723	Illumina HiSeq 2500	PAIRED	METATRANSCRIPTOMIC	12	12	metatranscriptome	1.000	true	metatranscriptome:12	clear:12
+PRJNA669258	Ion Torrent S5 XL	SINGLE	GENOMIC	15	15	amplicon	1.000	true	amplicon:15	clear:15
+PRJNA687136	BGISEQ-500	PAIRED	METATRANSCRIPTOMIC	12	12	shotgun	1.000	true	shotgun:12	clear:12
+PRJNA693850	Illumina HiSeq 4000	PAIRED	METAGENOMIC	12	12	shotgun	1.000	true	shotgun:12	clear:12
+PRJNA695070	Illumina HiSeq 2500	PAIRED	METAGENOMIC	12	12	shotgun	0.917	true	amplicon:1,shotgun:11	clear:12
+PRJNA698223	NextSeq 500	PAIRED	METAGENOMIC	12	12	shotgun	1.000	true	shotgun:12	clear:12
+PRJNA705546	DNBSEQ-G50	SINGLE	GENOMIC	12	12	shotgun	1.000	true	shotgun:12	unlike-training:12
+PRJNA716119	HiSeq X Ten	PAIRED	METATRANSCRIPTOMIC	15	15	metatranscriptome	0.933	true	metatranscriptome:14,shotgun:1	clear:11,near-threshold:4
+PRJNA727021	Illumina NovaSeq 6000	PAIRED	METAGENOMIC	12	12	shotgun	1.000	true	shotgun:12	clear:12
+PRJNA727609	Illumina HiSeq 4000	SINGLE	METATRANSCRIPTOMIC	12	12	shotgun	0.667	false	metatranscriptome:4,shotgun:8	clear:9,conflicting:1,near-threshold:2
+PRJNA727609	Illumina MiSeq	PAIRED	GENOMIC	12	10	amplicon	1.000	true	amplicon:10,low-info:2	clear:12
+PRJNA730653	Illumina NovaSeq 6000	PAIRED	METAGENOMIC	12	12	shotgun	1.000	true	shotgun:12	clear:12
+PRJNA752873	HiSeq X Ten	PAIRED	METAGENOMIC	10	10	metatranscriptome	0.600	false	metatranscriptome:6,shotgun:4	clear:10
+PRJNA758208	BGISEQ-500	PAIRED	METAGENOMIC	12	12	shotgun	1.000	true	shotgun:12	clear:12
+PRJNA758208	HiSeq X Ten	PAIRED	METAGENOMIC	12	12	shotgun	1.000	true	shotgun:12	clear:12
+PRJNA776530	Illumina MiSeq	PAIRED	METAGENOMIC	12	12	amplicon	1.000	true	amplicon:12	clear:12
+PRJNA776530	Illumina NovaSeq 6000	PAIRED	METAGENOMIC	12	12	shotgun	1.000	true	shotgun:12	clear:12
+PRJNA820119	Illumina NovaSeq 6000	PAIRED	METAGENOMIC	12	12	shotgun	1.000	true	shotgun:12	clear:12
+PRJNA820119	PromethION	SINGLE	METAGENOMIC	12	12	shotgun	1.000	true	shotgun:12	clear:12
+PRJNA832581	NextSeq 500	PAIRED	TRANSCRIPTOMIC	12	12	metatranscriptome	1.000	true	metatranscriptome:12	clear:12
+PRJNA837746	BGISEQ-500	SINGLE	GENOMIC	12	12	shotgun	1.000	true	shotgun:12	clear:12
+PRJNA854064	MinION	SINGLE	METAGENOMIC	12	11	amplicon	0.818	true	amplicon:9,low-info:1,shotgun:2	clear:12
+PRJNA870099	Illumina NovaSeq 6000	PAIRED	METAGENOMIC	33	33	shotgun	1.000	true	shotgun:33	clear:33
+PRJNA903474	Sequel II	SINGLE	METAGENOMIC	15	15	amplicon	1.000	true	amplicon:15	clear:15
+PRJNA911205	Illumina MiSeq	PAIRED	METAGENOMIC	12	12	amplicon	1.000	true	amplicon:12	clear:12
+PRJNA911205	Illumina NovaSeq 6000	PAIRED	METAGENOMIC	12	12	shotgun	1.000	true	shotgun:12	clear:12
+PRJNA922078	Illumina NovaSeq 6000	PAIRED	METATRANSCRIPTOMIC	12	11	metatranscriptome	0.727	false	low-info:1,metatranscriptome:8,shotgun:3	clear:11,conflicting:1
+PRJNA932855	Illumina MiSeq	PAIRED	METAGENOMIC	19	19	amplicon	0.947	true	amplicon:18,mixed:1	clear:17,near-threshold:2
+PRJNA947616	Illumina NovaSeq 6000	PAIRED	METAGENOMIC	12	12	shotgun	1.000	true	shotgun:12	clear:12
+PRJNA955917	Illumina MiSeq	PAIRED	METATRANSCRIPTOMIC	15	15	amplicon	1.000	true	amplicon:15	clear:15
+PRJNA982400	Illumina NovaSeq 6000	PAIRED	METAGENOMIC	12	12	shotgun	1.000	true	shotgun:12	clear:11,near-threshold:1

@@ -1,0 +1,82 @@
+study_accession	runs	shotgun	amplicon	mixed	metatranscriptome	low-info	error	label_flags	group_flags	design
+PRJEB100700	12	6	0	6	0	0	0	0	0	unclear
+PRJEB100865	1	0	0	0	0	1	0	0	0	unclear
+PRJEB11419	62	11	23	0	0	28	0	0	0	mixed design: amplicon + shotgun
+PRJEB13870	12	11	0	0	1	0	0	0	1	shotgun
+PRJEB17632	12	12	0	0	0	0	0	0	0	shotgun
+PRJEB21872	12	3	0	0	9	0	0	0	0	unclear
+PRJEB22207	4	4	0	0	0	0	0	0	0	unclear
+PRJEB22973	15	15	0	0	0	0	0	0	0	shotgun
+PRJEB23292	12	12	0	0	0	0	0	0	0	shotgun
+PRJEB28384	12	12	0	0	0	0	0	0	0	shotgun
+PRJEB29011	12	12	0	0	0	0	0	0	0	shotgun
+PRJEB37249	15	15	0	0	0	0	0	0	0	shotgun
+PRJEB38742	15	15	0	0	0	0	0	0	0	shotgun
+PRJEB42910	12	9	1	0	0	2	0	0	1	shotgun
+PRJEB45799	12	12	0	0	0	0	0	0	0	shotgun
+PRJEB47445	12	11	0	1	0	0	0	0	1	shotgun
+PRJEB49206	12	10	0	2	0	0	0	0	2	shotgun
+PRJEB60557	12	10	0	2	0	0	0	0	2	shotgun
+PRJEB6070	24	12	12	0	0	0	0	0	0	mixed design: amplicon + shotgun
+PRJEB77729	24	12	12	0	0	0	0	0	0	mixed design: amplicon + shotgun
+PRJNA1024640	12	0	0	0	12	0	0	0	0	metatranscriptome
+PRJNA1027760	15	0	15	0	0	0	0	0	0	amplicon
+PRJNA1046438	15	15	0	0	0	0	0	0	0	shotgun
+PRJNA1056444	12	12	0	0	0	0	0	0	0	shotgun
+PRJNA1074773	18	15	0	0	0	3	0	0	0	shotgun
+PRJNA1082425	15	0	14	0	0	1	0	0	0	amplicon
+PRJNA1118035	15	15	0	0	0	0	0	0	0	shotgun
+PRJNA1131598	15	0	13	0	0	2	0	0	0	amplicon
+PRJNA1177009	24	12	12	0	0	0	0	0	0	mixed design: amplicon + shotgun
+PRJNA1195215	12	9	0	0	3	0	0	0	0	unclear
+PRJNA1228250	12	0	7	5	0	0	0	0	0	unclear
+PRJNA1258884	12	12	0	0	0	0	0	0	0	shotgun
+PRJNA1283282	15	0	14	0	0	1	0	0	0	amplicon
+PRJNA1300960	12	12	0	0	0	0	0	0	0	shotgun
+PRJNA1320699	15	0	15	0	0	0	0	0	0	amplicon
+PRJNA1445880	12	12	0	0	0	0	0	0	0	shotgun
+PRJNA208535	42	12	22	5	0	3	0	0	0	amplicon
+PRJNA385350	24	12	11	0	0	1	0	0	0	mixed design: amplicon + shotgun
+PRJNA395230	33	0	20	0	0	13	0	0	0	amplicon
+PRJNA398089	36	12	12	0	12	0	0	0	0	mixed design: amplicon + metatranscriptome + shotgun
+PRJNA400628	24	14	0	5	5	0	0	0	0	unclear
+PRJNA407499	36	0	12	0	24	0	0	0	0	mixed design: amplicon + metatranscriptome
+PRJNA433058	12	12	0	0	0	0	0	0	0	shotgun
+PRJNA475599	24	12	12	0	0	0	0	0	0	mixed design: amplicon + shotgun
+PRJNA482456	15	0	15	0	0	0	0	0	0	amplicon
+PRJNA493096	4	0	0	0	4	0	0	0	0	unclear
+PRJNA506988	12	12	0	0	0	0	0	0	0	shotgun
+PRJNA528960	24	3	12	0	9	0	0	0	0	amplicon
+PRJNA540900	12	0	1	0	11	0	0	0	1	metatranscriptome
+PRJNA547717	12	12	0	0	0	0	0	0	0	shotgun
+PRJNA573821	12	12	0	0	0	0	0	0	0	shotgun
+PRJNA602732	12	12	0	0	0	0	0	0	0	shotgun
+PRJNA608629	15	0	15	0	0	0	0	0	0	amplicon
+PRJNA63661	12	0	11	0	0	1	0	0	0	amplicon
+PRJNA637785	12	12	0	0	0	0	0	0	0	shotgun
+PRJNA642723	24	12	0	0	12	0	0	0	0	mixed design: metatranscriptome + shotgun
+PRJNA669258	15	0	15	0	0	0	0	0	0	amplicon
+PRJNA687136	12	12	0	0	0	0	0	0	0	shotgun
+PRJNA693850	12	12	0	0	0	0	0	0	0	shotgun
+PRJNA695070	12	11	1	0	0	0	0	0	1	shotgun
+PRJNA698223	12	12	0	0	0	0	0	0	0	shotgun
+PRJNA705546	12	12	0	0	0	0	0	0	0	shotgun
+PRJNA716119	15	1	0	0	14	0	0	0	1	metatranscriptome
+PRJNA727021	12	12	0	0	0	0	0	0	0	shotgun
+PRJNA727609	24	8	10	0	4	2	0	0	0	amplicon
+PRJNA730653	12	12	0	0	0	0	0	0	0	shotgun
+PRJNA752873	10	4	0	0	6	0	0	0	0	unclear
+PRJNA758208	24	24	0	0	0	0	0	0	0	shotgun
+PRJNA776530	24	12	12	0	0	0	0	0	0	mixed design: amplicon + shotgun
+PRJNA820119	24	24	0	0	0	0	0	0	0	shotgun
+PRJNA832581	12	0	0	0	12	0	0	0	0	metatranscriptome
+PRJNA837746	12	12	0	0	0	0	0	0	0	shotgun
+PRJNA854064	12	2	9	0	0	1	0	0	2	amplicon
+PRJNA870099	33	33	0	0	0	0	0	0	0	shotgun
+PRJNA903474	15	0	15	0	0	0	0	0	0	amplicon
+PRJNA911205	24	12	12	0	0	0	0	0	0	mixed design: amplicon + shotgun
+PRJNA922078	12	3	0	0	8	1	0	0	0	unclear
+PRJNA932855	19	0	18	1	0	0	0	0	1	amplicon
+PRJNA947616	12	12	0	0	0	0	0	0	0	shotgun
+PRJNA955917	15	0	15	0	0	0	0	0	0	amplicon
+PRJNA982400	12	12	0	0	0	0	0	0	0	shotgun
