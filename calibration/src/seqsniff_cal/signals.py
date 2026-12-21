@@ -110,6 +110,12 @@ ANCHOR_TAG_MIN = 0.01  # anchor_frac above which anchor-carrying reads count as 
 # reads (SOLiD, cfDNA) a non-repeat 12-mer can sit in 10-20% of reads without any
 # amplicon. Long-read amplicons are still caught by primers and the SSU sketch.
 ANCHOR_READ_LEN = (60, 1000)
+# A shared start is a primer only if the sequence after it stays shared (E023): in
+# amplicons the 12-mer 20 bases past the anchor still recurs (>= 0.16 in the benchmark),
+# while library leaders (ONT adapters/barcodes) are followed by random sequence (<= 0.005).
+ANCHOR_DOWNSTREAM_GAP = 20
+ANCHOR_DOWNSTREAM_MIN = 0.05
+ANCHOR_DOWNSTREAM_MIN_READS = 10  # fewer anchor reads with room downstream: check not applied
 MIN_INSERT = 30  # reads with a shorter insert before the adapter carry no information
 DIMER_INSERT = 15
 
@@ -352,7 +358,26 @@ def v1_features(reads: list[Read], rrna_ref: dict | None = None) -> dict[str, fl
     # such as ITS; in shotgun runs the anchor holds ~0.2% of reads).
     f["anchor_tandem"] = int(_is_tandem(a_kmer))  # e.g. human satellite (CATTC)n in host DNA
     len_ok = ANCHOR_READ_LEN[0] <= int(f["read_len_median"]) <= ANCHOR_READ_LEN[1]
-    if float(f["anchor_frac"]) >= ANCHOR_TAG_MIN and not f["anchor_tandem"] and len_ok:
+    down: Counter[str] = Counter()
+    for x in seqs:
+        i = x[:PRIMER_WINDOW].find(a_kmer) if a_kmer else -1
+        j = i + 12 + ANCHOR_DOWNSTREAM_GAP
+        if i >= 0 and len(x) >= j + 12:
+            down[x[j : j + 12]] += 1
+    nd = sum(down.values())
+    f["anchor_downstream_frac"] = (
+        round(down.most_common(1)[0][1] / nd, 3) if nd >= ANCHOR_DOWNSTREAM_MIN_READS else -1.0
+    )
+    shared_after = (
+        nd < ANCHOR_DOWNSTREAM_MIN_READS
+        or float(f["anchor_downstream_frac"]) >= ANCHOR_DOWNSTREAM_MIN
+    )
+    if (
+        float(f["anchor_frac"]) >= ANCHOR_TAG_MIN
+        and not f["anchor_tandem"]
+        and len_ok
+        and shared_after
+    ):
         tagged = [t or (a_kmer in x[:PRIMER_WINDOW]) for t, x in zip(tagged, seqs, strict=True)]
     # Share of reads that look amplicon-derived; in a shotgun-like run, the mixed fraction.
     f["amplicon_read_frac"] = round(sum(tagged) / m, 3)
