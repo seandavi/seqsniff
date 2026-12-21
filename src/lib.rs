@@ -47,6 +47,9 @@ pub struct Options {
     /// Reads to re-sample when `p_stable` is below `confidence.min_p_stable` (#60); 0 or
     /// at most `reads` turns adaptive depth off.
     pub adaptive_reads: usize,
+    /// Decide a second slice from inside the run and flag disagreement (E020). Only with
+    /// `--source sra`: ENA's gzip can't be read from the middle.
+    pub check_middle: bool,
     pub source: RemoteSource,
     pub thresholds: Thresholds,
 }
@@ -57,6 +60,7 @@ impl Default for Options {
             reads: reads::DEFAULT_READS,
             bytes: reads::DEFAULT_BYTES,
             adaptive_reads: reads::ADAPTIVE_READS,
+            check_middle: true,
             source: RemoteSource::Ena,
             thresholds: Thresholds::default(),
         }
@@ -72,6 +76,11 @@ pub struct Record {
     pub label_flag: String,
     pub layout_flag: String,
     pub control_flag: String,
+    /// Confidence tier (#60, E021): unlike-training, conflicting, near-threshold or clear.
+    pub confidence: String,
+    /// Verdict on a slice from a quarter of the way into the run (E020); empty if not
+    /// checked (ENA, local files, short runs, --no-middle).
+    pub middle_verdict: String,
     pub features: Features,
     pub error: Option<String>,
 }
@@ -114,6 +123,24 @@ pub fn interleaved_frac(reads: &[Read]) -> f64 {
         .filter(|&i| stem(&reads[2 * i]) == stem(&reads[2 * i + 1]))
         .count();
     same as f64 / pairs as f64
+}
+
+/// Verdict on `opts.reads` reads from a quarter of the way into a remote NCBI run (E020).
+/// A quarter, not half: ENA's read_count counts both mates for some runs, so half of it
+/// can be the last spot. None when not applicable or the fetch fails.
+fn middle_verdict(input: &Input, opts: &Options, rc: Option<u64>) -> Option<String> {
+    let Input::Remote(m) = input else { return None };
+    let rc = rc? as usize;
+    if !opts.check_middle || opts.source != RemoteSource::Sra || rc < 2 * opts.reads {
+        return None;
+    }
+    let rs = reads::fastq_dump(&m.run_accession, opts.reads, rc / 4).ok()?;
+    Some(
+        classify(&rs, &opts.thresholds, Some(rc as u64))
+            .1
+            .verdict
+            .to_string(),
+    )
 }
 
 /// Probe one input. Errors are recorded in the result, never raised.
@@ -184,6 +211,21 @@ pub fn probe(input: &Input, opts: &Options, client: &reqwest::blocking::Client) 
                     )
                 })
                 .unwrap_or_default();
+            let middle_verdict = middle_verdict(input, opts, rc).unwrap_or_default();
+            let c = &opts.thresholds.confidence;
+            let platform = meta.as_ref().map_or("", |m| m.instrument_platform.as_str());
+            let unlike = (!platform.is_empty() && !c.train_platforms.iter().any(|p| p == platform))
+                || len < c.train_read_len.0 as f64
+                || len > c.train_read_len.1 as f64;
+            let confidence = if unlike {
+                "unlike-training"
+            } else if !middle_verdict.is_empty() && middle_verdict != v.verdict {
+                "conflicting"
+            } else if v.p_stable < c.min_p_stable {
+                "near-threshold"
+            } else {
+                "clear"
+            };
             Record {
                 run,
                 meta,
@@ -191,6 +233,8 @@ pub fn probe(input: &Input, opts: &Options, client: &reqwest::blocking::Client) 
                 label_flag,
                 layout_flag,
                 control_flag,
+                confidence: confidence.into(),
+                middle_verdict,
                 features,
                 error: None,
             }
@@ -202,6 +246,8 @@ pub fn probe(input: &Input, opts: &Options, client: &reqwest::blocking::Client) 
             label_flag: String::new(),
             layout_flag: String::new(),
             control_flag: String::new(),
+            confidence: String::new(),
+            middle_verdict: String::new(),
             features: Features::new(),
             error: Some(format!("{e:#}")),
         },

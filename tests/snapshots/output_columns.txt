@@ -13,6 +13,8 @@ verdict
 target
 amplicon_frac
 p_stable
+confidence
+middle_verdict
 reason
 label_flag
 layout_flag

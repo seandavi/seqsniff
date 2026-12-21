@@ -46,14 +46,32 @@ fn default_min_srna_frac() -> f64 {
 
 /// Sampling-uncertainty settings (#60).
 #[derive(Debug, Clone, Deserialize, Serialize)]
+#[serde(default)]
 pub struct Confidence {
-    /// `p_stable` below this triggers adaptive depth.
+    /// `p_stable` below this triggers adaptive depth, and (after it) `near-threshold`.
     pub min_p_stable: f64,
+    /// Platforms with a train-split study (E021); others are `unlike-training`.
+    pub train_platforms: Vec<String>,
+    /// Median read length range of the train split (E021); outside it: `unlike-training`.
+    pub train_read_len: (u64, u64),
 }
 
 impl Default for Confidence {
     fn default() -> Self {
-        Self { min_p_stable: 0.95 }
+        Self {
+            min_p_stable: 0.95,
+            train_platforms: [
+                "BGISEQ",
+                "ILLUMINA",
+                "ION_TORRENT",
+                "LS454",
+                "OXFORD_NANOPORE",
+                "PACBIO_SMRT",
+            ]
+            .map(String::from)
+            .to_vec(),
+            train_read_len: (50, 10045),
+        }
     }
 }
 

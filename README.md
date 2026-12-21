@@ -218,6 +218,8 @@ One row per run (`--format tsv`, the default, or `--format json` for JSON lines)
 | `target` | Amplicon target/region, for `amplicon` and `mixed` |
 | `amplicon_frac` | Share of informative reads that look amplicon-derived |
 | `p_stable` | Chance the verdict would hold with more reads, from Beta(k+1, n−k+1) posteriors on the read fractions the rule compared (#60, E019). Below 0.95 the run is re-sampled at `--adaptive-reads` (10,000) and decided again; `reads_sampled` says which depth was used. It assumes the run's first reads are representative, so it can't see runs that hold several libraries |
+| `confidence` | `clear`, `near-threshold` (`p_stable` < 0.95 even after adaptive depth), `conflicting` (a slice from inside the run is decided differently) or `unlike-training` (platform or read length the benchmark's train split doesn't cover). On a clean held-out batch, `clear` covered 90% of runs and was wrong 10.8% of the time (study bootstrap 4–20%); the other tiers were wrong 29–46% of the time (E021). Treat every non-`clear` verdict as "check this" |
+| `middle_verdict` | Verdict on 3,000 reads from a quarter of the way into the run; empty when not checked. Checked only with `--source sra` (ENA's gzip can't be read from the middle), for runs of at least 6,000 reads; turn off with `--no-middle` (one extra fetch per run) |
 | `reason` | The rule that decided the verdict |
 | `label_flag` | `label=X verdict=Y` when `library_strategy` claims something else (WGS, AMPLICON and RNA-Seq make claims; OTHER doesn't) |
 | `layout_flag` | Layout and platform disagreements: PAIRED with one non-interleaved FASTQ and one read per spot (one mate deposited), SINGLE with two FASTQ files, long reads on a short-read platform or the reverse |

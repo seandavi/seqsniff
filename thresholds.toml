@@ -2,7 +2,10 @@
 # the Rust tool reads this file. Fractions are of informative (adapter-trimmed) reads.
 
 [confidence]
-min_p_stable = 0.95       # p_stable below this: re-sample at --adaptive-reads and decide again (#60)
+min_p_stable = 0.95       # p_stable below this: re-sample at --adaptive-reads, then `near-threshold` (#60)
+# The benchmark's train split (E021): runs outside it are `unlike-training`.
+train_platforms = ["BGISEQ", "ILLUMINA", "ION_TORRENT", "LS454", "OXFORD_NANOPORE", "PACBIO_SMRT"]
+train_read_len = [50, 10045]  # median read length, bp
 
 [low_info]
 min_reads = 1000          # archive read count below this: near-empty
