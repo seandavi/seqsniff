@@ -1,7 +1,7 @@
 import gzip
 import random
 
-from seqsniff_cal.reads import Read, gunzip_partial, parse_fastq
+from seqsniff_cal.reads import Read, gunzip_partial, is_permanent, parse_fastq
 from seqsniff_cal.signals import v0_features
 
 
@@ -47,3 +47,13 @@ def test_adapter_trimming_and_dimers():
     f = v1_features(reads)
     assert f["dimer_frac"] == round(100 / 300, 3) and f["informative_reads"] == 200
     assert f["insert_len_median"] == 61 and float(f["anchor_frac"]) < 0.1
+
+
+def test_permanent_fastq_dump_errors():
+    assert is_permanent("err: item not found while constructing within virtual database module")
+    assert is_permanent(
+        "failed to resolve accession 'SRR1' - Access denied - please request permission"
+    )
+    assert not is_permanent(
+        "err: timeout exhausted while reading file within network system module"
+    )

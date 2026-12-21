@@ -158,6 +158,11 @@ def local_fastq(path: str | Path, n: int = DEFAULT_READS) -> list[Read]:
         return parse_fastq(fh, n)
 
 
+def is_permanent(stderr: str) -> bool:
+    """A fastq-dump error that retrying won't fix: the run isn't at NCBI or is access-controlled."""
+    return "item not found" in stderr or "Access denied" in stderr
+
+
 def fastq_dump(accession_or_path: str, n: int = DEFAULT_READS, start: int = 1) -> list[Read]:
     """Read 1 of `n` spots from spot `start` on, via sra-tools `fastq-dump` (on PATH).
 
@@ -186,7 +191,7 @@ def fastq_dump(accession_or_path: str, n: int = DEFAULT_READS, start: int = 1) -
     ]
     res = subprocess.run(cmd, capture_output=True, text=True)
     for attempt in range(3):  # NCBI hiccups: retry with backoff
-        if res.returncode == 0:
+        if res.returncode == 0 or is_permanent(res.stderr):
             break
         time.sleep(5 * 2**attempt)
         res = subprocess.run(cmd, capture_output=True, text=True)
