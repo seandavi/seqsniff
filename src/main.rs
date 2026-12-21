@@ -31,6 +31,9 @@ struct Cli {
     /// confidence.min_p_stable); 0 turns this off.
     #[arg(long, default_value_t = seqsniff::reads::ADAPTIVE_READS)]
     adaptive_reads: usize,
+    /// Don't decide a second slice from inside the run (--source sra only; E020).
+    #[arg(long)]
+    no_middle: bool,
     /// Bytes to fetch from the start of each remote FASTQ.
     #[arg(long, default_value_t = seqsniff::reads::DEFAULT_BYTES)]
     bytes: usize,
@@ -71,6 +74,7 @@ fn main() -> Result<()> {
         reads: cli.reads,
         bytes: cli.bytes,
         adaptive_reads: cli.adaptive_reads,
+        check_middle: !cli.no_middle,
         source: cli.source,
         thresholds,
     };

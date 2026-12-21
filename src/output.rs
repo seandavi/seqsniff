@@ -71,6 +71,8 @@ pub const CORE_COLUMNS: &[&str] = &[
     "target",
     "amplicon_frac",
     "p_stable",
+    "confidence",
+    "middle_verdict",
     "reason",
     "label_flag",
     "layout_flag",
@@ -118,6 +120,8 @@ pub fn to_json(r: &Record) -> Value {
         "reason".into(),
         json!(v.map(|v| v.reason.as_str()).unwrap_or("")),
     );
+    o.insert("confidence".into(), json!(r.confidence));
+    o.insert("middle_verdict".into(), json!(r.middle_verdict));
     o.insert("label_flag".into(), json!(r.label_flag));
     o.insert("layout_flag".into(), json!(r.layout_flag));
     o.insert("control_flag".into(), json!(r.control_flag));
