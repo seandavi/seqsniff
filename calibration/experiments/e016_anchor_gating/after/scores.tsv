@@ -1,0 +1,5 @@
+origin	split	runs	studies	correct	accuracy
+e013	heldout	96	8	90	0.938
+e013	train	244	16	205	0.84
+v1	heldout	171	9	166	0.971
+v1	train	457	21	455	0.996

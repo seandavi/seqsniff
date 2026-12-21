@@ -37,6 +37,11 @@ pub const PRIMERS: &[(&str, &str, &str)] = &[
 pub const PRIMER_WINDOW: usize = 70;
 pub const ADAPTER_CORES: [&str; 3] = ["CTGTCTCTTATAC", "GATCGGAAGAGC", "GAGCACACGTCT"];
 pub const ANCHOR_TAG_MIN: f64 = 0.01;
+/// The anchor tag only counts for runs whose median read length is in this band (E016):
+/// long reads (ONT, PacBio) start with platform adapters and barcodes, and in very short
+/// reads (SOLiD, cfDNA) a non-repeat 12-mer can sit in 10-20% of reads without any
+/// amplicon. Long-read amplicons are still caught by primers and the SSU sketch.
+pub const ANCHOR_READ_LEN: (usize, usize) = (60, 1000);
 pub const MIN_INSERT: usize = 30;
 pub const DIMER_INSERT: usize = 15;
 pub const RRNA_PREFIX: usize = 300;
@@ -404,7 +409,8 @@ pub fn features(reads: &[Read]) -> Features {
     }
     let tandem = is_tandem(&a_kmer, 6);
     f.insert("anchor_tandem".into(), json!(tandem as u8));
-    if anchor_frac >= ANCHOR_TAG_MIN && !tandem {
+    let len_ok = (ANCHOR_READ_LEN.0..=ANCHOR_READ_LEN.1).contains(&raw_lens[n / 2]);
+    if anchor_frac >= ANCHOR_TAG_MIN && !tandem && len_ok {
         for (t, s) in tagged.iter_mut().zip(&seqs) {
             *t = *t || s[..s.len().min(PRIMER_WINDOW)].contains(a_kmer.as_str());
         }

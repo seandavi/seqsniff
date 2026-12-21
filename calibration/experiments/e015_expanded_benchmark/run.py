@@ -2,18 +2,21 @@
 
 Scores every run, separately for the original 628 runs (`v1`) and the runs added from the
 corpus (`e013`), by split. Nothing is tuned here; that comes after (see README).
-Usage (from calibration/): uv run python experiments/e015_expanded_benchmark/run.py
-Writes verdicts.tsv, scores.tsv, confusion.tsv and errors.tsv here.
+Usage (from calibration/): uv run python experiments/e015_expanded_benchmark/run.py [OUTDIR]
+Writes verdicts.tsv, scores.tsv, confusion.tsv and errors.tsv to OUTDIR (default: here),
+so later experiments can score the current rule without overwriting E015's record.
 """
 
+import sys
 from pathlib import Path
 
 import polars as pl
 
 from seqsniff_cal.decide import decide, load_thresholds
 
-HERE = Path(__file__).parent
-BENCH = HERE / "../../../benchmark"
+BENCH = Path(__file__).parent / "../../../benchmark"
+HERE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent
+HERE.mkdir(parents=True, exist_ok=True)
 feat = pl.read_csv(BENCH / "features.tsv", separator="\t", infer_schema_length=None)
 T = load_thresholds()
 
