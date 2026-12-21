@@ -63,6 +63,7 @@ carries its reason.
 | 16S region | Consistent with the Methods in 242/252 16S runs (V4, V3–V4, V1–V2, V1–V3, full-length; Illumina, Ion, 454, PacBio, ONT) | E004 |
 | rRNA sketch | SILVA SSU (3.9 MB) / LSU-minus-SSU (1.4 MB) at 1/16: 16S amplicons ≥ 0.82 SSU vs shotgun ≤ 0.027; metatranscriptome LSU median 0.26 vs shotgun 0.003 | E002 |
 | Expanded benchmark | On 24 studies added from the corpus (E013, picked where tools and labels disagree): 0.79 train / 0.83 held-out with v1 thresholds; errors from ONT adapters, very short reads, host-rich and unstranded RNA libraries | E015 |
+| Anchor gate | Skip the start-anchor tag when the median read is under 60 bp or over 1 kb (ONT adapters, SOLiD/cfDNA): +22 correct runs, none broken (E016; the held-out part was informed by E015) | E016 |
 | Read depth | 10k, 30k or 100k reads instead of 3k: 1/628 verdicts changes (a metatranscriptome on the LSU threshold); CPU per run grows 27× | E012 |
 | Sampling bias | Middle or tail of the run instead of the head: 0/180 verdicts change (90 runs, 29 studies, 6 platforms) | E006 |
 | ENA vs NCBI | Rust CLI on all 628 runs via ENA range reads: 628/628 verdicts match the NCBI-based fixture | E007 |
@@ -70,7 +71,7 @@ carries its reason.
 | Host fraction | Not shipped. ≤ 5 MB sketch: held-out MAE 0.05–0.06 vs minimap2. CHM13 rDNA cross-hits microbial rRNA; host-depleted deposits keep human satellites | E009 |
 | vs PARTIE | On the 231 runs in PARTIE's published calls (2020 snapshot): PARTIE 0.84 accuracy (held-out 63/67), seqsniff 1.00 (held-out 67/67). PARTIE puts metatranscriptomes and spiked or high-host shotgun runs in OTHER/AMPLICON, and blanks anywhere. The archive label is also perfect on this subset, so it shows read-based accuracy, not label errors | E010 |
 | Reproduction | The packaged reader reproduces the 2026-12-10 prototype exactly on 55/55 runs that still served FASTQ | E001 |
-| Rust vs Python | Identical features on all 628 runs (except tie order of `anchor_kmer`); identical verdicts (`cargo test`) | `just parity` |
+| Rust vs Python | Identical features on all 968 runs, `anchor_kmer` included since E016's deterministic tie-break; identical verdicts (`cargo test`) | `just parity` |
 
 ## Speed
 

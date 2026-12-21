@@ -105,6 +105,11 @@ ADAPTERS = {
 }
 _ADAPTER_RE = re.compile("|".join(ADAPTERS.values()))
 ANCHOR_TAG_MIN = 0.01  # anchor_frac above which anchor-carrying reads count as amplicon reads
+# The anchor tag only counts for runs whose median read length is in this band (E016):
+# long reads (ONT, PacBio) start with platform adapters and barcodes, and in very short
+# reads (SOLiD, cfDNA) a non-repeat 12-mer can sit in 10-20% of reads without any
+# amplicon. Long-read amplicons are still caught by primers and the SSU sketch.
+ANCHOR_READ_LEN = (60, 1000)
 MIN_INSERT = 30  # reads with a shorter insert before the adapter carry no information
 DIMER_INSERT = 15
 
@@ -248,7 +253,10 @@ def v1_features(reads: list[Read], rrna_ref: dict | None = None) -> dict[str, fl
     anchor: Counter[str] = Counter()
     for s in seqs:
         anchor.update({k for k in _kmers(s[:PRIMER_WINDOW], 12) if "N" not in k})
-    a_kmer, a_cnt = anchor.most_common(1)[0] if anchor else ("", 0)
+    # Highest count, ties to the smallest 12-mer (as in Rust). most_common() would break
+    # ties by insertion order, which follows set iteration and so Python's per-process
+    # hash seed: the anchor, and anchor_tandem, could change from one run to the next.
+    a_kmer, a_cnt = min(anchor.items(), key=lambda kv: (-kv[1], kv[0])) if anchor else ("", 0)
     f["anchor_frac"] = round(a_cnt / m, 3)
     f["anchor_kmer"] = a_kmer
 
@@ -319,7 +327,8 @@ def v1_features(reads: list[Read], rrna_ref: dict | None = None) -> dict[str, fl
     # to be a shared amplicon start (catches markers with trimmed primers and no SSU hit,
     # such as ITS; in shotgun runs the anchor holds ~0.2% of reads).
     f["anchor_tandem"] = int(_is_tandem(a_kmer))  # e.g. human satellite (CATTC)n in host DNA
-    if float(f["anchor_frac"]) >= ANCHOR_TAG_MIN and not f["anchor_tandem"]:
+    len_ok = ANCHOR_READ_LEN[0] <= int(f["read_len_median"]) <= ANCHOR_READ_LEN[1]
+    if float(f["anchor_frac"]) >= ANCHOR_TAG_MIN and not f["anchor_tandem"] and len_ok:
         tagged = [t or (a_kmer in x[:PRIMER_WINDOW]) for t, x in zip(tagged, seqs, strict=True)]
     # Share of reads that look amplicon-derived; in a shotgun-like run, the mixed fraction.
     f["amplicon_read_frac"] = round(sum(tagged) / m, 3)
