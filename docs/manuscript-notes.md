@@ -140,6 +140,9 @@ carries its reason.
 ## Limits to state
 
 - Labels are model-proposed and agent-reviewed; a human spot-check is pending.
+- Low-biomass, host-depleted deposits (e.g. plasma cfDNA with host reads removed before
+  upload) keep mostly contaminant microbial reads; their verdicts describe the remainder,
+  not the library that was built (E024).
 - Studies without open-access Methods are under-represented.
 - Unstranded, rRNA-depleted metatranscriptomes with little bacterial RNA (host-rich
   samples) still look like DNA; the small-RNA signal needs bacterial transcripts.
