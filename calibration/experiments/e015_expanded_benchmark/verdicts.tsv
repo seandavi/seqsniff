@@ -1,0 +1,969 @@
+run_accession	study_accession	origin	split	assay	verdict	reason	platform	strategy	amplicon_read_frac	rrna_lsu_frac	rrna_plus_frac	ok
+ERR5948066	PRJEB11419	v1	train	low-info	low-info	79% of reads are adapter dimers or have no insert	ILLUMINA	WGS	0.435	0.002	0.667	true
+ERR1077254	PRJEB11419	v1	train	low-info	low-info	near-empty: 2 reads in the archive	ILLUMINA	AMPLICON	1.0	0.0	-1.0	true
+ERR1075390	PRJEB11419	v1	train	low-info	low-info	near-empty: 101 reads in the archive	ILLUMINA	OTHER	0.96	0.0	-1.0	true
+ERR1551758	PRJEB11419	v1	train	low-info	low-info	near-empty: 27 reads in the archive	ILLUMINA	AMPLICON	0.556	0.0	-1.0	true
+ERR2032446	PRJEB11419	v1	train	low-info	low-info	near-empty: 1 reads in the archive	ILLUMINA	AMPLICON	1.0	0.0	-1.0	true
+ERR2239418	PRJEB11419	v1	train	low-info	low-info	near-empty: 163 reads in the archive	ILLUMINA	OTHER	0.012	0.006	1.0	true
+ERR10683333	PRJEB11419	v1	train	low-info	low-info	near-empty: 112 reads in the archive	ILLUMINA	WGS	0.036	0.018	-1.0	true
+ERR1546094	PRJEB11419	v1	train	low-info	low-info	near-empty: 2 reads in the archive	ILLUMINA	AMPLICON	0.5	0.0	-1.0	true
+ERR10015978	PRJEB11419	v1	train	low-info	low-info	near-empty: 725 reads in the archive	ILLUMINA	AMPLICON	0.92	0.0	1.0	true
+ERR4019778	PRJEB11419	v1	train	low-info	low-info	near-empty: 11 reads in the archive	ILLUMINA	AMPLICON	0.818	0.0	-1.0	true
+ERR6361834	PRJEB11419	v1	train	low-info	low-info	near-empty: 9 reads in the archive	ILLUMINA	AMPLICON	0.889	0.0	-1.0	true
+ERR1160849	PRJEB11419	v1	train	low-info	low-info	near-empty: 27 reads in the archive	ILLUMINA	AMPLICON	1.0	0.0	-1.0	true
+ERR1160814	PRJEB11419	v1	train	low-info	low-info	near-empty: 423 reads in the archive	ILLUMINA	AMPLICON	0.574	0.0	1.0	true
+ERR14295288	PRJEB11419	v1	train	low-info	low-info	near-empty: 124 reads in the archive	ILLUMINA	WGS	0.065	0.0	-1.0	true
+ERR1091257	PRJEB11419	v1	train	low-info	low-info	near-empty: 7 reads in the archive	ILLUMINA	AMPLICON	0.429	0.0	-1.0	true
+ERR1091253	PRJEB11419	v1	train	low-info	low-info	near-empty: 46 reads in the archive	ILLUMINA	AMPLICON	0.913	0.0	1.0	true
+ERR5295090	PRJEB11419	v1	train	low-info	low-info	near-empty: 42 reads in the archive	ILLUMINA	WGS	0.048	0.0	-1.0	true
+ERR5532810	PRJEB11419	v1	train	low-info	low-info	near-empty: 44 reads in the archive	ILLUMINA	WGS	0.091	0.0	-1.0	true
+ERR1160845	PRJEB11419	v1	train	low-info	low-info	near-empty: 33 reads in the archive	ILLUMINA	AMPLICON	0.939	0.0	-1.0	true
+ERR2242554	PRJEB11419	v1	train	low-info	low-info	near-empty: 118 reads in the archive	ILLUMINA	OTHER	0.017	0.0	-1.0	true
+ERR2239414	PRJEB11419	v1	train	low-info	low-info	near-empty: 112 reads in the archive	ILLUMINA	OTHER	0.0	0.0	0.0	true
+ERR5321302	PRJEB11419	v1	train	low-info	low-info	near-empty: 19 reads in the archive	ILLUMINA	AMPLICON	0.842	0.0	1.0	true
+ERR5321306	PRJEB11419	v1	train	low-info	low-info	near-empty: 862 reads in the archive	ILLUMINA	AMPLICON	0.991	0.0	1.0	true
+ERR5321316	PRJEB11419	v1	train	low-info	low-info	near-empty: 113 reads in the archive	ILLUMINA	AMPLICON	0.708	0.0	1.0	true
+ERR5532796	PRJEB11419	v1	train	low-info	low-info	near-empty: 82 reads in the archive	ILLUMINA	WGS	0.049	0.0	-1.0	true
+ERR5321288	PRJEB11419	v1	train	low-info	low-info	near-empty: 47 reads in the archive	ILLUMINA	AMPLICON	0.83	0.0	1.0	true
+ERR15895717	PRJEB100865	v1	train	low-info	low-info	near-empty: 622 reads in the archive	ILLUMINA	AMPLICON	0.689	0.0	1.0	true
+SRR5933243	PRJNA395230	v1	heldout	low-info	low-info	near-empty: 195 reads in the archive	ILLUMINA	AMPLICON	0.985	0.0	-1.0	true
+SRR5932483	PRJNA395230	v1	heldout	low-info	low-info	near-empty: 20 reads in the archive	ILLUMINA	AMPLICON	1.0	0.0	-1.0	true
+SRR5932558	PRJNA395230	v1	heldout	low-info	low-info	near-empty: 3 reads in the archive	ILLUMINA	AMPLICON	1.0	0.0	-1.0	true
+SRR5933236	PRJNA395230	v1	heldout	low-info	low-info	near-empty: 781 reads in the archive	ILLUMINA	AMPLICON	0.983	0.0	-1.0	true
+SRR5932559	PRJNA395230	v1	heldout	low-info	low-info	near-empty: 18 reads in the archive	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR5932561	PRJNA395230	v1	heldout	low-info	low-info	near-empty: 12 reads in the archive	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR5932563	PRJNA395230	v1	heldout	low-info	low-info	near-empty: 17 reads in the archive	ILLUMINA	AMPLICON	1.0	0.0	-1.0	true
+SRR5932490	PRJNA395230	v1	heldout	low-info	low-info	near-empty: 66 reads in the archive	ILLUMINA	AMPLICON	1.0	0.0	-1.0	true
+SRR5933239	PRJNA395230	v1	heldout	low-info	low-info	near-empty: 286 reads in the archive	ILLUMINA	AMPLICON	0.99	0.0	-1.0	true
+SRR27940695	PRJNA1074773	v1	train	low-info	low-info	near-empty: 21 reads in the archive	ILLUMINA	WGS	0.056	0.0	-1.0	true
+SRR28199597	PRJNA1074773	v1	train	low-info	low-info	95% of reads are adapter dimers or have no insert	ILLUMINA	WGS	0.195	0.0	1.0	true
+SRR28197418	PRJNA1074773	v1	train	low-info	low-info	96% of reads are adapter dimers or have no insert	ILLUMINA	WGS	0.141	0.0	-1.0	true
+SRR32535890	PRJNA208535	v1	train	mixed	mixed	random read starts, but 15% of reads look amplicon-derived	ILLUMINA	WGS	0.154	0.004	0.529	true
+SRR32535881	PRJNA208535	v1	train	mixed	amplicon	59% of reads look amplicon-derived	ILLUMINA	WGS	0.59	0.005	0.562	false
+SRR32535839	PRJNA208535	v1	train	mixed	mixed	random read starts, but 48% of reads look amplicon-derived	ILLUMINA	WGS	0.475	0.006	0.353	true
+SRR32535887	PRJNA208535	v1	train	mixed	mixed	random read starts, but 46% of reads look amplicon-derived	ILLUMINA	WGS	0.455	0.001	0.75	true
+SRR32535886	PRJNA208535	v1	train	mixed	mixed	random read starts, but 25% of reads look amplicon-derived	ILLUMINA	WGS	0.249	0.004	0.308	true
+SRR32535838	PRJNA208535	v1	train	mixed	mixed	random read starts, but 12% of reads look amplicon-derived	ILLUMINA	WGS	0.121	0.009	0.412	true
+ERR1078086	PRJEB11419	v1	train	amplicon	amplicon	92% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.921	0.0	1.0	true
+ERR4020409	PRJEB11419	v1	train	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.986	0.0	1.0	true
+ERR2697061	PRJEB11419	v1	train	amplicon	amplicon	97% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.971	0.0	1.0	true
+ERR1077009	PRJEB11419	v1	train	amplicon	amplicon	97% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.967	0.0	1.0	true
+ERR1073516	PRJEB11419	v1	train	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.992	0.0	1.0	true
+ERR9734981	PRJEB11419	v1	train	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.99	0.0	1.0	true
+ERR2579743	PRJEB11419	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.996	0.0	1.0	true
+ERR5327532	PRJEB11419	v1	train	low-info	low-info	near-empty: 6 reads in the archive	ILLUMINA	AMPLICON	0.833	0.0	-1.0	true
+ERR2319476	PRJEB11419	v1	train	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.986	0.0	1.0	true
+ERR2308786	PRJEB11419	v1	train	amplicon	amplicon	98% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.98	0.0	1.0	true
+ERR5752526	PRJEB11419	v1	train	amplicon	amplicon	97% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.97	0.0	1.0	true
+ERR2580004	PRJEB11419	v1	train	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.994	0.0	1.0	true
+ERR1091057	PRJEB11419	v1	train	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.988	0.0	1.0	true
+ERR1160718	PRJEB11419	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.997	0.0	1.0	true
+ERR1091453	PRJEB11419	v1	train	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.987	0.0	1.0	true
+ERR1160545	PRJEB11419	v1	train	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.994	0.0	1.0	true
+ERR1091553	PRJEB11419	v1	train	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.988	0.0	1.0	true
+ERR1160445	PRJEB11419	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.999	0.0	1.0	true
+ERR1091157	PRJEB11419	v1	train	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.989	0.0	1.0	true
+ERR1160618	PRJEB11419	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.996	0.0	1.0	true
+ERR1090987	PRJEB11419	v1	train	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.994	0.0	1.0	true
+ERR1091753	PRJEB11419	v1	train	amplicon	amplicon	95% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.954	0.0	1.0	true
+ERR1090960	PRJEB11419	v1	train	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.992	0.0	1.0	true
+ERR1160645	PRJEB11419	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.995	0.0	1.0	true
+ERR5948037	PRJEB11419	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.002	0.381	true
+ERR5948137	PRJEB11419	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.005	0.5	true
+ERR5947957	PRJEB11419	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.003	0.457	true
+ERR5948237	PRJEB11419	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.003	0.5	true
+ERR5948089	PRJEB11419	v1	train	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.003	0.516	true
+ERR5948233	PRJEB11419	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.003	0.562	true
+ERR5948189	PRJEB11419	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.003	0.455	true
+ERR5947953	PRJEB11419	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.002	0.5	true
+ERR5948133	PRJEB11419	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.004	0.367	true
+ERR5948033	PRJEB11419	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.004	0.333	true
+ERR5948266	PRJEB11419	v1	train	low-info	low-info	near-empty: 800 reads in the archive	ILLUMINA	WGS	0.233	0.0	-1.0	true
+ERR5948081	PRJEB11419	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.003	0.45	true
+ERR2167585	PRJEB22973	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	BGISEQ	WGS	0.002	0.001	0.714	true
+ERR2167562	PRJEB22973	v1	train	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	BGISEQ	WGS	0.001	0.0	0.375	true
+ERR2167889	PRJEB22973	v1	train	shotgun	shotgun	random read starts; 0.0% amplicon-like reads	BGISEQ	WGS	0.0	0.001	0.788	true
+ERR2167685	PRJEB22973	v1	train	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	BGISEQ	WGS	0.001	0.001	0.333	true
+ERR2167833	PRJEB22973	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	BGISEQ	WGS	0.003	0.002	0.676	true
+ERR2167662	PRJEB22973	v1	train	shotgun	shotgun	random read starts; 3.2% amplicon-like reads	BGISEQ	WGS	0.032	0.001	0.667	true
+ERR2167762	PRJEB22973	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	BGISEQ	WGS	0.003	0.002	0.778	true
+ERR2167785	PRJEB22973	v1	train	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	BGISEQ	WGS	0.001	0.001	0.514	true
+ERR2167933	PRJEB22973	v1	train	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	BGISEQ	WGS	0.001	0.001	0.613	true
+ERR2167766	PRJEB22973	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	BGISEQ	WGS	0.002	0.001	0.684	true
+ERR2167937	PRJEB22973	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	BGISEQ	WGS	0.002	0.002	0.613	true
+ERR2167781	PRJEB22973	v1	train	shotgun	shotgun	random read starts; 0.0% amplicon-like reads	BGISEQ	WGS	0.0	0.002	0.462	true
+ERR2167837	PRJEB22973	v1	train	shotgun	shotgun	random read starts; 0.0% amplicon-like reads	BGISEQ	WGS	0.0	0.0	0.515	true
+ERR2167681	PRJEB22973	v1	train	shotgun	shotgun	random read starts; 1.2% amplicon-like reads	BGISEQ	WGS	0.012	0.0	0.35	true
+ERR2167666	PRJEB22973	v1	train	shotgun	shotgun	random read starts; 2.5% amplicon-like reads	BGISEQ	WGS	0.025	0.001	0.562	true
+ERR4089597	PRJEB37249	v1	train	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ION_TORRENT	WGS	0.001	0.005	0.69	true
+ERR4086518	PRJEB37249	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ION_TORRENT	WGS	0.003	0.003	0.469	true
+ERR4088512	PRJEB37249	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ION_TORRENT	WGS	0.002	0.002	0.5	true
+ERR4091233	PRJEB37249	v1	train	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	ION_TORRENT	WGS	0.005	0.004	0.525	true
+ERR4087976	PRJEB37249	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ION_TORRENT	WGS	0.003	0.006	0.579	true
+ERR4086745	PRJEB37249	v1	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ION_TORRENT	WGS	0.004	0.005	0.512	true
+ERR4089193	PRJEB37249	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ION_TORRENT	WGS	0.002	0.002	0.472	true
+ERR4088116	PRJEB37249	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ION_TORRENT	WGS	0.002	0.004	0.519	true
+ERR4087199	PRJEB37249	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ION_TORRENT	WGS	0.003	0.003	0.389	true
+ERR4090804	PRJEB37249	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ION_TORRENT	WGS	0.002	0.001	0.514	true
+ERR4089174	PRJEB37249	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ION_TORRENT	WGS	0.003	0.001	0.429	true
+ERR4090655	PRJEB37249	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ION_TORRENT	WGS	0.003	0.004	0.441	true
+ERR4087991	PRJEB37249	v1	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ION_TORRENT	WGS	0.004	0.005	0.512	true
+ERR4086914	PRJEB37249	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ION_TORRENT	WGS	0.002	0.004	0.594	true
+ERR4087727	PRJEB37249	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ION_TORRENT	WGS	0.003	0.005	0.5	true
+ERR4564387	PRJEB38742	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ION_TORRENT	WGS	0.003	0.002	0.575	true
+ERR4565302	PRJEB38742	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ION_TORRENT	WGS	0.003	0.005	0.5	true
+ERR4561044	PRJEB38742	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ION_TORRENT	WGS	0.003	0.003	0.438	true
+ERR4563180	PRJEB38742	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ION_TORRENT	WGS	0.002	0.003	0.424	true
+ERR4562105	PRJEB38742	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ION_TORRENT	WGS	0.002	0.005	0.333	true
+ERR4561440	PRJEB38742	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ION_TORRENT	WGS	0.002	0.003	0.438	true
+ERR4563584	PRJEB38742	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ION_TORRENT	WGS	0.003	0.004	0.618	true
+ERR4562501	PRJEB38742	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ION_TORRENT	WGS	0.003	0.004	0.414	true
+ERR4561219	PRJEB38742	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ION_TORRENT	WGS	0.003	0.003	0.568	true
+ERR4564783	PRJEB38742	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ION_TORRENT	WGS	0.002	0.002	0.4	true
+ERR4565706	PRJEB38742	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ION_TORRENT	WGS	0.003	0.002	0.516	true
+ERR4564935	PRJEB38742	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ION_TORRENT	WGS	0.002	0.004	0.429	true
+ERR4562358	PRJEB38742	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ION_TORRENT	WGS	0.002	0.003	0.406	true
+ERR4564764	PRJEB38742	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ION_TORRENT	WGS	0.002	0.004	0.24	true
+ERR4563563	PRJEB38742	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ION_TORRENT	WGS	0.002	0.005	0.486	true
+ERR479451	PRJEB6070	v1	heldout	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.002	0.585	true
+ERR479208	PRJEB6070	v1	heldout	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.003	0.579	true
+ERR479055	PRJEB6070	v1	heldout	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.002	0.522	true
+ERR480712	PRJEB6070	v1	heldout	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.005	0.391	true
+ERR480943	PRJEB6070	v1	heldout	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.001	0.379	true
+ERR480843	PRJEB6070	v1	heldout	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.004	0.412	true
+ERR481029	PRJEB6070	v1	heldout	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.002	0.476	true
+ERR479155	PRJEB6070	v1	heldout	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.002	0.421	true
+ERR480612	PRJEB6070	v1	heldout	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.004	0.559	true
+ERR479551	PRJEB6070	v1	heldout	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.002	0.387	true
+ERR479308	PRJEB6070	v1	heldout	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.003	0.35	true
+ERR479355	PRJEB6070	v1	heldout	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.002	0.409	true
+ERR475578	PRJEB6070	v1	heldout	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.988	0.0	1.0	true
+ERR674133	PRJEB6070	v1	heldout	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.988	0.0	1.0	true
+ERR475478	PRJEB6070	v1	heldout	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.986	0.0	1.0	true
+ERR475525	PRJEB6070	v1	heldout	amplicon	amplicon	98% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.982	0.0	1.0	true
+ERR674089	PRJEB6070	v1	heldout	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.99	0.0	1.0	true
+ERR475521	PRJEB6070	v1	heldout	amplicon	amplicon	98% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.982	0.0	1.0	true
+ERR674137	PRJEB6070	v1	heldout	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.989	0.0	1.0	true
+ERR475493	PRJEB6070	v1	heldout	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.986	0.0	1.0	true
+ERR475474	PRJEB6070	v1	heldout	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.991	0.0	1.0	true
+ERR475574	PRJEB6070	v1	heldout	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.987	0.0	1.0	true
+ERR475593	PRJEB6070	v1	heldout	amplicon	amplicon	98% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.98	0.0	1.0	true
+ERR674085	PRJEB6070	v1	heldout	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.994	0.0	1.0	true
+SRR26375302	PRJNA1027760	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	0.999	0.0	0.009	true
+SRR26375202	PRJNA1027760	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	1.0	0.0	0.002	true
+SRR26375406	PRJNA1027760	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	1.0	0.0	0.971	true
+SRR26375506	PRJNA1027760	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	0.999	0.0	0.047	true
+SRR26375102	PRJNA1027760	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	1.0	0.0	0.994	true
+SRR26375106	PRJNA1027760	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	0.999	0.0	0.885	true
+SRR26375502	PRJNA1027760	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	0.999	0.0	0.977	true
+SRR26375402	PRJNA1027760	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	0.999	0.0	0.031	true
+SRR26375206	PRJNA1027760	v1	train	amplicon	amplicon	99% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	0.992	0.0	0.019	true
+SRR26375306	PRJNA1027760	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	0.999	0.0	0.987	true
+SRR26375457	PRJNA1027760	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	0.999	0.0	0.957	true
+SRR26375153	PRJNA1027760	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	1.0	0.0	0.079	true
+SRR26375557	PRJNA1027760	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	1.0	0.0	0.007	true
+SRR26375353	PRJNA1027760	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	1.0	0.0	0.962	true
+SRR26375253	PRJNA1027760	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	1.0	0.0	0.98	true
+SRR26982687	PRJNA1046438	v1	train	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	OTHER	0.001	0.002	0.536	true
+SRR26982660	PRJNA1046438	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	OTHER	0.002	0.003	0.706	true
+SRR26982760	PRJNA1046438	v1	train	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	ILLUMINA	OTHER	0.005	0.004	0.561	true
+SRR26982364	PRJNA1046438	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	OTHER	0.003	0.003	0.538	true
+SRR26982383	PRJNA1046438	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	OTHER	0.003	0.002	0.588	true
+SRR26982587	PRJNA1046438	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	OTHER	0.002	0.006	0.4	true
+SRR26982339	PRJNA1046438	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	OTHER	0.003	0.002	0.5	true
+SRR26982560	PRJNA1046438	v1	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	OTHER	0.004	0.003	0.621	true
+SRR37798039	PRJNA1046438	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	OTHER	0.002	0.004	0.455	true
+SRR26982460	PRJNA1046438	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	OTHER	0.002	0.003	0.571	true
+SRR26982487	PRJNA1046438	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	OTHER	0.003	0.005	0.414	true
+SRR26982464	PRJNA1046438	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	OTHER	0.002	0.004	0.474	true
+SRR26982639	PRJNA1046438	v1	train	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	OTHER	0.001	0.006	0.407	true
+SRR26982483	PRJNA1046438	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	OTHER	0.002	0.007	0.364	true
+SRR26982583	PRJNA1046438	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	OTHER	0.002	0.005	0.5	true
+SRR28199600	PRJNA1074773	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.006	0.381	true
+SRR28199604	PRJNA1074773	v1	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.004	0.514	true
+SRR27920349	PRJNA1074773	v1	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.005	0.429	true
+SRR28199608	PRJNA1074773	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.002	0.467	true
+SRR27920359	PRJNA1074773	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.005	0.512	true
+SRR28197416	PRJNA1074773	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.004	0.486	true
+SRR28199618	PRJNA1074773	v1	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.007	0.357	true
+SRR28199610	PRJNA1074773	v1	train	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	ILLUMINA	WGS	0.005	0.003	0.386	true
+SRR27920355	PRJNA1074773	v1	train	shotgun	shotgun	random read starts; 2.1% amplicon-like reads	ILLUMINA	WGS	0.021	0.005	0.511	true
+SRR27920351	PRJNA1074773	v1	train	shotgun	shotgun	random read starts; 0.6% amplicon-like reads	ILLUMINA	WGS	0.006	0.006	0.412	true
+SRR28199614	PRJNA1074773	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.003	0.556	true
+SRR28197436	PRJNA1074773	v1	train	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.004	0.533	true
+SRR28197432	PRJNA1074773	v1	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.004	0.4	true
+SRR27920371	PRJNA1074773	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.004	0.538	true
+SRR27920365	PRJNA1074773	v1	train	shotgun	shotgun	random read starts; 0.7% amplicon-like reads	ILLUMINA	WGS	0.007	0.005	0.512	true
+SRR28267157	PRJNA1082425	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	OXFORD_NANOPORE	AMPLICON	0.999	0.0	0.175	true
+SRR28267153	PRJNA1082425	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	OXFORD_NANOPORE	AMPLICON	1.0	0.0	0.798	true
+SRR28267106	PRJNA1082425	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	OXFORD_NANOPORE	AMPLICON	1.0	0.0	0.748	true
+SRR28267206	PRJNA1082425	v1	train	low-info	low-info	near-empty: 141 reads in the archive	OXFORD_NANOPORE	AMPLICON	0.993	0.0	0.46	true
+SRR28267202	PRJNA1082425	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	OXFORD_NANOPORE	AMPLICON	1.0	0.0	0.626	true
+SRR28267102	PRJNA1082425	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	OXFORD_NANOPORE	AMPLICON	0.999	0.0	0.737	true
+SRR28267116	PRJNA1082425	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	OXFORD_NANOPORE	AMPLICON	0.998	0.0	0.796	true
+SRR28267216	PRJNA1082425	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	OXFORD_NANOPORE	AMPLICON	1.0	0.0	0.184	true
+SRR28267212	PRJNA1082425	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	OXFORD_NANOPORE	AMPLICON	0.999	0.0	0.768	true
+SRR28267112	PRJNA1082425	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	OXFORD_NANOPORE	AMPLICON	0.999	0.0	0.756	true
+SRR28267247	PRJNA1082425	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	OXFORD_NANOPORE	AMPLICON	0.998	0.0	0.77	true
+SRR28267147	PRJNA1082425	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	OXFORD_NANOPORE	AMPLICON	1.0	0.0	0.794	true
+SRR28267143	PRJNA1082425	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	OXFORD_NANOPORE	AMPLICON	0.999	0.0	0.777	true
+SRR28267243	PRJNA1082425	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	OXFORD_NANOPORE	AMPLICON	0.999	0.0	0.749	true
+SRR28267236	PRJNA1082425	v1	train	amplicon	amplicon	96% of reads look amplicon-derived	OXFORD_NANOPORE	AMPLICON	0.96	0.0	0.204	true
+SRR29228402	PRJNA1118035	v1	heldout	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.003	0.432	true
+SRR29228406	PRJNA1118035	v1	heldout	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.002	0.556	true
+SRR29228357	PRJNA1118035	v1	heldout	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	ILLUMINA	WGS	0.005	0.002	0.5	true
+SRR29228353	PRJNA1118035	v1	heldout	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.002	0.71	true
+SRR29228347	PRJNA1118035	v1	heldout	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.0	0.611	true
+SRR29228343	PRJNA1118035	v1	heldout	shotgun	shotgun	random read starts; 0.9% amplicon-like reads	ILLUMINA	WGS	0.009	0.001	0.458	true
+SRR29228412	PRJNA1118035	v1	heldout	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.004	0.4	true
+SRR29228416	PRJNA1118035	v1	heldout	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.002	0.529	true
+SRR29228380	PRJNA1118035	v1	heldout	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.003	0.278	true
+SRR29228367	PRJNA1118035	v1	heldout	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.001	0.545	true
+SRR29228384	PRJNA1118035	v1	heldout	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.002	0.5	true
+SRR29228363	PRJNA1118035	v1	heldout	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.002	0.488	true
+SRR29228432	PRJNA1118035	v1	heldout	shotgun	shotgun	random read starts; 4.6% amplicon-like reads	ILLUMINA	WGS	0.046	0.0	0.556	true
+SRR29228336	PRJNA1118035	v1	heldout	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.004	0.292	true
+SRR29228332	PRJNA1118035	v1	heldout	shotgun	shotgun	random read starts; 1.2% amplicon-like reads	ILLUMINA	WGS	0.012	0.001	0.611	true
+SRR29702723	PRJNA1131598	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	OTHER	1.0	0.0	1.0	true
+SRR29702599	PRJNA1131598	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	OTHER	1.0	0.0	1.0	true
+SRR29702499	PRJNA1131598	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	OTHER	1.0	0.0	1.0	true
+SRR29702623	PRJNA1131598	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	OTHER	1.0	0.0	1.0	true
+SRR29702423	PRJNA1131598	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	OTHER	1.0	0.0	1.0	true
+SRR29702699	PRJNA1131598	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	OTHER	1.0	0.0	1.0	true
+SRR29702523	PRJNA1131598	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	OTHER	1.0	0.0	1.0	true
+SRR29702399	PRJNA1131598	v1	heldout	low-info	low-info	near-empty: 352 reads in the archive	ILLUMINA	OTHER	1.0	0.0	-1.0	true
+SRR29702527	PRJNA1131598	v1	heldout	low-info	low-info	near-empty: 529 reads in the archive	ILLUMINA	OTHER	1.0	0.0	1.0	true
+SRR29702427	PRJNA1131598	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	OTHER	1.0	0.0	1.0	true
+SRR29702627	PRJNA1131598	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	OTHER	1.0	0.0	1.0	true
+SRR29702727	PRJNA1131598	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	OTHER	1.0	0.0	1.0	true
+SRR29702472	PRJNA1131598	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	OTHER	1.0	0.0	1.0	true
+SRR29702495	PRJNA1131598	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	OTHER	1.0	0.0	1.0	true
+SRR29702595	PRJNA1131598	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	OTHER	1.0	0.0	1.0	true
+SRR34280563	PRJNA1283282	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	OXFORD_NANOPORE	AMPLICON	1.0	0.0	-1.0	true
+SRR34280584	PRJNA1283282	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	OXFORD_NANOPORE	AMPLICON	1.0	0.0	-1.0	true
+SRR34280180	PRJNA1283282	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	OXFORD_NANOPORE	AMPLICON	1.0	0.0	-1.0	true
+SRR34280484	PRJNA1283282	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	OXFORD_NANOPORE	AMPLICON	1.0	0.0	-1.0	true
+SRR34280463	PRJNA1283282	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	OXFORD_NANOPORE	AMPLICON	1.0	0.0	-1.0	true
+SRR34280663	PRJNA1283282	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	OXFORD_NANOPORE	AMPLICON	1.0	0.0	-1.0	true
+SRR34280267	PRJNA1283282	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	OXFORD_NANOPORE	AMPLICON	1.0	0.0	-1.0	true
+SRR34280280	PRJNA1283282	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	OXFORD_NANOPORE	AMPLICON	1.0	0.0	-1.0	true
+SRR34280684	PRJNA1283282	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	OXFORD_NANOPORE	AMPLICON	1.0	0.0	-1.0	true
+SRR34280832	PRJNA1283282	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	OXFORD_NANOPORE	AMPLICON	1.0	0.0	-1.0	true
+SRR34280784	PRJNA1283282	v1	train	low-info	low-info	near-empty: 322 reads in the archive	OXFORD_NANOPORE	AMPLICON	1.0	0.0	0.571	true
+SRR34280380	PRJNA1283282	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	OXFORD_NANOPORE	AMPLICON	1.0	0.0	-1.0	true
+SRR34280367	PRJNA1283282	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	OXFORD_NANOPORE	AMPLICON	1.0	0.0	1.0	true
+SRR34280763	PRJNA1283282	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	OXFORD_NANOPORE	AMPLICON	1.0	0.0	-1.0	true
+SRR34280384	PRJNA1283282	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	OXFORD_NANOPORE	AMPLICON	1.0	0.0	-1.0	true
+SRR35267297	PRJNA1320699	v1	heldout	amplicon	amplicon	97% of reads look amplicon-derived	ILLUMINA	WGS	0.966	0.0	1.0	true
+SRR35267270	PRJNA1320699	v1	heldout	amplicon	amplicon	92% of reads look amplicon-derived	ILLUMINA	WGS	0.915	0.0	0.929	true
+SRR35267293	PRJNA1320699	v1	heldout	amplicon	amplicon	96% of reads look amplicon-derived	ILLUMINA	WGS	0.958	0.0	1.0	true
+SRR35267274	PRJNA1320699	v1	heldout	amplicon	amplicon	96% of reads look amplicon-derived	ILLUMINA	WGS	0.958	0.0	-1.0	true
+SRR35267321	PRJNA1320699	v1	heldout	amplicon	amplicon	96% of reads look amplicon-derived	ILLUMINA	WGS	0.955	0.0	-1.0	true
+SRR35267325	PRJNA1320699	v1	heldout	amplicon	amplicon	96% of reads look amplicon-derived	ILLUMINA	WGS	0.958	0.0	1.0	true
+SRR35267278	PRJNA1320699	v1	heldout	amplicon	amplicon	96% of reads look amplicon-derived	ILLUMINA	WGS	0.959	0.0	-1.0	true
+SRR35267268	PRJNA1320699	v1	heldout	amplicon	amplicon	96% of reads look amplicon-derived	ILLUMINA	WGS	0.958	0.0	-1.0	true
+SRR35267287	PRJNA1320699	v1	heldout	amplicon	amplicon	96% of reads look amplicon-derived	ILLUMINA	WGS	0.965	0.0	-1.0	true
+SRR35267260	PRJNA1320699	v1	heldout	amplicon	amplicon	96% of reads look amplicon-derived	ILLUMINA	WGS	0.959	0.0	0.0	true
+SRR35267239	PRJNA1320699	v1	heldout	amplicon	amplicon	97% of reads look amplicon-derived	ILLUMINA	WGS	0.966	0.0	-1.0	true
+SRR35267283	PRJNA1320699	v1	heldout	amplicon	amplicon	96% of reads look amplicon-derived	ILLUMINA	WGS	0.959	0.0	1.0	true
+SRR35267264	PRJNA1320699	v1	heldout	amplicon	amplicon	96% of reads look amplicon-derived	ILLUMINA	WGS	0.961	0.0	-1.0	true
+SRR35267311	PRJNA1320699	v1	heldout	amplicon	amplicon	96% of reads look amplicon-derived	ILLUMINA	WGS	0.957	0.0	-1.0	true
+SRR35267248	PRJNA1320699	v1	heldout	amplicon	amplicon	95% of reads look amplicon-derived	ILLUMINA	WGS	0.954	0.0	1.0	true
+SRR905903	PRJNA208535	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	LS454	AMPLICON	0.998	0.0	0.0	true
+SRR904730	PRJNA208535	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	LS454	AMPLICON	1.0	0.0	-1.0	true
+SRR904169	PRJNA208535	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	LS454	AMPLICON	1.0	0.0	-1.0	true
+SRR904334	PRJNA208535	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	LS454	AMPLICON	1.0	0.0	-1.0	true
+SRR906217	PRJNA208535	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	LS454	AMPLICON	1.0	0.0	0.0	true
+SRR905356	PRJNA208535	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	LS454	AMPLICON	1.0	0.0	0.0	true
+SRR905752	PRJNA208535	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	LS454	AMPLICON	1.0	0.0	0.0	true
+SRR904861	PRJNA208535	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	LS454	AMPLICON	1.0	0.0	0.0	true
+SRR905652	PRJNA208535	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	LS454	AMPLICON	1.0	0.0	0.0	true
+SRR906317	PRJNA208535	v1	train	low-info	low-info	near-empty: 301 reads in the archive	LS454	AMPLICON	1.0	0.0	0.0	true
+SRR904234	PRJNA208535	v1	train	low-info	low-info	near-empty: 681 reads in the archive	LS454	AMPLICON	1.0	0.0	-1.0	true
+SRR904630	PRJNA208535	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	LS454	AMPLICON	1.0	0.0	-1.0	true
+SRR13535618	PRJNA208535	v1	train	amplicon	amplicon	90% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.901	0.0	0.966	true
+SRR13552100	PRJNA208535	v1	train	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.994	0.001	1.0	true
+SRR13536759	PRJNA208535	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	0.0	true
+SRR13554382	PRJNA208535	v1	train	amplicon	amplicon	98% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.977	0.0	1.0	true
+SRR13536100	PRJNA208535	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	0.0	true
+SRR13552759	PRJNA208535	v1	train	amplicon	amplicon	95% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.954	0.0	1.0	true
+SRR13537185	PRJNA208535	v1	train	low-info	low-info	near-empty: 699 reads in the archive	ILLUMINA	AMPLICON	1.0	0.0	0.0	true
+SRR13555703	PRJNA208535	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	0.0	true
+SRR13535445	PRJNA208535	v1	train	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.988	0.0	0.974	true
+SRR13536504	PRJNA208535	v1	train	amplicon	amplicon	98% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.983	0.0	1.0	true
+SRR13552504	PRJNA208535	v1	train	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.992	0.0	1.0	true
+SRR5342487	PRJNA208535	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR32535847	PRJNA208535	v1	train	shotgun	shotgun	random read starts; 3.1% amplicon-like reads	ILLUMINA	WGS	0.031	0.01	0.667	true
+SRR32535843	PRJNA208535	v1	train	shotgun	shotgun	random read starts; 9.1% amplicon-like reads	ILLUMINA	WGS	0.091	0.004	0.577	true
+SRR32535857	PRJNA208535	v1	train	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	ILLUMINA	WGS	0.005	0.004	0.562	true
+SRR32535853	PRJNA208535	v1	train	shotgun	shotgun	random read starts; 0.7% amplicon-like reads	ILLUMINA	WGS	0.007	0.011	0.68	true
+SRR32536136	PRJNA208535	v1	train	shotgun	shotgun	random read starts; 1.2% amplicon-like reads	ILLUMINA	WGS	0.012	0.007	0.714	true
+SRR32535877	PRJNA208535	v1	train	shotgun	shotgun	random read starts; 1.2% amplicon-like reads	ILLUMINA	WGS	0.012	0.005	0.472	true
+SRR32535873	PRJNA208535	v1	train	shotgun	shotgun	random read starts; 0.7% amplicon-like reads	ILLUMINA	WGS	0.007	0.004	0.553	true
+SRR32535894	PRJNA208535	v1	train	shotgun	shotgun	random read starts; 0.8% amplicon-like reads	ILLUMINA	WGS	0.008	0.002	0.577	true
+SRR32535867	PRJNA208535	v1	train	shotgun	shotgun	random read starts; 0.7% amplicon-like reads	ILLUMINA	WGS	0.007	0.008	0.567	true
+SRR32535880	PRJNA208535	v1	train	shotgun	shotgun	random read starts; 4.7% amplicon-like reads	ILLUMINA	WGS	0.047	0.002	0.632	true
+SRR32535863	PRJNA208535	v1	train	shotgun	shotgun	random read starts; 1.2% amplicon-like reads	ILLUMINA	WGS	0.012	0.004	0.545	true
+SRR32535884	PRJNA208535	v1	train	shotgun	shotgun	random read starts; 5.2% amplicon-like reads	ILLUMINA	WGS	0.052	0.001	0.432	true
+SRR5535991	PRJNA385350	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.997	0.0	1.0	true
+SRR5535976	PRJNA385350	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.998	0.0	1.0	true
+SRR5535995	PRJNA385350	v1	train	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.994	0.0	1.0	true
+SRR5535972	PRJNA385350	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	-1.0	true
+SRR5536033	PRJNA385350	v1	train	amplicon	amplicon	97% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.971	0.0	1.0	true
+SRR5536037	PRJNA385350	v1	train	amplicon	amplicon	88% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.879	0.0	0.996	true
+SRR5535999	PRJNA385350	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.996	0.0	1.0	true
+SRR5536023	PRJNA385350	v1	train	low-info	low-info	near-empty: 62 reads in the archive	ILLUMINA	AMPLICON	0.968	0.0	1.0	true
+SRR5535937	PRJNA385350	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.997	0.0	1.0	true
+SRR5536027	PRJNA385350	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR5535989	PRJNA385350	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.998	0.0	1.0	true
+SRR5535981	PRJNA385350	v1	train	amplicon	amplicon	96% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.957	0.0	0.984	true
+SRR5535727	PRJNA385350	v1	train	shotgun	shotgun	random read starts; 1.9% amplicon-like reads	ILLUMINA	WGS	0.019	0.001	0.615	true
+SRR5535772	PRJNA385350	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.006	0.394	true
+SRR5535766	PRJNA385350	v1	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.005	0.4	true
+SRR5535762	PRJNA385350	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.004	0.5	true
+SRR5535737	PRJNA385350	v1	train	shotgun	shotgun	random read starts; 0.7% amplicon-like reads	ILLUMINA	WGS	0.007	0.002	0.476	true
+SRR5535733	PRJNA385350	v1	train	shotgun	shotgun	random read starts; 2.1% amplicon-like reads	ILLUMINA	WGS	0.021	0.0	0.636	true
+SRR5535746	PRJNA385350	v1	train	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	ILLUMINA	WGS	0.005	0.006	0.475	true
+SRR5535742	PRJNA385350	v1	train	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	ILLUMINA	WGS	0.005	0.006	0.579	true
+SRR5535756	PRJNA385350	v1	train	shotgun	shotgun	random read starts; 0.6% amplicon-like reads	ILLUMINA	WGS	0.006	0.003	0.52	true
+SRR5535752	PRJNA385350	v1	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.005	0.564	true
+SRR5535753	PRJNA385350	v1	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.004	0.511	true
+SRR5535757	PRJNA385350	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.005	0.5	true
+SRR5933347	PRJNA395230	v1	heldout	amplicon	amplicon	98% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.982	0.0	-1.0	true
+SRR5933247	PRJNA395230	v1	heldout	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.992	0.0	1.0	true
+SRR5933343	PRJNA395230	v1	heldout	amplicon	amplicon	97% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.973	0.0	-1.0	true
+SRR5933316	PRJNA395230	v1	heldout	amplicon	amplicon	98% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.978	0.0	-1.0	true
+SRR5933216	PRJNA395230	v1	heldout	amplicon	amplicon	97% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.971	0.0	-1.0	true
+SRR5933212	PRJNA395230	v1	heldout	amplicon	amplicon	91% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.913	0.0	-1.0	true
+SRR5933312	PRJNA395230	v1	heldout	amplicon	amplicon	96% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.965	0.0	-1.0	true
+SRR5933306	PRJNA395230	v1	heldout	low-info	low-info	near-empty: 903 reads in the archive	ILLUMINA	AMPLICON	0.945	0.0	-1.0	true
+SRR5933302	PRJNA395230	v1	heldout	amplicon	amplicon	86% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.861	0.0	1.0	true
+SRR5933257	PRJNA395230	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.998	0.0	1.0	true
+SRR5933357	PRJNA395230	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.996	0.0	1.0	true
+SRR5933353	PRJNA395230	v1	heldout	amplicon	amplicon	98% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.979	0.0	1.0	true
+SRR5932521	PRJNA395230	v1	heldout	low-info	low-info	near-empty: 118 reads in the archive	ILLUMINA	AMPLICON	0.975	0.0	1.0	true
+SRR5932621	PRJNA395230	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR5932625	PRJNA395230	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.998	0.0	1.0	true
+SRR5932578	PRJNA395230	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR5932525	PRJNA395230	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR5932497	PRJNA395230	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR5932597	PRJNA395230	v1	heldout	low-info	low-info	near-empty: 33 reads in the archive	ILLUMINA	AMPLICON	1.0	0.0	-1.0	true
+SRR5932570	PRJNA395230	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.999	0.0	1.0	true
+SRR5932593	PRJNA395230	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.998	0.0	1.0	true
+SRR5932574	PRJNA395230	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.999	0.0	1.0	true
+SRR5932493	PRJNA395230	v1	heldout	low-info	low-info	near-empty: 202 reads in the archive	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR5932529	PRJNA395230	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	-1.0	true
+SRR5946754	PRJNA398089	v1	train	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.004	0.385	true
+SRR5935890	PRJNA398089	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.002	0.513	true
+SRR5946905	PRJNA398089	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.003	0.56	true
+SRR5935877	PRJNA398089	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.003	0.622	true
+SRR5950644	PRJNA398089	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.003	0.531	true
+SRR5950519	PRJNA398089	v1	train	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.003	0.591	true
+SRR5946805	PRJNA398089	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.003	0.522	true
+SRR5935977	PRJNA398089	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.002	0.5	true
+SRR5950744	PRJNA398089	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.002	0.467	true
+SRR5947088	PRJNA398089	v1	train	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.003	0.55	true
+SRR5946654	PRJNA398089	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.002	0.382	true
+SRR5935990	PRJNA398089	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.002	0.471	true
+SRR5949586	PRJNA398089	v1	train	metatranscriptome	metatranscriptome	25.4% LSU rRNA reads	ILLUMINA	RNA-Seq	0.132	0.254	0.219	true
+SRR5949182	PRJNA398089	v1	train	metatranscriptome	metatranscriptome	14.2% LSU rRNA reads	ILLUMINA	RNA-Seq	0.105	0.142	0.269	true
+SRR5949165	PRJNA398089	v1	train	metatranscriptome	metatranscriptome	27.1% LSU rRNA reads	ILLUMINA	RNA-Seq	0.112	0.271	0.043	true
+SRR5949561	PRJNA398089	v1	train	metatranscriptome	metatranscriptome	34.2% LSU rRNA reads	ILLUMINA	RNA-Seq	0.162	0.342	0.022	true
+SRR5949338	PRJNA398089	v1	train	metatranscriptome	metatranscriptome	26.4% LSU rRNA reads	ILLUMINA	RNA-Seq	0.169	0.264	0.231	true
+SRR5950419	PRJNA398089	v1	train	metatranscriptome	metatranscriptome	37.0% LSU rRNA reads	ILLUMINA	RNA-Seq	0.158	0.37	0.071	true
+SRR5949461	PRJNA398089	v1	train	metatranscriptome	metatranscriptome	31.9% LSU rRNA reads	ILLUMINA	RNA-Seq	0.106	0.319	0.067	true
+SRR5950340	PRJNA398089	v1	train	metatranscriptome	metatranscriptome	11.4% LSU rRNA reads	ILLUMINA	RNA-Seq	0.503	0.114	0.0	true
+SRR5949238	PRJNA398089	v1	train	metatranscriptome	metatranscriptome	23.4% LSU rRNA reads	ILLUMINA	RNA-Seq	0.104	0.234	0.159	true
+SRR5949486	PRJNA398089	v1	train	metatranscriptome	metatranscriptome	18.9% LSU rRNA reads	ILLUMINA	RNA-Seq	0.09	0.189	0.091	true
+SRR5949282	PRJNA398089	v1	train	metatranscriptome	metatranscriptome	48.5% LSU rRNA reads	ILLUMINA	RNA-Seq	0.208	0.485	0.086	true
+SRR5949265	PRJNA398089	v1	train	metatranscriptome	metatranscriptome	54.7% LSU rRNA reads	ILLUMINA	RNA-Seq	0.255	0.547	0.013	true
+SRR6704330	PRJNA398089	v1	train	amplicon	amplicon	97% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.969	0.0	1.0	true
+SRR6704334	PRJNA398089	v1	train	amplicon	amplicon	98% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.983	0.0	1.0	true
+SRR6704369	PRJNA398089	v1	train	amplicon	amplicon	87% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.868	0.0	1.0	true
+SRR6704269	PRJNA398089	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.997	0.0	1.0	true
+SRR6704361	PRJNA398089	v1	train	amplicon	amplicon	77% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.766	0.0	0.667	true
+SRR6704386	PRJNA398089	v1	train	amplicon	amplicon	96% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.959	0.0	-1.0	true
+SRR6704286	PRJNA398089	v1	train	amplicon	amplicon	96% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.964	0.0	1.0	true
+SRR6704261	PRJNA398089	v1	train	amplicon	amplicon	98% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.98	0.0	-1.0	true
+SRR6704338	PRJNA398089	v1	train	amplicon	amplicon	60% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.602	0.0	1.0	true
+SRR6704238	PRJNA398089	v1	train	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.994	0.0	1.0	true
+SRR6704282	PRJNA398089	v1	train	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.992	0.0	1.0	true
+SRR6704265	PRJNA398089	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.998	0.0	1.0	true
+SRR7584412	PRJNA482456	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.998	0.0	1.0	true
+SRR7555981	PRJNA482456	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR7555737	PRJNA482456	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.999	0.0	1.0	true
+SRR7556272	PRJNA482456	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.998	0.0	1.0	true
+SRR7584016	PRJNA482456	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.999	0.0	1.0	true
+SRR7584116	PRJNA482456	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.999	0.0	1.0	true
+SRR7584512	PRJNA482456	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.998	0.0	-1.0	true
+SRR7555881	PRJNA482456	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.997	0.0	1.0	true
+SRR7556591	PRJNA482456	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.998	0.0	1.0	true
+SRR7584943	PRJNA482456	v1	train	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.992	0.0	1.0	true
+SRR7556195	PRJNA482456	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.999	0.0	1.0	true
+SRR7556172	PRJNA482456	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.998	0.0	1.0	true
+SRR7584712	PRJNA482456	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.999	0.0	1.0	true
+SRR7584612	PRJNA482456	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.995	0.0	1.0	true
+SRR7556476	PRJNA482456	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.995	0.0	0.0	true
+SRR23250628	PRJNA608629	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR23250879	PRJNA608629	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR23250592	PRJNA608629	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR23250575	PRJNA608629	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR23250728	PRJNA608629	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR23250775	PRJNA608629	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR23250792	PRJNA608629	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR23250924	PRJNA608629	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR23250692	PRJNA608629	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR23250824	PRJNA608629	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR23250675	PRJNA608629	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	0.999	true
+SRR23250820	PRJNA608629	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR23250696	PRJNA608629	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR23250671	PRJNA608629	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR23250771	PRJNA608629	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR12121952	PRJNA642723	v1	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.002	0.438	true
+SRR12114957	PRJNA642723	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.005	0.5	true
+SRR12114302	PRJNA642723	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.004	0.423	true
+SRR12122246	PRJNA642723	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.006	0.439	true
+SRR12114706	PRJNA642723	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.002	0.524	true
+SRR12122642	PRJNA642723	v1	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.005	0.484	true
+SRR12122742	PRJNA642723	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.005	0.562	true
+SRR12114202	PRJNA642723	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.003	0.407	true
+SRR12122346	PRJNA642723	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.008	0.548	true
+SRR12114857	PRJNA642723	v1	train	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.003	0.643	true
+SRR12115060	PRJNA642723	v1	train	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	ILLUMINA	WGS	0.005	0.005	0.375	true
+SRR12114406	PRJNA642723	v1	train	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	ILLUMINA	WGS	0.005	0.005	0.545	true
+SRR12105411	PRJNA642723	v1	train	metatranscriptome	metatranscriptome	59.3% LSU rRNA reads	ILLUMINA	RNA-Seq	0.301	0.593	0.003	true
+SRR12105511	PRJNA642723	v1	train	metatranscriptome	metatranscriptome	61.9% LSU rRNA reads	ILLUMINA	RNA-Seq	0.34	0.619	0.0	true
+SRR12105448	PRJNA642723	v1	train	metatranscriptome	metatranscriptome	60.2% LSU rRNA reads	ILLUMINA	RNA-Seq	0.333	0.602	0.0	true
+SRR12105548	PRJNA642723	v1	train	metatranscriptome	metatranscriptome	50.4% LSU rRNA reads	ILLUMINA	RNA-Seq	0.334	0.504	0.0	true
+SRR12105515	PRJNA642723	v1	train	metatranscriptome	metatranscriptome	55.3% LSU rRNA reads	ILLUMINA	RNA-Seq	0.313	0.553	0.001	true
+SRR12105415	PRJNA642723	v1	train	metatranscriptome	metatranscriptome	57.2% LSU rRNA reads	ILLUMINA	RNA-Seq	0.309	0.572	0.001	true
+SRR12105440	PRJNA642723	v1	train	metatranscriptome	metatranscriptome	61.5% LSU rRNA reads	ILLUMINA	RNA-Seq	0.317	0.615	0.002	true
+SRR12105540	PRJNA642723	v1	train	metatranscriptome	metatranscriptome	59.9% LSU rRNA reads	ILLUMINA	RNA-Seq	0.314	0.599	0.001	true
+SRR12105544	PRJNA642723	v1	train	metatranscriptome	metatranscriptome	57.5% LSU rRNA reads	ILLUMINA	RNA-Seq	0.336	0.575	0.001	true
+SRR12105444	PRJNA642723	v1	train	metatranscriptome	metatranscriptome	55.4% LSU rRNA reads	ILLUMINA	RNA-Seq	0.317	0.554	0.003	true
+SRR12105419	PRJNA642723	v1	train	metatranscriptome	metatranscriptome	43.4% LSU rRNA reads	ILLUMINA	RNA-Seq	0.321	0.434	0.013	true
+SRR12105519	PRJNA642723	v1	train	metatranscriptome	metatranscriptome	60.0% LSU rRNA reads	ILLUMINA	RNA-Seq	0.299	0.6	0.001	true
+SRR12881843	PRJNA669258	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ION_TORRENT	AMPLICON	0.999	0.0	0.92	true
+SRR12881712	PRJNA669258	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ION_TORRENT	AMPLICON	1.0	0.0	1.0	true
+SRR12881716	PRJNA669258	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ION_TORRENT	AMPLICON	1.0	0.0	1.0	true
+SRR12881847	PRJNA669258	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ION_TORRENT	AMPLICON	0.999	0.0	1.0	true
+SRR12881812	PRJNA669258	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ION_TORRENT	AMPLICON	0.999	0.0	1.0	true
+SRR12881743	PRJNA669258	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ION_TORRENT	AMPLICON	1.0	0.0	1.0	true
+SRR12881747	PRJNA669258	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ION_TORRENT	AMPLICON	1.0	0.0	1.0	true
+SRR12881816	PRJNA669258	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ION_TORRENT	AMPLICON	0.999	0.0	1.0	true
+SRR12881753	PRJNA669258	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ION_TORRENT	AMPLICON	0.998	0.0	1.0	true
+SRR12881802	PRJNA669258	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ION_TORRENT	AMPLICON	0.997	0.0	1.0	true
+SRR12881806	PRJNA669258	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ION_TORRENT	AMPLICON	1.0	0.0	1.0	true
+SRR12881757	PRJNA669258	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ION_TORRENT	AMPLICON	1.0	0.0	1.0	true
+SRR12881702	PRJNA669258	v1	train	amplicon	amplicon	99% of reads look amplicon-derived	ION_TORRENT	AMPLICON	0.994	0.0	1.0	true
+SRR12881853	PRJNA669258	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ION_TORRENT	AMPLICON	1.0	0.0	1.0	true
+SRR12881857	PRJNA669258	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ION_TORRENT	AMPLICON	1.0	0.0	1.0	true
+SRR14039667	PRJNA716119	v1	heldout	metatranscriptome	metatranscriptome	3.4% LSU rRNA reads	ILLUMINA	RNA-Seq	0.023	0.034	0.478	true
+SRR14039836	PRJNA716119	v1	heldout	metatranscriptome	metatranscriptome	2.0% LSU rRNA reads	ILLUMINA	RNA-Seq	0.023	0.02	0.362	true
+SRR14039680	PRJNA716119	v1	heldout	metatranscriptome	metatranscriptome	3.4% LSU rRNA reads	ILLUMINA	RNA-Seq	0.023	0.034	0.476	true
+SRR14039936	PRJNA716119	v1	heldout	metatranscriptome	shotgun	random read starts; 1.5% amplicon-like reads	ILLUMINA	RNA-Seq	0.015	0.018	0.421	false
+SRR14039780	PRJNA716119	v1	heldout	metatranscriptome	metatranscriptome	5.0% LSU rRNA reads	ILLUMINA	RNA-Seq	0.047	0.05	0.377	true
+SRR14039767	PRJNA716119	v1	heldout	metatranscriptome	metatranscriptome	26.5% LSU rRNA reads	ILLUMINA	RNA-Seq	0.146	0.265	0.664	true
+SRR14039567	PRJNA716119	v1	heldout	metatranscriptome	metatranscriptome	6.5% LSU rRNA reads	ILLUMINA	RNA-Seq	0.04	0.065	0.491	true
+SRR14039580	PRJNA716119	v1	heldout	metatranscriptome	metatranscriptome	11.9% LSU rRNA reads	ILLUMINA	RNA-Seq	0.125	0.119	0.489	true
+SRR14040000	PRJNA716119	v1	heldout	metatranscriptome	metatranscriptome	20.3% LSU rRNA reads	ILLUMINA	RNA-Seq	0.118	0.203	0.364	true
+SRR14039888	PRJNA716119	v1	heldout	metatranscriptome	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	RNA-Seq	0.004	0.019	0.595	false
+SRR14039988	PRJNA716119	v1	heldout	metatranscriptome	metatranscriptome	2.8% LSU rRNA reads	ILLUMINA	RNA-Seq	0.041	0.028	0.474	true
+SRR14039563	PRJNA716119	v1	heldout	metatranscriptome	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	RNA-Seq	0.004	0.006	0.423	false
+SRR14039584	PRJNA716119	v1	heldout	metatranscriptome	metatranscriptome	8.9% LSU rRNA reads	ILLUMINA	RNA-Seq	0.035	0.089	0.42	true
+SRR14039784	PRJNA716119	v1	heldout	metatranscriptome	shotgun	random read starts; 0.8% amplicon-like reads	ILLUMINA	RNA-Seq	0.008	0.018	0.314	false
+SRR14039932	PRJNA716119	v1	heldout	metatranscriptome	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	RNA-Seq	0.004	0.011	0.579	false
+SRR15647957	PRJNA758208	v1	heldout	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.003	0.667	true
+SRR15647953	PRJNA758208	v1	heldout	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.002	0.414	true
+SRR15647906	PRJNA758208	v1	heldout	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.003	0.459	true
+SRR15647902	PRJNA758208	v1	heldout	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.003	0.452	true
+SRR15647916	PRJNA758208	v1	heldout	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.005	0.359	true
+SRR15647912	PRJNA758208	v1	heldout	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.003	0.647	true
+SRR15647947	PRJNA758208	v1	heldout	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.005	0.459	true
+SRR15647943	PRJNA758208	v1	heldout	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.003	0.5	true
+SRR15647936	PRJNA758208	v1	heldout	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.002	0.542	true
+SRR15647932	PRJNA758208	v1	heldout	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.002	0.622	true
+SRR15647988	PRJNA758208	v1	heldout	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.003	0.517	true
+SRR15647980	PRJNA758208	v1	heldout	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.003	0.367	true
+SRR15674185	PRJNA758208	v1	heldout	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	BGISEQ	WGS	0.005	0.005	0.5	true
+SRR15674162	PRJNA758208	v1	heldout	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	BGISEQ	WGS	0.004	0.003	0.532	true
+SRR15674181	PRJNA758208	v1	heldout	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	BGISEQ	WGS	0.002	0.003	0.575	true
+SRR15674166	PRJNA758208	v1	heldout	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	BGISEQ	WGS	0.001	0.003	0.593	true
+SRR15674133	PRJNA758208	v1	heldout	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	BGISEQ	WGS	0.003	0.005	0.429	true
+SRR15674233	PRJNA758208	v1	heldout	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	BGISEQ	WGS	0.002	0.002	0.333	true
+SRR15674189	PRJNA758208	v1	heldout	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	BGISEQ	WGS	0.001	0.001	0.364	true
+SRR15674237	PRJNA758208	v1	heldout	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	BGISEQ	WGS	0.001	0.003	0.36	true
+SRR15674137	PRJNA758208	v1	heldout	shotgun	shotgun	random read starts; 0.0% amplicon-like reads	BGISEQ	WGS	0.0	0.0	0.441	true
+SRR15674199	PRJNA758208	v1	heldout	shotgun	shotgun	random read starts; 0.0% amplicon-like reads	BGISEQ	WGS	0.0	0.003	0.552	true
+SRR15674223	PRJNA758208	v1	heldout	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	BGISEQ	WGS	0.001	0.002	0.5	true
+SRR15674227	PRJNA758208	v1	heldout	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	BGISEQ	WGS	0.001	0.004	0.469	true
+SRR18491114	PRJNA820119	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.005	0.576	true
+SRR18490999	PRJNA820119	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.003	0.704	true
+SRR18491249	PRJNA820119	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.004	0.419	true
+SRR18491214	PRJNA820119	v1	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.004	0.421	true
+SRR18491049	PRJNA820119	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.002	0.613	true
+SRR18491210	PRJNA820119	v1	train	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.006	0.37	true
+SRR18491110	PRJNA820119	v1	train	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.003	0.462	true
+SRR18491245	PRJNA820119	v1	train	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	ILLUMINA	WGS	0.005	0.009	0.511	true
+SRR18490995	PRJNA820119	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.005	0.515	true
+SRR18491118	PRJNA820119	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.002	0.472	true
+SRR18491218	PRJNA820119	v1	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.008	0.422	true
+SRR18491045	PRJNA820119	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.004	0.72	true
+SRR18491014	PRJNA820119	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	OXFORD_NANOPORE	WGS	0.002	0.004	0.586	true
+SRR18491149	PRJNA820119	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	OXFORD_NANOPORE	WGS	0.003	0.002	0.437	true
+SRR18491314	PRJNA820119	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	OXFORD_NANOPORE	WGS	0.002	0.003	0.4	true
+SRR18491310	PRJNA820119	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	OXFORD_NANOPORE	WGS	0.003	0.004	0.561	true
+SRR18491010	PRJNA820119	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	OXFORD_NANOPORE	WGS	0.002	0.004	0.378	true
+SRR18491018	PRJNA820119	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	OXFORD_NANOPORE	WGS	0.002	0.003	0.407	true
+SRR18490972	PRJNA820119	v1	train	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	OXFORD_NANOPORE	WGS	0.005	0.008	0.569	true
+SRR18491145	PRJNA820119	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	OXFORD_NANOPORE	WGS	0.003	0.003	0.526	true
+SRR18491318	PRJNA820119	v1	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	OXFORD_NANOPORE	WGS	0.004	0.008	0.462	true
+SRR18491141	PRJNA820119	v1	train	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	OXFORD_NANOPORE	WGS	0.005	0.004	0.418	true
+SRR18490976	PRJNA820119	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	OXFORD_NANOPORE	WGS	0.002	0.005	0.532	true
+SRR18490962	PRJNA820119	v1	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	OXFORD_NANOPORE	WGS	0.004	0.002	0.463	true
+SRR21104574	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 2.8% amplicon-like reads	ILLUMINA	WGS	0.028	0.002	0.429	true
+SRR21104578	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 2.1% amplicon-like reads	ILLUMINA	WGS	0.021	0.004	0.545	true
+SRR21104535	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 0.9% amplicon-like reads	ILLUMINA	WGS	0.009	0.005	0.419	true
+SRR21104564	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 2.8% amplicon-like reads	ILLUMINA	WGS	0.028	0.002	0.52	true
+SRR21104583	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 2.6% amplicon-like reads	ILLUMINA	WGS	0.026	0.002	0.463	true
+SRR21104587	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 2.7% amplicon-like reads	ILLUMINA	WGS	0.027	0.001	0.469	true
+SRR21104534	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 1.2% amplicon-like reads	ILLUMINA	WGS	0.012	0.003	0.324	true
+SRR21104586	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 2.7% amplicon-like reads	ILLUMINA	WGS	0.027	0.004	0.484	true
+SRR21104582	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 2.5% amplicon-like reads	ILLUMINA	WGS	0.025	0.002	0.565	true
+SRR21104575	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 2.4% amplicon-like reads	ILLUMINA	WGS	0.024	0.001	0.535	true
+SRR21104579	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 1.7% amplicon-like reads	ILLUMINA	WGS	0.017	0.001	0.395	true
+SRR21104553	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 2.5% amplicon-like reads	ILLUMINA	WGS	0.025	0.0	0.418	true
+SRR21104548	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 1.0% amplicon-like reads	ILLUMINA	WGS	0.01	0.005	0.378	true
+SRR21104554	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	ILLUMINA	WGS	0.005	0.003	0.606	true
+SRR21104550	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	ILLUMINA	WGS	0.005	0.005	0.523	true
+SRR21104558	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 1.3% amplicon-like reads	ILLUMINA	WGS	0.013	0.003	0.512	true
+SRR21104570	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 0.6% amplicon-like reads	ILLUMINA	WGS	0.006	0.005	0.5	true
+SRR21104568	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	ILLUMINA	WGS	0.005	0.004	0.564	true
+SRR21104560	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 1.1% amplicon-like reads	ILLUMINA	WGS	0.011	0.005	0.564	true
+SRR21104569	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.004	0.524	true
+SRR21104561	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 0.6% amplicon-like reads	ILLUMINA	WGS	0.006	0.004	0.543	true
+SRR21104565	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 0.7% amplicon-like reads	ILLUMINA	WGS	0.007	0.003	0.576	true
+SRR21104571	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.005	0.5	true
+SRR21104551	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.004	0.355	true
+SRR21104544	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 8.6% amplicon-like reads	ILLUMINA	WGS	0.086	0.0	0.423	true
+SRR21104540	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 7.1% amplicon-like reads	ILLUMINA	WGS	0.071	0.0	0.254	true
+SRR21104539	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 6.4% amplicon-like reads	ILLUMINA	WGS	0.064	0.0	0.341	true
+SRR21104538	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 6.5% amplicon-like reads	ILLUMINA	WGS	0.065	0.0	0.37	true
+SRR21104541	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 7.3% amplicon-like reads	ILLUMINA	WGS	0.073	0.0	0.316	true
+SRR21104545	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 8.6% amplicon-like reads	ILLUMINA	WGS	0.086	0.0	0.382	true
+SRR21104547	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 8.6% amplicon-like reads	ILLUMINA	WGS	0.086	0.0	0.333	true
+SRR21104543	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 6.4% amplicon-like reads	ILLUMINA	WGS	0.064	0.0	0.421	true
+SRR21104546	PRJNA870099	v1	train	shotgun	shotgun	random read starts; 7.1% amplicon-like reads	ILLUMINA	WGS	0.071	0.0	0.372	true
+SRR22350835	PRJNA903474	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	1.0	0.0	0.003	true
+SRR36398944	PRJNA903474	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	0.997	0.0	0.16	true
+SRR22350783	PRJNA903474	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	1.0	0.0	0.003	true
+SRR22350935	PRJNA903474	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	1.0	0.0	0.057	true
+SRR22350968	PRJNA903474	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	1.0	0.0	0.981	true
+SRR36399073	PRJNA903474	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	0.999	0.0	0.0	true
+SRR36399094	PRJNA903474	v1	heldout	amplicon	amplicon	86% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	0.86	0.0	0.128	true
+SRR22351002	PRJNA903474	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	1.0	0.0	0.004	true
+SRR22350868	PRJNA903474	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	1.0	0.0	0.996	true
+SRR36399077	PRJNA903474	v1	heldout	amplicon	amplicon	99% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	0.992	0.0	0.036	true
+SRR22351006	PRJNA903474	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	0.999	0.0	0.026	true
+SRR36399090	PRJNA903474	v1	heldout	amplicon	amplicon	98% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	0.985	0.0	0.039	true
+SRR36398940	PRJNA903474	v1	heldout	amplicon	amplicon	99% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	0.994	0.0	0.032	true
+SRR22350931	PRJNA903474	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	1.0	0.0	0.998	true
+SRR22350787	PRJNA903474	v1	heldout	amplicon	amplicon	100% of reads look amplicon-derived	PACBIO_SMRT	AMPLICON	1.0	0.0	0.156	true
+SRR22719221	PRJNA911205	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	-1.0	true
+SRR22719321	PRJNA911205	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR22719425	PRJNA911205	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR22719421	PRJNA911205	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR22719278	PRJNA911205	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR22719378	PRJNA911205	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR22719178	PRJNA911205	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.999	0.0	-1.0	true
+SRR22719325	PRJNA911205	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.999	0.0	1.0	true
+SRR22719225	PRJNA911205	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR22719197	PRJNA911205	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR22719170	PRJNA911205	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	-1.0	true
+SRR22719297	PRJNA911205	v1	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	1.0	true
+SRR36000386	PRJNA911205	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.003	0.565	true
+SRR36000538	PRJNA911205	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.005	0.342	true
+SRR35999829	PRJNA911205	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.002	0.5	true
+SRR36000361	PRJNA911205	v1	train	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.004	0.429	true
+SRR36000438	PRJNA911205	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.002	0.5	true
+SRR35999929	PRJNA911205	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.005	0.467	true
+SRR36000261	PRJNA911205	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.006	0.583	true
+SRR22682868	PRJNA911205	v1	train	shotgun	shotgun	random read starts; 0.6% amplicon-like reads	ILLUMINA	WGS	0.006	0.003	0.5	true
+SRR35999778	PRJNA911205	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.004	0.444	true
+SRR36000286	PRJNA911205	v1	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.005	0.514	true
+SRR35999725	PRJNA911205	v1	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.003	0.452	true
+SRR35999993	PRJNA911205	v1	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.001	0.481	true
+SRR23640962	PRJNA932855	v1	train	amplicon	amplicon	98% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.984	0.0	-1.0	true
+SRR23640963	PRJNA932855	v1	train	amplicon	amplicon	98% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.975	0.0	-1.0	true
+SRR23640959	PRJNA932855	v1	train	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.99	0.0	-1.0	true
+SRR23640961	PRJNA932855	v1	train	amplicon	amplicon	98% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.981	0.0	-1.0	true
+SRR23640965	PRJNA932855	v1	train	amplicon	mixed	random read starts, but 38% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.382	0.0	1.0	false
+SRR23640964	PRJNA932855	v1	train	amplicon	amplicon	98% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.984	0.0	0.0	true
+SRR23640960	PRJNA932855	v1	train	amplicon	amplicon	99% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.989	0.0	-1.0	true
+SRR23476966	PRJNA932855	v1	train	amplicon	amplicon	80% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.796	0.017	1.0	true
+SRR23476981	PRJNA932855	v1	train	amplicon	amplicon	95% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.951	0.002	1.0	true
+SRR23477151	PRJNA932855	v1	train	amplicon	amplicon	90% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.899	0.0	-1.0	true
+SRR23477051	PRJNA932855	v1	train	amplicon	amplicon	53% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.534	0.0	-1.0	true
+SRR23477055	PRJNA932855	v1	train	amplicon	amplicon	52% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.522	0.0	-1.0	true
+SRR23477208	PRJNA932855	v1	train	amplicon	amplicon	81% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.814	0.0	-1.0	true
+SRR23477155	PRJNA932855	v1	train	amplicon	amplicon	94% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.935	0.0	1.0	true
+SRR23477108	PRJNA932855	v1	train	amplicon	amplicon	74% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.743	0.0	1.0	true
+SRR23476962	PRJNA932855	v1	train	amplicon	amplicon	51% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.507	0.0	0.0	true
+SRR23476985	PRJNA932855	v1	train	amplicon	amplicon	83% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.832	0.0	0.0	true
+SRR23477008	PRJNA932855	v1	train	amplicon	amplicon	78% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.784	0.0	-1.0	true
+SRR23477100	PRJNA932855	v1	train	amplicon	amplicon	84% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.84	0.0	1.0	true
+SRR24761039	PRJNA955917	v1	train	amplicon	amplicon	95% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.947	0.0	1.0	true
+SRR24760953	PRJNA955917	v1	train	amplicon	amplicon	91% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.907	0.0	0.5	true
+SRR24760957	PRJNA955917	v1	train	amplicon	amplicon	87% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.869	0.0	0.8	true
+SRR24761035	PRJNA955917	v1	train	amplicon	amplicon	86% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.862	0.0	0.714	true
+SRR24761031	PRJNA955917	v1	train	amplicon	amplicon	74% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.74	0.0	1.0	true
+SRR24761025	PRJNA955917	v1	train	amplicon	amplicon	83% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.828	0.0	1.0	true
+SRR24761021	PRJNA955917	v1	train	amplicon	amplicon	98% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.984	0.0	0.833	true
+SRR24761029	PRJNA955917	v1	train	amplicon	amplicon	79% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.789	0.0	1.0	true
+SRR24761005	PRJNA955917	v1	train	amplicon	amplicon	97% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.967	0.0	1.0	true
+SRR24760988	PRJNA955917	v1	train	amplicon	amplicon	73% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.727	0.0	0.429	true
+SRR24761001	PRJNA955917	v1	train	amplicon	amplicon	98% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.979	0.0	1.0	true
+SRR24760963	PRJNA955917	v1	train	amplicon	amplicon	94% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.937	0.0	1.0	true
+SRR24760984	PRJNA955917	v1	train	amplicon	amplicon	88% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.876	0.0	0.667	true
+SRR24761009	PRJNA955917	v1	train	amplicon	amplicon	87% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.87	0.0	1.0	true
+SRR24760967	PRJNA955917	v1	train	amplicon	amplicon	97% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.969	0.0	0.8	true
+SRR35865893	PRJNA1195215	e013	train	shotgun	shotgun	random read starts; 7.3% amplicon-like reads	ILLUMINA	WGS	0.073	0.003	0.652	true
+SRR35866539	PRJNA1195215	e013	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.017	0.571	true
+SRR35866360	PRJNA1195215	e013	train	shotgun	shotgun	random read starts; 1.5% amplicon-like reads	ILLUMINA	WGS	0.015	0.005	0.444	true
+SRR35866387	PRJNA1195215	e013	train	shotgun	metatranscriptome	3.6% LSU rRNA reads	ILLUMINA	WGS	0.06	0.036	0.818	false
+SRR35867302	PRJNA1195215	e013	train	shotgun	shotgun	random read starts; 2.3% amplicon-like reads	ILLUMINA	WGS	0.023	0.007	0.905	true
+SRR35866935	PRJNA1195215	e013	train	shotgun	shotgun	random read starts; 1.9% amplicon-like reads	ILLUMINA	WGS	0.019	0.004	0.531	true
+SRR35865874	PRJNA1195215	e013	train	shotgun	shotgun	random read starts; 3.7% amplicon-like reads	ILLUMINA	WGS	0.037	0.002	0.433	true
+SRR35867606	PRJNA1195215	e013	train	shotgun	metatranscriptome	6.9% LSU rRNA reads	ILLUMINA	WGS	0.167	0.069	0.753	false
+SRR35865974	PRJNA1195215	e013	train	shotgun	metatranscriptome	3.6% LSU rRNA reads	ILLUMINA	WGS	0.076	0.036	0.359	false
+SRR35866287	PRJNA1195215	e013	train	shotgun	shotgun	random read starts; 2.4% amplicon-like reads	ILLUMINA	WGS	0.024	0.002	0.4	true
+SRR35867202	PRJNA1195215	e013	train	shotgun	shotgun	random read starts; 5.4% amplicon-like reads	ILLUMINA	WGS	0.054	0.003	0.804	true
+SRR35866439	PRJNA1195215	e013	train	shotgun	shotgun	random read starts; 2.9% amplicon-like reads	ILLUMINA	WGS	0.029	0.003	0.571	true
+ERR7738276	PRJEB49206	e013	train	shotgun	shotgun	random read starts; 4.8% amplicon-like reads	ILLUMINA	WGS	0.048	0.0	0.333	true
+ERR7738937	PRJEB49206	e013	train	shotgun	shotgun	random read starts; 5.2% amplicon-like reads	ILLUMINA	WGS	0.052	0.0	1.0	true
+ERR7738562	PRJEB49206	e013	train	shotgun	shotgun	random read starts; 3.8% amplicon-like reads	ILLUMINA	WGS	0.038	0.0	0.2	true
+ERR7738633	PRJEB49206	e013	train	shotgun	shotgun	random read starts; 5.0% amplicon-like reads	ILLUMINA	WGS	0.05	0.001	0.5	true
+ERR7738546	PRJEB49206	e013	train	shotgun	mixed	random read starts, but 11% of reads look amplicon-derived	ILLUMINA	WGS	0.111	0.0	0.692	false
+ERR7738547	PRJEB49206	e013	train	shotgun	shotgun	random read starts; 7.5% amplicon-like reads	ILLUMINA	WGS	0.075	0.0	0.111	true
+ERR7738665	PRJEB49206	e013	train	shotgun	shotgun	random read starts; 3.4% amplicon-like reads	ILLUMINA	WGS	0.034	0.0	0.4	true
+ERR7738620	PRJEB49206	e013	train	shotgun	shotgun	random read starts; 3.9% amplicon-like reads	ILLUMINA	WGS	0.039	0.0	0.545	true
+ERR7738549	PRJEB49206	e013	train	shotgun	mixed	random read starts, but 13% of reads look amplicon-derived	ILLUMINA	WGS	0.126	0.0	0.833	false
+ERR7738514	PRJEB49206	e013	train	shotgun	shotgun	random read starts; 2.7% amplicon-like reads	ILLUMINA	WGS	0.027	0.0	0.346	true
+ERR7738597	PRJEB49206	e013	train	shotgun	shotgun	random read starts; 2.6% amplicon-like reads	ILLUMINA	WGS	0.026	0.0	0.0	true
+ERR7738578	PRJEB49206	e013	train	shotgun	shotgun	random read starts; 5.8% amplicon-like reads	ILLUMINA	WGS	0.058	0.001	0.478	true
+ERR13386353	PRJEB77729	e013	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	WGS	0.999	0.0	1.0	true
+ERR13386757	PRJEB77729	e013	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	WGS	1.0	0.0	1.0	true
+ERR13387735	PRJEB77729	e013	train	amplicon	amplicon	86% of reads look amplicon-derived	ILLUMINA	WGS	0.857	0.0	1.0	true
+ERR13387568	PRJEB77729	e013	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	WGS	0.998	0.0	1.0	true
+ERR13387331	PRJEB77729	e013	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	WGS	1.0	0.0	1.0	true
+ERR13387468	PRJEB77729	e013	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	WGS	1.0	0.0	1.0	true
+ERR13387231	PRJEB77729	e013	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	WGS	1.0	0.0	1.0	true
+ERR13387883	PRJEB77729	e013	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	WGS	1.0	0.0	-1.0	true
+ERR13386806	PRJEB77729	e013	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	WGS	1.0	0.0	1.0	true
+ERR13387635	PRJEB77729	e013	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	WGS	0.999	0.0	-1.0	true
+ERR13387864	PRJEB77729	e013	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	WGS	1.0	0.0	-1.0	true
+ERR13386657	PRJEB77729	e013	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	WGS	1.0	0.0	1.0	true
+ERR13881949	PRJEB77729	e013	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.002	0.552	true
+ERR13882000	PRJEB77729	e013	train	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	ILLUMINA	WGS	0.005	0.008	0.452	true
+ERR13882004	PRJEB77729	e013	train	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.003	0.526	true
+ERR13881945	PRJEB77729	e013	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.004	0.46	true
+ERR13882008	PRJEB77729	e013	train	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	ILLUMINA	WGS	0.005	0.003	0.553	true
+ERR13881941	PRJEB77729	e013	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.006	0.44	true
+ERR13881955	PRJEB77729	e013	train	shotgun	shotgun	random read starts; 0.8% amplicon-like reads	ILLUMINA	WGS	0.008	0.007	0.408	true
+ERR13882018	PRJEB77729	e013	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.0	0.286	true
+ERR13881951	PRJEB77729	e013	train	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.002	0.543	true
+ERR13881959	PRJEB77729	e013	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.004	0.37	true
+ERR13882010	PRJEB77729	e013	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.0	0.444	true
+ERR13882014	PRJEB77729	e013	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.001	0.519	true
+SRR23994918	PRJNA947616	e013	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.004	0.441	true
+SRR23994514	PRJNA947616	e013	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.003	0.439	true
+SRR23994749	PRJNA947616	e013	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.002	0.576	true
+SRR23994649	PRJNA947616	e013	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.004	0.45	true
+SRR23994414	PRJNA947616	e013	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.001	0.59	true
+SRR23994818	PRJNA947616	e013	train	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	ILLUMINA	WGS	0.005	0.004	0.588	true
+SRR23994449	PRJNA947616	e013	train	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.003	0.364	true
+SRR23994614	PRJNA947616	e013	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.002	0.667	true
+SRR23994714	PRJNA947616	e013	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.002	0.738	true
+SRR23994549	PRJNA947616	e013	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.004	0.632	true
+SRR23994945	PRJNA947616	e013	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.004	0.417	true
+SRR23994710	PRJNA947616	e013	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.0	0.333	true
+SRR31096580	PRJNA1177009	e013	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.999	0.0	0.0	true
+SRR31096567	PRJNA1177009	e013	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	-1.0	true
+SRR31096467	PRJNA1177009	e013	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	0.0	true
+SRR31096480	PRJNA1177009	e013	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	0.167	true
+SRR31096680	PRJNA1177009	e013	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	0.0	true
+SRR31096667	PRJNA1177009	e013	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.999	0.0	0.0	true
+SRR31096363	PRJNA1177009	e013	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	0.5	true
+SRR31096767	PRJNA1177009	e013	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.999	0.0	0.0	true
+SRR31096780	PRJNA1177009	e013	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	0.0	true
+SRR31096384	PRJNA1177009	e013	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	-1.0	true
+SRR31096763	PRJNA1177009	e013	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	0.0	true
+SRR31096367	PRJNA1177009	e013	train	amplicon	amplicon	100% of reads look amplicon-derived	ILLUMINA	AMPLICON	1.0	0.0	0.0	true
+SRR31120160	PRJNA1177009	e013	train	shotgun	shotgun	random read starts; 1.5% amplicon-like reads	ILLUMINA	WGS	0.015	0.001	0.111	true
+SRR31120187	PRJNA1177009	e013	train	shotgun	shotgun	random read starts; 0.0% amplicon-like reads	ILLUMINA	WGS	0.0	0.001	0.611	true
+SRR31120087	PRJNA1177009	e013	train	shotgun	shotgun	random read starts; 1.3% amplicon-like reads	ILLUMINA	WGS	0.013	0.001	0.214	true
+SRR31120060	PRJNA1177009	e013	train	shotgun	shotgun	random read starts; 2.3% amplicon-like reads	ILLUMINA	WGS	0.023	0.0	0.474	true
+SRR31120260	PRJNA1177009	e013	train	shotgun	shotgun	random read starts; 1.5% amplicon-like reads	ILLUMINA	WGS	0.015	0.004	0.655	true
+SRR31120287	PRJNA1177009	e013	train	shotgun	shotgun	random read starts; 2.0% amplicon-like reads	ILLUMINA	WGS	0.02	0.002	0.25	true
+SRR31120139	PRJNA1177009	e013	train	shotgun	shotgun	random read starts; 6.7% amplicon-like reads	ILLUMINA	WGS	0.067	0.0	0.333	true
+SRR31120039	PRJNA1177009	e013	train	shotgun	shotgun	random read starts; 1.3% amplicon-like reads	ILLUMINA	WGS	0.013	0.019	0.167	true
+SRR31120264	PRJNA1177009	e013	train	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.001	0.571	true
+SRR31120283	PRJNA1177009	e013	train	shotgun	shotgun	random read starts; 1.2% amplicon-like reads	ILLUMINA	WGS	0.012	0.001	0.727	true
+SRR31120083	PRJNA1177009	e013	train	shotgun	shotgun	random read starts; 1.6% amplicon-like reads	ILLUMINA	WGS	0.016	0.0	0.385	true
+SRR31120239	PRJNA1177009	e013	train	shotgun	shotgun	random read starts; 1.3% amplicon-like reads	ILLUMINA	WGS	0.013	0.002	0.48	true
+SRR24889973	PRJNA982400	e013	train	shotgun	shotgun	random read starts; 1.5% amplicon-like reads	ILLUMINA	WGS	0.015	0.018	0.447	true
+SRR24889722	PRJNA982400	e013	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.008	0.577	true
+SRR24889994	PRJNA982400	e013	train	shotgun	shotgun	random read starts; 0.7% amplicon-like reads	ILLUMINA	WGS	0.007	0.004	0.68	true
+SRR24890003	PRJNA982400	e013	train	shotgun	shotgun	random read starts; 1.0% amplicon-like reads	ILLUMINA	WGS	0.01	0.003	0.459	true
+SRR24889894	PRJNA982400	e013	train	shotgun	shotgun	random read starts; 1.4% amplicon-like reads	ILLUMINA	WGS	0.014	0.005	0.667	true
+SRR24889873	PRJNA982400	e013	train	shotgun	shotgun	random read starts; 2.6% amplicon-like reads	ILLUMINA	WGS	0.026	0.012	0.457	true
+SRR24889698	PRJNA982400	e013	train	shotgun	shotgun	random read starts; 1.1% amplicon-like reads	ILLUMINA	WGS	0.011	0.004	0.552	true
+SRR24889798	PRJNA982400	e013	train	shotgun	shotgun	random read starts; 2.2% amplicon-like reads	ILLUMINA	WGS	0.022	0.014	0.5	true
+SRR24889890	PRJNA982400	e013	train	shotgun	shotgun	random read starts; 4.4% amplicon-like reads	ILLUMINA	WGS	0.044	0.009	0.657	true
+SRR24889877	PRJNA982400	e013	train	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	ILLUMINA	WGS	0.005	0.007	0.469	true
+SRR24889977	PRJNA982400	e013	train	shotgun	shotgun	random read starts; 2.4% amplicon-like reads	ILLUMINA	WGS	0.024	0.011	0.419	true
+SRR24889990	PRJNA982400	e013	train	shotgun	shotgun	random read starts; 3.0% amplicon-like reads	ILLUMINA	WGS	0.03	0.008	0.677	true
+ERR1729429	PRJEB17632	e013	heldout	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.004	0.357	true
+ERR1727423	PRJEB17632	e013	heldout	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.006	0.458	true
+ERR1729270	PRJEB17632	e013	heldout	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.002	0.467	true
+ERR1728847	PRJEB17632	e013	heldout	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.0	0.419	true
+ERR1728616	PRJEB17632	e013	heldout	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.005	0.393	true
+ERR1727699	PRJEB17632	e013	heldout	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.002	0.536	true
+ERR1729297	PRJEB17632	e013	heldout	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	ILLUMINA	WGS	0.005	0.006	0.469	true
+ERR1728212	PRJEB17632	e013	heldout	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.005	0.579	true
+ERR1729397	PRJEB17632	e013	heldout	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.005	0.375	true
+ERR1728312	PRJEB17632	e013	heldout	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.004	0.348	true
+ERR1728716	PRJEB17632	e013	heldout	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.002	0.7	true
+ERR1727799	PRJEB17632	e013	heldout	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.003	0.412	true
+ERR1398110	PRJEB13870	e013	train	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	ILLUMINA	WGS	0.005	0.007	0.417	true
+ERR1398210	PRJEB13870	e013	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.003	0.419	true
+ERR1398149	PRJEB13870	e013	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.005	0.4	true
+ERR1398214	PRJEB13870	e013	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.001	0.522	true
+ERR1398249	PRJEB13870	e013	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.003	0.575	true
+ERR1398114	PRJEB13870	e013	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.004	0.541	true
+ERR1398241	PRJEB13870	e013	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.006	0.609	true
+ERR1398141	PRJEB13870	e013	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.001	0.484	true
+ERR1398218	PRJEB13870	e013	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.002	0.5	true
+ERR1398145	PRJEB13870	e013	train	shotgun	metatranscriptome	2.8% LSU rRNA reads	ILLUMINA	WGS	0.016	0.028	0.493	false
+ERR1398118	PRJEB13870	e013	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.008	0.452	true
+ERR1398245	PRJEB13870	e013	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.006	0.621	true
+SRR37870026	PRJNA1445880	e013	heldout	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.005	0.4	true
+SRR37870422	PRJNA1445880	e013	heldout	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.007	0.536	true
+SRR37870126	PRJNA1445880	e013	heldout	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.007	0.5	true
+SRR37870326	PRJNA1445880	e013	heldout	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.007	0.5	true
+SRR37870226	PRJNA1445880	e013	heldout	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	ILLUMINA	WGS	0.005	0.004	0.676	true
+SRR37949330	PRJNA1445880	e013	heldout	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.004	0.543	true
+SRR37949334	PRJNA1445880	e013	heldout	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.004	0.429	true
+SRR37870222	PRJNA1445880	e013	heldout	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.007	0.417	true
+SRR37870098	PRJNA1445880	e013	heldout	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.006	0.519	true
+SRR37870198	PRJNA1445880	e013	heldout	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.006	0.324	true
+SRR37870322	PRJNA1445880	e013	heldout	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.005	0.571	true
+SRR37949234	PRJNA1445880	e013	heldout	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	ILLUMINA	WGS	0.005	0.003	0.444	true
+SRR25639828	PRJNA547717	e013	heldout	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.001	0.432	true
+SRR25639928	PRJNA547717	e013	heldout	shotgun	shotgun	random read starts; 2.1% amplicon-like reads	ILLUMINA	WGS	0.021	0.0	0.474	true
+SRR25639779	PRJNA547717	e013	heldout	shotgun	shotgun	random read starts; 3.6% amplicon-like reads	ILLUMINA	WGS	0.036	0.001	0.455	true
+SRR9217395	PRJNA547717	e013	heldout	shotgun	shotgun	random read starts; 2.6% amplicon-like reads	ILLUMINA	WGS	0.026	0.003	0.5	true
+SRR9217476	PRJNA547717	e013	heldout	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.005	0.522	true
+SRR25639875	PRJNA547717	e013	heldout	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.004	0.513	true
+SRR25639892	PRJNA547717	e013	heldout	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.002	0.39	true
+SRR9217491	PRJNA547717	e013	heldout	shotgun	shotgun	random read starts; 0.6% amplicon-like reads	ILLUMINA	WGS	0.006	0.009	0.513	true
+SRR25639871	PRJNA547717	e013	heldout	shotgun	shotgun	random read starts; 4.3% amplicon-like reads	ILLUMINA	WGS	0.043	0.002	0.562	true
+SRR9217472	PRJNA547717	e013	heldout	shotgun	shotgun	random read starts; 0.0% amplicon-like reads	ILLUMINA	WGS	0.0	0.003	0.535	true
+SRR9217495	PRJNA547717	e013	heldout	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.003	0.462	true
+SRR25639896	PRJNA547717	e013	heldout	shotgun	shotgun	random read starts; 6.2% amplicon-like reads	ILLUMINA	WGS	0.062	0.001	0.25	true
+ERR11008930	PRJEB60557	e013	heldout	shotgun	mixed	random read starts, but 11% of reads look amplicon-derived	ILLUMINA	WGS	0.107	0.0	0.533	false
+ERR11008934	PRJEB60557	e013	heldout	shotgun	mixed	random read starts, but 10% of reads look amplicon-derived	ILLUMINA	WGS	0.101	0.0	0.455	false
+ERR11008969	PRJEB60557	e013	heldout	shotgun	shotgun	random read starts; 4.8% amplicon-like reads	ILLUMINA	WGS	0.048	0.001	0.5	true
+ERR11008961	PRJEB60557	e013	heldout	shotgun	shotgun	random read starts; 1.7% amplicon-like reads	ILLUMINA	WGS	0.017	0.0	0.467	true
+ERR11008986	PRJEB60557	e013	heldout	shotgun	shotgun	random read starts; 3.2% amplicon-like reads	ILLUMINA	WGS	0.032	0.0	0.524	true
+ERR11008938	PRJEB60557	e013	heldout	shotgun	shotgun	random read starts; 2.4% amplicon-like reads	ILLUMINA	WGS	0.024	0.0	0.627	true
+ERR11008965	PRJEB60557	e013	heldout	shotgun	shotgun	random read starts; 6.1% amplicon-like reads	ILLUMINA	WGS	0.061	0.0	0.667	true
+ERR11008982	PRJEB60557	e013	heldout	shotgun	mixed	random read starts, but 25% of reads look amplicon-derived	ILLUMINA	WGS	0.246	0.0	0.5	false
+ERR11008971	PRJEB60557	e013	heldout	shotgun	shotgun	random read starts; 6.6% amplicon-like reads	ILLUMINA	WGS	0.066	0.0	0.5	true
+ERR11008996	PRJEB60557	e013	heldout	shotgun	shotgun	random read starts; 3.2% amplicon-like reads	ILLUMINA	WGS	0.032	0.0	0.381	true
+ERR11008928	PRJEB60557	e013	heldout	shotgun	shotgun	random read starts; 4.2% amplicon-like reads	ILLUMINA	WGS	0.042	0.0	0.52	true
+ERR11008975	PRJEB60557	e013	heldout	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.001	0.481	true
+SRR13647442	PRJNA698223	e013	train	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	ILLUMINA	WGS	0.005	0.006	0.523	true
+SRR13647046	PRJNA698223	e013	train	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.003	0.6	true
+SRR13647146	PRJNA698223	e013	train	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.007	0.433	true
+SRR13647542	PRJNA698223	e013	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.006	0.459	true
+SRR13646996	PRJNA698223	e013	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.003	0.436	true
+SRR13647346	PRJNA698223	e013	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.004	0.528	true
+SRR13646971	PRJNA698223	e013	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.005	0.5	true
+SRR13646871	PRJNA698223	e013	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.003	0.457	true
+SRR13647246	PRJNA698223	e013	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.003	0.611	true
+SRR13646896	PRJNA698223	e013	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.005	0.357	true
+SRR13647242	PRJNA698223	e013	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.004	0.556	true
+SRR13646875	PRJNA698223	e013	train	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	ILLUMINA	WGS	0.005	0.004	0.457	true
+SRR9060984	PRJNA475599	e013	train	amplicon	amplicon	97% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.971	0.0	0.75	true
+SRR9060963	PRJNA475599	e013	train	amplicon	amplicon	98% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.978	0.0	1.0	true
+SRR9060863	PRJNA475599	e013	train	amplicon	amplicon	98% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.976	0.0	1.0	true
+SRR9060884	PRJNA475599	e013	train	amplicon	amplicon	98% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.984	0.0	0.5	true
+SRR9060788	PRJNA475599	e013	train	amplicon	amplicon	97% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.968	0.0	1.0	true
+SRR9060867	PRJNA475599	e013	train	amplicon	amplicon	98% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.975	0.0	1.0	true
+SRR9060880	PRJNA475599	e013	train	amplicon	amplicon	98% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.976	0.0	0.667	true
+SRR9060980	PRJNA475599	e013	train	amplicon	amplicon	98% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.978	0.0	1.0	true
+SRR9060967	PRJNA475599	e013	train	amplicon	amplicon	96% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.963	0.0	0.667	true
+SRR9060888	PRJNA475599	e013	train	amplicon	amplicon	98% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.983	0.0	1.0	true
+SRR9060988	PRJNA475599	e013	train	amplicon	amplicon	96% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.964	0.0	1.0	true
+SRR9060763	PRJNA475599	e013	train	amplicon	amplicon	88% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.884	0.0	0.914	true
+SRR9092106	PRJNA475599	e013	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.005	0.394	true
+SRR9092006	PRJNA475599	e013	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.003	0.556	true
+SRR9092002	PRJNA475599	e013	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.004	0.588	true
+SRR9092102	PRJNA475599	e013	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.004	0.568	true
+SRR9092157	PRJNA475599	e013	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.006	0.41	true
+SRR9092057	PRJNA475599	e013	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.005	0.5	true
+SRR9092053	PRJNA475599	e013	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.003	0.511	true
+SRR9092153	PRJNA475599	e013	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.004	0.5	true
+SRR9091953	PRJNA475599	e013	train	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.001	0.552	true
+SRR9092047	PRJNA475599	e013	train	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	ILLUMINA	WGS	0.005	0.003	0.542	true
+SRR9092147	PRJNA475599	e013	train	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.009	0.63	true
+SRR9092143	PRJNA475599	e013	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.005	0.511	true
+SRR11941580	PRJNA637785	e013	heldout	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.004	0.25	true
+SRR11941567	PRJNA637785	e013	heldout	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.006	0.727	true
+SRR11941467	PRJNA637785	e013	heldout	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.004	0.593	true
+SRR11941480	PRJNA637785	e013	heldout	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.005	0.455	true
+SRR11941680	PRJNA637785	e013	heldout	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.004	0.567	true
+SRR11941667	PRJNA637785	e013	heldout	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.005	0.462	true
+SRR11941363	PRJNA637785	e013	heldout	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.003	0.5	true
+SRR11941384	PRJNA637785	e013	heldout	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.005	0.5	true
+SRR11941367	PRJNA637785	e013	heldout	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.006	0.421	true
+SRR11941380	PRJNA637785	e013	heldout	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	ILLUMINA	WGS	0.005	0.003	0.541	true
+SRR11941684	PRJNA637785	e013	heldout	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.007	0.267	true
+SRR11941663	PRJNA637785	e013	heldout	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.003	0.517	true
+ERR6713791	PRJEB47445	e013	train	shotgun	amplicon	54% of reads look amplicon-derived	OXFORD_NANOPORE	WGS	0.538	0.003	0.326	false
+ERR6714692	PRJEB47445	e013	train	shotgun	amplicon	62% of reads look amplicon-derived	OXFORD_NANOPORE	WGS	0.619	0.004	0.375	false
+ERR6713727	PRJEB47445	e013	train	shotgun	amplicon	51% of reads look amplicon-derived	OXFORD_NANOPORE	WGS	0.514	0.001	0.422	false
+ERR6712645	PRJEB47445	e013	train	shotgun	amplicon	51% of reads look amplicon-derived	OXFORD_NANOPORE	WGS	0.509	0.002	0.444	false
+ERR6712618	PRJEB47445	e013	train	shotgun	mixed	random read starts, but 29% of reads look amplicon-derived	OXFORD_NANOPORE	WGS	0.293	0.001	0.528	false
+ERR6713799	PRJEB47445	e013	train	shotgun	amplicon	52% of reads look amplicon-derived	OXFORD_NANOPORE	WGS	0.52	0.001	0.487	false
+ERR6713699	PRJEB47445	e013	train	shotgun	amplicon	53% of reads look amplicon-derived	OXFORD_NANOPORE	WGS	0.531	0.003	0.391	false
+ERR6713723	PRJEB47445	e013	train	shotgun	amplicon	54% of reads look amplicon-derived	OXFORD_NANOPORE	WGS	0.535	0.002	0.43	false
+ERR6712555	PRJEB47445	e013	train	shotgun	mixed	random read starts, but 48% of reads look amplicon-derived	OXFORD_NANOPORE	WGS	0.48	0.001	0.524	false
+ERR6713789	PRJEB47445	e013	train	shotgun	amplicon	66% of reads look amplicon-derived	OXFORD_NANOPORE	WGS	0.657	0.002	0.485	false
+ERR6713566	PRJEB47445	e013	train	shotgun	mixed	random read starts, but 45% of reads look amplicon-derived	OXFORD_NANOPORE	WGS	0.447	0.002	0.373	false
+ERR6713766	PRJEB47445	e013	train	shotgun	amplicon	58% of reads look amplicon-derived	OXFORD_NANOPORE	WGS	0.576	0.003	0.526	false
+ERR3159889	PRJEB23292	e013	heldout	shotgun	shotgun	random read starts; 0.0% amplicon-like reads	ABI_SOLID	WGS	0.0	0.0	0.538	true
+ERR3160317	PRJEB23292	e013	heldout	shotgun	mixed	random read starts, but 11% of reads look amplicon-derived	ABI_SOLID	WGS	0.113	0.0	0.333	false
+ERR3160217	PRJEB23292	e013	heldout	shotgun	mixed	random read starts, but 12% of reads look amplicon-derived	ABI_SOLID	WGS	0.119	0.0	0.5	false
+ERR3159585	PRJEB23292	e013	heldout	shotgun	shotgun	random read starts; 8.7% amplicon-like reads	ABI_SOLID	WGS	0.087	0.0	0.5	true
+ERR3159562	PRJEB23292	e013	heldout	shotgun	shotgun	random read starts; 2.6% amplicon-like reads	ABI_SOLID	WGS	0.026	0.0	0.583	true
+ERR3159989	PRJEB23292	e013	heldout	shotgun	shotgun	random read starts; 4.2% amplicon-like reads	ABI_SOLID	WGS	0.042	0.0	-1.0	true
+ERR3159762	PRJEB23292	e013	heldout	shotgun	mixed	random read starts, but 42% of reads look amplicon-derived	ABI_SOLID	WGS	0.419	0.0	0.0	false
+ERR3160413	PRJEB23292	e013	heldout	shotgun	mixed	random read starts, but 37% of reads look amplicon-derived	ABI_SOLID	WGS	0.37	0.0	0.0	false
+ERR3160017	PRJEB23292	e013	heldout	shotgun	mixed	random read starts, but 25% of reads look amplicon-derived	ABI_SOLID	WGS	0.248	0.0	0.545	false
+ERR3159933	PRJEB23292	e013	heldout	shotgun	shotgun	random read starts; 2.6% amplicon-like reads	ABI_SOLID	WGS	0.026	0.0	0.714	true
+ERR3159785	PRJEB23292	e013	heldout	shotgun	mixed	random read starts, but 12% of reads look amplicon-derived	ABI_SOLID	WGS	0.123	0.0	0.5	false
+ERR3160117	PRJEB23292	e013	heldout	shotgun	shotgun	random read starts; 0.0% amplicon-like reads	ABI_SOLID	WGS	0.0	0.0	0.556	true
+SRR13839153	PRJNA705546	e013	heldout	shotgun	shotgun	random read starts; 0.0% amplicon-like reads	DNBSEQ	WGS	0.0	0.0	0.444	true
+SRR13839053	PRJNA705546	e013	heldout	shotgun	shotgun	random read starts; 0.0% amplicon-like reads	DNBSEQ	WGS	0.0	0.0	0.364	true
+SRR13838987	PRJNA705546	e013	heldout	shotgun	shotgun	random read starts; 1.6% amplicon-like reads	DNBSEQ	WGS	0.016	0.0	0.444	true
+SRR13839057	PRJNA705546	e013	heldout	shotgun	mixed	random read starts, but 11% of reads look amplicon-derived	DNBSEQ	WGS	0.111	0.0	0.333	false
+SRR13839157	PRJNA705546	e013	heldout	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	DNBSEQ	WGS	0.001	0.0	0.857	true
+SRR13839102	PRJNA705546	e013	heldout	shotgun	shotgun	random read starts; 0.0% amplicon-like reads	DNBSEQ	WGS	0.0	0.0	0.571	true
+SRR13839002	PRJNA705546	e013	heldout	shotgun	shotgun	random read starts; 0.0% amplicon-like reads	DNBSEQ	WGS	0.0	0.0	0.286	true
+SRR13839006	PRJNA705546	e013	heldout	shotgun	mixed	random read starts, but 25% of reads look amplicon-derived	DNBSEQ	WGS	0.25	0.0	0.4	false
+SRR13839106	PRJNA705546	e013	heldout	shotgun	mixed	random read starts, but 12% of reads look amplicon-derived	DNBSEQ	WGS	0.122	0.0	0.3	false
+SRR13839012	PRJNA705546	e013	heldout	shotgun	shotgun	random read starts; 0.0% amplicon-like reads	DNBSEQ	WGS	0.0	0.0	0.5	true
+SRR13839112	PRJNA705546	e013	heldout	shotgun	shotgun	random read starts; 0.0% amplicon-like reads	DNBSEQ	WGS	0.0	0.0	0.5	true
+SRR13839116	PRJNA705546	e013	heldout	shotgun	shotgun	random read starts; 2.0% amplicon-like reads	DNBSEQ	WGS	0.02	0.0	0.286	true
+ERR2099164	PRJEB22207	e013	train	shotgun	mixed	random read starts, but 17% of reads look amplicon-derived	OXFORD_NANOPORE	WGS	0.167	0.0	0.521	false
+ERR2105049	PRJEB22207	e013	train	shotgun	shotgun	random read starts; 4.6% amplicon-like reads	OXFORD_NANOPORE	WGS	0.046	0.0	0.373	true
+ERR2099159	PRJEB22207	e013	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.006	0.595	true
+ERR2099158	PRJEB22207	e013	train	shotgun	shotgun	random read starts; 0.6% amplicon-like reads	ILLUMINA	WGS	0.006	0.009	0.432	true
+SRR11389311	PRJNA528960	e013	train	shotgun	metatranscriptome	13.1% LSU rRNA reads	ILLUMINA	WGS	0.155	0.131	0.512	false
+SRR11389248	PRJNA528960	e013	train	shotgun	metatranscriptome	2.8% LSU rRNA reads	ILLUMINA	WGS	0.03	0.028	0.507	false
+SRR11389348	PRJNA528960	e013	train	shotgun	metatranscriptome	9.0% LSU rRNA reads	ILLUMINA	WGS	0.109	0.09	0.513	false
+SRR11389440	PRJNA528960	e013	train	shotgun	metatranscriptome	15.9% LSU rRNA reads	ILLUMINA	WGS	0.213	0.159	0.514	false
+SRR11389350	PRJNA528960	e013	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.003	0.571	true
+SRR11389250	PRJNA528960	e013	train	shotgun	metatranscriptome	27.5% LSU rRNA reads	ILLUMINA	WGS	0.356	0.275	0.467	false
+SRR11389309	PRJNA528960	e013	train	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.002	0.56	true
+SRR11389254	PRJNA528960	e013	train	shotgun	metatranscriptome	8.4% LSU rRNA reads	ILLUMINA	WGS	0.104	0.084	0.365	false
+SRR11389354	PRJNA528960	e013	train	shotgun	metatranscriptome	3.9% LSU rRNA reads	ILLUMINA	WGS	0.041	0.039	0.464	false
+SRR11389405	PRJNA528960	e013	train	shotgun	metatranscriptome	14.7% LSU rRNA reads	ILLUMINA	WGS	0.155	0.147	0.562	false
+SRR11389301	PRJNA528960	e013	train	shotgun	metatranscriptome	3.4% LSU rRNA reads	ILLUMINA	WGS	0.016	0.034	0.704	false
+SRR11389305	PRJNA528960	e013	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.002	0.455	true
+SRR11389415	PRJNA528960	e013	train	amplicon	amplicon	98% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.979	0.0	1.0	true
+SRR11389448	PRJNA528960	e013	train	amplicon	amplicon	98% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.979	0.0	0.667	true
+SRR11389315	PRJNA528960	e013	train	amplicon	amplicon	98% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.983	0.0	1.0	true
+SRR11389411	PRJNA528960	e013	train	amplicon	amplicon	96% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.962	0.0	1.0	true
+SRR11389419	PRJNA528960	e013	train	amplicon	amplicon	98% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.981	0.0	0.75	true
+SRR11389340	PRJNA528960	e013	train	amplicon	amplicon	97% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.971	0.0	0.778	true
+SRR11389444	PRJNA528960	e013	train	amplicon	amplicon	98% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.978	0.0	1.0	true
+SRR11389319	PRJNA528960	e013	train	amplicon	amplicon	95% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.953	0.0	1.0	true
+SRR11389344	PRJNA528960	e013	train	amplicon	amplicon	97% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.97	0.0	1.0	true
+SRR11389509	PRJNA528960	e013	train	amplicon	amplicon	97% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.966	0.0	1.0	true
+SRR11389409	PRJNA528960	e013	train	amplicon	amplicon	97% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.973	0.0	1.0	true
+SRR11389454	PRJNA528960	e013	train	amplicon	amplicon	97% of reads look amplicon-derived	ILLUMINA	AMPLICON	0.97	0.0	1.0	true
+SRR10168676	PRJNA573821	e013	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.003	0.633	true
+SRR10168681	PRJNA573821	e013	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.002	0.543	true
+SRR10168685	PRJNA573821	e013	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.004	0.485	true
+SRR10168684	PRJNA573821	e013	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.004	0.535	true
+SRR10168680	PRJNA573821	e013	train	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.003	0.514	true
+SRR10168673	PRJNA573821	e013	train	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	ILLUMINA	WGS	0.005	0.004	0.649	true
+SRR10168677	PRJNA573821	e013	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.003	0.515	true
+SRR10168682	PRJNA573821	e013	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.004	0.579	true
+SRR10168686	PRJNA573821	e013	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.002	0.519	true
+SRR10168679	PRJNA573821	e013	train	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.005	0.429	true
+SRR10168675	PRJNA573821	e013	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.004	0.583	true
+SRR10168678	PRJNA573821	e013	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.003	0.464	true
+SRR6029681	PRJNA400628	e013	train	shotgun	shotgun	random read starts; 2.1% amplicon-like reads	ILLUMINA	WGS	0.021	0.0	0.739	true
+SRR6029633	PRJNA400628	e013	train	shotgun	mixed	random read starts, but 32% of reads look amplicon-derived	ILLUMINA	WGS	0.315	0.0	0.511	false
+SRR6029637	PRJNA400628	e013	train	shotgun	shotgun	random read starts; 0.0% amplicon-like reads	ILLUMINA	WGS	0.0	0.0	0.6	true
+SRR6029723	PRJNA400628	e013	train	shotgun	metatranscriptome	17.8% LSU rRNA reads	ILLUMINA	WGS	0.27	0.178	0.492	false
+SRR6029623	PRJNA400628	e013	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.0	0.375	true
+SRR6029699	PRJNA400628	e013	train	shotgun	mixed	random read starts, but 32% of reads look amplicon-derived	ILLUMINA	WGS	0.324	0.0	0.469	false
+SRR6029627	PRJNA400628	e013	train	shotgun	shotgun	random read starts; 1.6% amplicon-like reads	ILLUMINA	WGS	0.016	0.0	0.5	true
+SRR6029672	PRJNA400628	e013	train	shotgun	metatranscriptome	12.0% LSU rRNA reads	ILLUMINA	WGS	0.436	0.12	0.53	false
+SRR6029676	PRJNA400628	e013	train	shotgun	mixed	random read starts, but 30% of reads look amplicon-derived	ILLUMINA	WGS	0.301	0.0	0.535	false
+SRR6029703	PRJNA400628	e013	train	shotgun	mixed	random read starts, but 21% of reads look amplicon-derived	ILLUMINA	WGS	0.21	0.0	0.48	false
+SRR6019522	PRJNA400628	e013	train	shotgun	metatranscriptome	2.6% LSU rRNA reads	ILLUMINA	WGS	0.375	0.026	0.494	false
+SRR6019526	PRJNA400628	e013	train	shotgun	shotgun	random read starts; 3.8% amplicon-like reads	ILLUMINA	WGS	0.038	0.0	0.388	true
+SRR14882013	PRJNA400628	e013	train	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	ILLUMINA	WGS	0.003	0.003	0.485	true
+SRR14881807	PRJNA400628	e013	train	shotgun	shotgun	random read starts; 6.7% amplicon-like reads	ILLUMINA	WGS	0.067	0.007	0.517	true
+SRR14881907	PRJNA400628	e013	train	shotgun	metatranscriptome	11.0% LSU rRNA reads	ILLUMINA	WGS	0.599	0.11	0.511	false
+SRR14881756	PRJNA400628	e013	train	shotgun	metatranscriptome	15.5% LSU rRNA reads	ILLUMINA	WGS	0.28	0.155	0.509	false
+SRR14881903	PRJNA400628	e013	train	shotgun	shotgun	random read starts; 0.0% amplicon-like reads	ILLUMINA	WGS	0.0	0.0	0.543	true
+SRR14881752	PRJNA400628	e013	train	shotgun	shotgun	random read starts; 3.3% amplicon-like reads	ILLUMINA	WGS	0.033	0.0	0.537	true
+SRR14881803	PRJNA400628	e013	train	shotgun	shotgun	random read starts; 1.9% amplicon-like reads	ILLUMINA	WGS	0.019	0.0	-1.0	true
+SRR14882017	PRJNA400628	e013	train	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	ILLUMINA	WGS	0.001	0.003	0.424	true
+SRR14881856	PRJNA400628	e013	train	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	ILLUMINA	WGS	0.004	0.005	0.462	true
+SRR14881956	PRJNA400628	e013	train	shotgun	mixed	random read starts, but 37% of reads look amplicon-derived	ILLUMINA	WGS	0.374	0.0	0.409	false
+SRR14881707	PRJNA400628	e013	train	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	ILLUMINA	WGS	0.002	0.005	0.553	true
+SRR14882042	PRJNA400628	e013	train	shotgun	shotgun	random read starts; 0.0% amplicon-like reads	ILLUMINA	WGS	0.0	0.0	0.613	true
+SRR9637829	PRJNA540900	e013	train	metatranscriptome	metatranscriptome	44.3% LSU rRNA reads	ILLUMINA	RNA-Seq	0.183	0.443	0.47	true
+SRR9637821	PRJNA540900	e013	train	metatranscriptome	metatranscriptome	7.2% LSU rRNA reads	ILLUMINA	RNA-Seq	0.376	0.072	0.083	true
+SRR9637797	PRJNA540900	e013	train	metatranscriptome	amplicon	74% of reads look amplicon-derived	ILLUMINA	RNA-Seq	0.741	0.019	0.333	false
+SRR9637793	PRJNA540900	e013	train	metatranscriptome	metatranscriptome	53.4% LSU rRNA reads	ILLUMINA	RNA-Seq	0.213	0.534	0.439	true
+SRR9637825	PRJNA540900	e013	train	metatranscriptome	metatranscriptome	55.5% LSU rRNA reads	ILLUMINA	RNA-Seq	0.157	0.555	0.472	true
+SRR9637787	PRJNA540900	e013	train	metatranscriptome	metatranscriptome	40.4% LSU rRNA reads	ILLUMINA	RNA-Seq	0.184	0.404	0.472	true
+SRR9637831	PRJNA540900	e013	train	metatranscriptome	metatranscriptome	43.1% LSU rRNA reads	ILLUMINA	RNA-Seq	0.232	0.431	0.421	true
+SRR9637835	PRJNA540900	e013	train	metatranscriptome	metatranscriptome	55.5% LSU rRNA reads	ILLUMINA	RNA-Seq	0.184	0.555	0.448	true
+SRR9637839	PRJNA540900	e013	train	metatranscriptome	metatranscriptome	47.2% LSU rRNA reads	ILLUMINA	RNA-Seq	0.211	0.472	0.429	true
+SRR9637811	PRJNA540900	e013	train	metatranscriptome	metatranscriptome	46.1% LSU rRNA reads	ILLUMINA	RNA-Seq	0.194	0.461	0.409	true
+SRR9637815	PRJNA540900	e013	train	metatranscriptome	metatranscriptome	5.3% LSU rRNA reads	ILLUMINA	RNA-Seq	0.575	0.053	0.083	true
+SRR9637840	PRJNA540900	e013	train	metatranscriptome	metatranscriptome	53.7% LSU rRNA reads	ILLUMINA	RNA-Seq	0.217	0.537	0.509	true
+SRR13343283	PRJNA687136	e013	train	metatranscriptome	shotgun	random read starts; 0.4% amplicon-like reads	BGISEQ	OTHER	0.004	0.007	0.442	false
+SRR13342602	PRJNA687136	e013	train	metatranscriptome	shotgun	random read starts; 0.6% amplicon-like reads	BGISEQ	OTHER	0.006	0.007	0.566	false
+SRR13342853	PRJNA687136	e013	train	metatranscriptome	shotgun	random read starts; 0.7% amplicon-like reads	BGISEQ	OTHER	0.007	0.008	0.556	false
+SRR13343039	PRJNA687136	e013	train	metatranscriptome	shotgun	random read starts; 1.3% amplicon-like reads	BGISEQ	OTHER	0.013	0.002	0.429	false
+SRR13343264	PRJNA687136	e013	train	metatranscriptome	shotgun	random read starts; 0.2% amplicon-like reads	BGISEQ	OTHER	0.002	0.003	0.533	false
+SRR13343364	PRJNA687136	e013	train	metatranscriptome	shotgun	random read starts; 0.4% amplicon-like reads	BGISEQ	OTHER	0.004	0.007	0.349	false
+SRR13342953	PRJNA687136	e013	train	metatranscriptome	shotgun	random read starts; 0.3% amplicon-like reads	BGISEQ	OTHER	0.003	0.003	0.535	false
+SRR13343139	PRJNA687136	e013	train	metatranscriptome	shotgun	random read starts; 0.3% amplicon-like reads	BGISEQ	OTHER	0.003	0.003	0.447	false
+SRR13342702	PRJNA687136	e013	train	metatranscriptome	shotgun	random read starts; 6.0% amplicon-like reads	BGISEQ	OTHER	0.06	0.005	0.556	false
+SRR13343383	PRJNA687136	e013	train	metatranscriptome	shotgun	random read starts; 0.8% amplicon-like reads	BGISEQ	OTHER	0.008	0.005	0.487	false
+SRR13343587	PRJNA687136	e013	train	metatranscriptome	shotgun	random read starts; 2.0% amplicon-like reads	BGISEQ	OTHER	0.02	0.004	0.658	false
+SRR13343183	PRJNA687136	e013	train	metatranscriptome	shotgun	random read starts; 3.0% amplicon-like reads	BGISEQ	OTHER	0.03	0.009	0.571	false
+SRR23064381	PRJNA922078	e013	heldout	metatranscriptome	metatranscriptome	4.6% LSU rRNA reads	ILLUMINA	RNA-Seq	0.044	0.046	0.465	true
+SRR23064385	PRJNA922078	e013	heldout	metatranscriptome	shotgun	random read starts; 2.4% amplicon-like reads	ILLUMINA	RNA-Seq	0.024	0.014	0.412	false
+SRR23064433	PRJNA922078	e013	heldout	metatranscriptome	metatranscriptome	15.0% LSU rRNA reads	ILLUMINA	RNA-Seq	0.346	0.15	0.303	true
+SRR23064389	PRJNA922078	e013	heldout	metatranscriptome	metatranscriptome	2.9% LSU rRNA reads	ILLUMINA	RNA-Seq	0.045	0.029	0.429	true
+SRR23064437	PRJNA922078	e013	heldout	metatranscriptome	low-info	79% of reads are adapter dimers or have no insert	ILLUMINA	RNA-Seq	0.157	0.072	0.571	false
+SRR23064423	PRJNA922078	e013	heldout	metatranscriptome	metatranscriptome	5.1% LSU rRNA reads	ILLUMINA	RNA-Seq	0.062	0.051	0.487	true
+SRR23064427	PRJNA922078	e013	heldout	metatranscriptome	shotgun	random read starts; 4.4% amplicon-like reads	ILLUMINA	RNA-Seq	0.044	0.007	0.536	false
+SRR23064399	PRJNA922078	e013	heldout	metatranscriptome	metatranscriptome	44.9% LSU rRNA reads	ILLUMINA	RNA-Seq	0.398	0.449	0.39	true
+SRR23064391	PRJNA922078	e013	heldout	metatranscriptome	shotgun	random read starts; 3.0% amplicon-like reads	ILLUMINA	RNA-Seq	0.03	0.008	0.579	false
+SRR23064395	PRJNA922078	e013	heldout	metatranscriptome	metatranscriptome	2.1% LSU rRNA reads	ILLUMINA	RNA-Seq	0.037	0.021	0.519	true
+SRR23064403	PRJNA922078	e013	heldout	metatranscriptome	metatranscriptome	4.9% LSU rRNA reads	ILLUMINA	RNA-Seq	0.059	0.049	0.426	true
+SRR23064407	PRJNA922078	e013	heldout	metatranscriptome	metatranscriptome	3.2% LSU rRNA reads	ILLUMINA	RNA-Seq	0.058	0.032	0.517	true

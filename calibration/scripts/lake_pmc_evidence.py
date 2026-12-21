@@ -27,10 +27,14 @@ con.sql("""
     left join lake.pmc.documents d using (pmcid)
 """)
 con.sql("select * from m").write_parquet(str(out / "mentions.parquet"))
-con.sql("""
+# The paper ids go in as a literal list: with a subquery DuckDB scans all of
+# pmc.passages (over 30 min for 114 papers on 2026-12-21); a literal list prunes files
+# (about 12 min). The ids come from the export above, not from user input.
+ids = ",".join(f"'{r[0]}'" for r in con.sql("select distinct pmcid from m").fetchall())
+con.sql(f"""
     select p.pmcid, p.passage_index, p.section_type, p.passage_type, p.text, p.snapshot_version
     from lake.pmc.passages p
-    where p.pmcid in (select distinct pmcid from m)
+    where p.pmcid in ({ids or "''"})
       and p.section_type in ('METHODS', 'RESULTS', 'SUPPL', 'ABSTRACT', 'TITLE')
 """).write_parquet(str(out / "passages.parquet"))
 print(

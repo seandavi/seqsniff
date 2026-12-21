@@ -9,10 +9,74 @@
    held-out errors come from one study (PRJNA716119), and only 3 metatranscriptome
    studies are in the benchmark.
 
-**Status.** Run started 2026-12-19 08:35 on onclappc02; `pipeline.sh` finishes it
-unattended. Results get filled in here once it's done (issue #45). Corpus outputs
+**Status.** The probe ran 2026-12-19 08:35 to 2026-12-20 22:25 on onclappc02 (about
+38 h; dbGaP studies slowed it, see below), followed by the ENA retry, the summaries, the
+candidate set and the read cache. Results are below (issue #45). Corpus outputs
 aren't in git (about 1M rows). Per AGENTS.md, the full table goes to Hugging Face
 (#22). Only the small summaries below and `candidates.tsv` are committed.
+
+## Results (seqsniff 0.1.0, 3,000 reads)
+
+**These are 0.1.0's verdicts, not validated rates.** E015 scores 0.1.0 at about 80% on
+the 24 studies newly labeled from this corpus, against 97–99% on the original
+benchmark. Its errors cluster on ONT, very short reads, host-rich clinical libraries
+and some rRNA-rich DNA runs. So the flag counts below include known false positives. They
+show where to look, not how often archives are wrong. Re-tuning comes first (E015).
+
+- **Coverage.**
+  - 929,667 of 981,889 runs probed.
+  - 51,654 have no public FASTQ at NCBI or ENA: 57 dbGaP-controlled studies, 43,327 runs
+    of them TEDDY (PRJNA416160).
+  - 568 other errors: 534 ENA 404s in 3 studies, plus 34 connection errors.
+- **Verdicts.** Shotgun 809,953 (87.1%), metatranscriptome 43,024 (4.6%), amplicon 29,704
+  (3.2%), low-info 29,444 (3.2%), mixed 17,542 (1.9%).
+- **Label flags.** 61,773 runs (6.6%) in 1,282 studies. In 457 of those studies, half or
+  more of the runs are flagged. By kind:
+
+  | Archive label | Verdict | Runs | Studies |
+  |---|---|---|---|
+  | WGS | amplicon | 21,626 | 336 |
+  | WGS | metatranscriptome | 18,653 | 528 |
+  | WGS | mixed | 12,152 | 578 |
+  | RNA-Seq | shotgun | 5,054 | 183 |
+
+  `flagged_studies.tsv` lists them by study. The top of the list includes studies whose
+  Methods confirm the flag, e.g. PRJEB77729: archive WGS, but MiSeq 16S V4 per the
+  Methods (E015).
+- **Metatranscriptome calls on DNA-labeled runs.** These are usually not near the
+  threshold (median LSU 13%). Two explanations show up:
+  - the catalog's own `nucleic_acid` is wrong for some RNA studies (it marks PRJNA398089,
+    a benchmark metatranscriptome, as DNA);
+  - host RNA, or host-rich clinical samples (5,856 of these runs are blood or tissue).
+
+  These are #47's territory.
+- **PARTIE.** 204,539 runs overlap. On the 170,872 that both call AMPLICON or WGS, the
+  two agree on 86.2% (`partie_three_way.tsv`). The biggest disagreement: PARTIE says
+  AMPLICON and seqsniff says shotgun (13,876 runs) or metatranscriptome (5,486).
+- **Platforms.** ABI SOLiD runs here are 35–36 bp, ONT runs are long, and the
+  benchmark had no study of either. Their verdicts were untested until E015.
+
+## Studies picked for labeling (`pick_studies.py` → `picked_studies.tsv`)
+
+**What was picked.** 43 studies: per stratum, the eligible studies in CRC32 order, plus
+one study each for ABI SOLiD, ONT and DNBSEQ. A study is eligible with at least 10
+candidate runs in the stratum and at least one PMC Open Access paper that names it
+(`pmc_counts.tsv`, from cdsci-lake). A third are held out, by CRC32, before any label
+existed.
+
+**Why hash order.** Taking the biggest studies, or those seqsniff looked right on, would
+bias the benchmark toward what the tool already does well.
+
+**What came of them.**
+
+- **Proposals.** Dossiers and proposals followed the existing pipeline. The PMC export
+  needed one fix: a literal list of paper ids, because a subquery scanned the whole
+  passages table, over 30 min. `lake_pmc_evidence.py` now uses the list.
+- **Unresolved.** 17 of the 43 studies got no rules; mostly thin dossiers with no Methods
+  text.
+- **Review.** Of 36 proposed rules, the agent review rejected 6 and narrowed 1 (see
+  `benchmark/README.md`, "E013 additions").
+- **Added.** 30 rules from 24 studies: 340 runs, 96 held out.
 
 ## Corpus
 

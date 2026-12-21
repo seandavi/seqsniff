@@ -1,0 +1,13 @@
+label_flag	runs	studies
+label=WGS verdict=amplicon	21626	336
+label=WGS verdict=metatranscriptome	18653	528
+label=WGS verdict=mixed	12152	578
+label=RNA-Seq verdict=shotgun	5054	183
+label=WGA verdict=mixed	1487	48
+label=RNA-Seq verdict=mixed	858	75
+label=WGA verdict=amplicon	808	21
+label=RNA-Seq verdict=amplicon	586	30
+label=WGA verdict=metatranscriptome	539	38
+label=AMPLICON verdict=shotgun	6	4
+label=AMPLICON verdict=metatranscriptome	2	1
+label=AMPLICON verdict=mixed	2	1

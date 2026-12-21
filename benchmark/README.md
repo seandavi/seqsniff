@@ -4,7 +4,8 @@ Public sequencing runs whose true library type is known from evidence other than
 archive's own label. The benchmark is used to tune seqsniff's signals and thresholds
 (`train` split) and to score them (`heldout` split).
 
-**Status (2026-12-18):** 628 runs from 30 studies. Every label has evidence, either a
+**Status (2026-12-21):** 968 runs from 54 studies. That's 628 runs from 30 studies
+(2026-12-18) plus 340 runs from 24 studies picked from the corpus run (E013, below). Every label has evidence, either a
 verbatim quote from the study's Methods or an inspection rule. The Methods labels were
 proposed by a model and reviewed by an agent, and still need a human spot-check (see
 "Provenance").
@@ -64,10 +65,55 @@ known fractions are used to score the mixed-library signal instead.
    features. Reads come from NCBI via `fastq-dump` (ENA was refusing connections when
    this was built; see E001).
 
+## E013 additions (2026-12-21)
+
+**Picked from the corpus, not by hand.** The 43 studies came from the E013 candidate set
+by `calibration/experiments/e013_corpus/pick_studies.py`: per stratum (RNA labels called
+DNA, DNA labels called RNA, `GENOMIC` sources, label flags, PARTIE disagreements, mixed,
+low-info, LSU near the threshold, background, and one each for SOLiD, ONT and DNBSEQ),
+in CRC32 order.
+
+**Labeled blind.** The dossiers and the proposing model never see seqsniff's verdicts.
+Their PMC export is in `/data/davsean/seqsniff-ref/pmc-e013` (`SEQSNIFF_PMC`).
+
+**Agent review of the 36 proposed rules (claude-code, 2026-12-21).**
+
+- **Rejected (6):**
+  - Isolate genomes: PRJEB49206 *B. longum*, PRJNA698223 *E. coli*, PRJEB22207
+    *Klebsiella*. The Methods are clear, but a single-genome library isn't one of the
+    benchmark's classes, and calling it shotgun would hide what #47 wants to detect.
+    These are kept as #47 negative-control candidates.
+  - PRJNA828357: a plasma virome made by random amplification of DNA and RNA, which fits
+    no class.
+  - PRJNA782492 (both rules): DNA and RNA libraries on the same instrument with the
+    same sample aliases, so the archive label is the only discriminator, which the
+    labeling prompt forbids. **High value for a human look:** seqsniff calls its
+    RNA-Seq runs shotgun, so it's either a swapped deposit or #18's blind spot.
+- **Narrowed (1):** PRJNA947616 `*` → `scientific_name~human gut metagenome;sample_alias~_ST\d+$`,
+  stool only. The study also has blood-culture isolates and controls.
+- **Checked against metadata (1):** PRJNA573821's runs are 2×150 bp, the paper's DNA
+  read length (RNA was 100 bp). Kept as shotgun.
+- **Accepted (29):** the rest, as proposed. Medium-confidence rules say so in
+  `verified`.
+
+**Flagged for a human check: labels the reads contradict.** Their labels stand as the
+Methods give them, and scores include them. Dropping runs only because seqsniff disagrees
+would inflate the score.
+
+- **PRJNA528960, HiSeq 2500 `shotgun`.** Library names `WMS-…`, WGS/RANDOM, 2×101.
+  But 9 of 12 runs have about 10% SSU and 9% LSU rRNA reads.
+- **PRJNA400628, HiSeq 2500 and X Ten `shotgun`.** Up to 36% SSU and 15% LSU.
+
+Mapping these runs' reads to SILVA LSU puts the rRNA in bacteria (Bacteroidales,
+Lachnospirales, Peptostreptococcales), not eukaryotes. That's 3–6% of reads by mapping,
+about 4× what bacterial DNA can carry. These may be RNA or capture libraries; the Methods
+don't settle it.
+
 ## Splits
 
-The split is by study, so a study's runs are all train or all held out. Nine studies are
-held out:
+The split is by study, so a study's runs are all train or all held out. Of the E013
+additions, every third study in CRC32 order is held out (`picked_studies.tsv`). The nine
+original held-out studies are:
 
 - PRJEB6070
 - PRJNA903474

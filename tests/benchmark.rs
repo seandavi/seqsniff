@@ -1,7 +1,8 @@
 //! The benchmark as an integration test (issue #13): the decision rule, applied to the
 //! committed benchmark features, must reproduce the committed verdicts exactly.
-//! Update `calibration/experiments/e005_decision/verdicts.tsv` deliberately when the rule
-//! or thresholds change.
+//! The fixture is the latest scoring experiment's verdicts (E015: the v1 rule on all 968
+//! runs; E005 keeps the original 628-run calibration). Update it deliberately when the
+//! rule, the thresholds or the benchmark change.
 
 use seqsniff::decide::{decide, Thresholds};
 use seqsniff::output::FEATURE_COLUMNS;
@@ -32,7 +33,7 @@ fn read_tsv(path: &str) -> Vec<HashMap<String, String>> {
 fn benchmark_verdicts_are_stable() {
     let feats = read_tsv("benchmark/features.tsv");
     let expected: HashMap<String, String> =
-        read_tsv("calibration/experiments/e005_decision/verdicts.tsv")
+        read_tsv("calibration/experiments/e015_expanded_benchmark/verdicts.tsv")
             .into_iter()
             .map(|r| (r["run_accession"].clone(), r["verdict"].clone()))
             .collect();
