@@ -1,0 +1,43 @@
+archive2	partie	seqsniff2	verdict	len
+WGS	WGS	WGS	shotgun	130651
+WGS	AMPLICON	WGS	shotgun	13876
+WGS	OTHER	WGS	shotgun	10481
+no claim	WGS	WGS	shotgun	8398
+WGS	AMPLICON	WGS	metatranscriptome	5486
+WGS	OTHER	WGS	metatranscriptome	3593
+WGS	AMPLICON	AMPLICON	amplicon	3418
+no claim	AMPLICON	AMPLICON	amplicon	3265
+WGS	WGS	other	low-info	2381
+WGS	NO DATA	other	error	2271
+WGS	AMPLICON	other	mixed	2155
+WGS	WGS	other	mixed	2031
+WGS	NO DATA	WGS	shotgun	2017
+no claim	AMPLICON	WGS	shotgun	1916
+WGS	OTHER	AMPLICON	amplicon	1515
+WGS	WGS	WGS	metatranscriptome	1288
+no claim	AMPLICON	WGS	metatranscriptome	1162
+no claim	NO DATA	other	error	1079
+WGS	WGS	AMPLICON	amplicon	1074
+WGS	OTHER	other	low-info	904
+WGS	AMPLICON	other	low-info	846
+no claim	OTHER	WGS	shotgun	743
+no claim	WGS	other	low-info	613
+no claim	AMPLICON	other	mixed	601
+WGS	OTHER	other	mixed	597
+no claim	AMPLICON	other	low-info	431
+no claim	NO DATA	AMPLICON	amplicon	316
+no claim	OTHER	WGS	metatranscriptome	284
+no claim	WGS	WGS	metatranscriptome	265
+no claim	OTHER	other	low-info	145
+no claim	NO DATA	WGS	shotgun	128
+no claim	WGS	other	mixed	120
+WGS	NO DATA	other	low-info	89
+WGS	NO DATA	other	mixed	88
+no claim	OTHER	other	mixed	77
+WGS	NO DATA	WGS	metatranscriptome	75
+no claim	WGS	AMPLICON	amplicon	73
+WGS	NO DATA	AMPLICON	amplicon	41
+no claim	OTHER	AMPLICON	amplicon	24
+no claim	NO DATA	other	mixed	13
+no claim	NO DATA	WGS	metatranscriptome	8
+no claim	NO DATA	other	low-info	1

@@ -67,7 +67,8 @@ both = p.filter(pl.col("partie").is_in(["AMPLICON", "WGS"]) & (pl.col("seqsniff2
 
 # 4. Errors left after the ENA retry.
 errs = d.filter(pl.col("verdict") == "error").group_by(
-    pl.col("error").str.replace_all(r"[SED]RR\d+", "RUN").str.replace(r"^.*? err: ", "").str.slice(0, 100)
+    pl.col("error").str.replace_all(r"https?://\S+", "URL").str.replace_all(r"[SED]RR\d+", "RUN")
+    .str.replace(r"^.*? err: ", "").str.slice(0, 100)
 ).agg(runs=pl.len(), studies=pl.col("study_accession").n_unique()).sort("runs", descending=True)
 errs.write_csv(HERE / "errors.tsv", separator="\t")
 

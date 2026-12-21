@@ -1,0 +1,6 @@
+error	runs	studies
+not available: no public FASTQ at NCBI or ENA	51654	57
+URL HTTP 404	534	3
+URL request failed: error sending request for url (URL client error (Connect): tcp connect error: Co	31	12
+URL request failed: error sending request for url (URL client error (SendRequest): connection error:	2	2
+URL HTTP 403	1	1

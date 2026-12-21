@@ -62,6 +62,7 @@ carries its reason.
 | Mixed fraction | In 800 in-silico mixtures (5 amplicon protocols × 20 shotgun backgrounds × 0–70%), the estimate is the true fraction + ~0.3% | E003 |
 | 16S region | Consistent with the Methods in 242/252 16S runs (V4, V3–V4, V1–V2, V1–V3, full-length; Illumina, Ion, 454, PacBio, ONT) | E004 |
 | rRNA sketch | SILVA SSU (3.9 MB) / LSU-minus-SSU (1.4 MB) at 1/16: 16S amplicons ≥ 0.82 SSU vs shotgun ≤ 0.027; metatranscriptome LSU median 0.26 vs shotgun 0.003 | E002 |
+| Expanded benchmark | On 24 studies added from the corpus (E013, picked where tools and labels disagree): 0.79 train / 0.83 held-out with v1 thresholds; errors from ONT adapters, very short reads, host-rich and unstranded RNA libraries | E015 |
 | Read depth | 10k, 30k or 100k reads instead of 3k: 1/628 verdicts changes (a metatranscriptome on the LSU threshold); CPU per run grows 27× | E012 |
 | Sampling bias | Middle or tail of the run instead of the head: 0/180 verdicts change (90 runs, 29 studies, 6 platforms) | E006 |
 | ENA vs NCBI | Rust CLI on all 628 runs via ENA range reads: 628/628 verdicts match the NCBI-based fixture | E007 |
