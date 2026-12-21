@@ -106,8 +106,13 @@ would inflate the score.
 
 Mapping these runs' reads to SILVA LSU puts the rRNA in bacteria (Bacteroidales,
 Lachnospirales, Peptostreptococcales), not eukaryotes. That's 3–6% of reads by mapping,
-about 4× what bacterial DNA can carry. These may be RNA or capture libraries; the Methods
-don't settle it.
+about 4× what bacterial DNA can carry.
+
+**Update (E019, E020):** the rRNA-rich reads are at the start of these runs. A slice from
+inside each run decides shotgun, as the Methods say, and in PRJNA400628 the rRNA share
+and even the read length change within a run. So the labels are probably right, and the
+runs' first reads aren't representative (several libraries or read groups per run).
+They stay flagged for a human check, but as a sampling problem, not a label problem.
 
 ## Splits
 
