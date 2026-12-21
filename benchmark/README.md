@@ -4,8 +4,12 @@ Public sequencing runs whose true library type is known from evidence other than
 archive's own label. The benchmark is used to tune seqsniff's signals and thresholds
 (`train` split) and to score them (`heldout` split).
 
-**Status (2026-12-21):** 968 runs from 54 studies. That's 628 runs from 30 studies
-(2026-12-18) plus 340 runs from 24 studies picked from the corpus run (E013, below). Every label has evidence, either a
+**Status (2026-12-21):** 1,330 runs from 81 studies:
+
+- 628 runs from 30 studies (2026-12-18);
+- 340 runs from 24 studies picked from the corpus run (E013 batch 1, below);
+- 362 runs from 27 studies in **batch 2**, all held out and never used for tuning: the
+  clean evaluation set (E021). Every label has evidence, either a
 verbatim quote from the study's Methods or an inspection rule. The Methods labels were
 proposed by a model and reviewed by an agent, and still need a human spot-check (see
 "Provenance").
@@ -113,6 +117,27 @@ inside each run decides shotgun, as the Methods say, and in PRJNA400628 the rRNA
 and even the read length change within a run. So the labels are probably right, and the
 runs' first reads aren't representative (several libraries or read groups per run).
 They stay flagged for a human check, but as a sampling problem, not a label problem.
+
+## E013 batch 2: clean held-out (2026-12-21)
+
+**Picked and labeled after E016–E020.** 43 studies, by `pick_studies.py --batch 2`:
+same strata and order as batch 1, excluding batch 1. Every study is held out, and no
+design decision uses them. Their dossiers' PMC export is in
+`/data/davsean/seqsniff-ref/pmc-e013b2`.
+
+**Agent review of the 36 proposed rules (claude-code, 2026-12-21).**
+
+- **Rejected (5):**
+  - Viromes made by random amplification of total nucleic acid, DNA and RNA together
+    (PRJNA387903, PRJNA961962, PRJNA526981). Same reasoning as PRJNA828357 in batch 1.
+  - PRJNA493096's HeLa RNA runs: cell-line RNA, not a community. Kept as a #47 host-RNA
+    candidate.
+  - PRJEB34042: RNA libraries enriched by hybrid capture.
+- **Narrowed (1):** PRJNA1056444 → `sample_alias~_shotgun$`. The proposal split on
+  archive strategy alone; the aliases separate shotgun from capture runs and from the
+  negative-control blanks.
+- **Accepted (30):** 31 rules in all, from 27 studies, once the near-empty runs are
+  counted; medium confidence is noted in `verified`.
 
 ## Splits
 

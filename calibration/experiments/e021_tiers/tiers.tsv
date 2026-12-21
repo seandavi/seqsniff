@@ -1,0 +1,16 @@
+tier	runs	studies	errors	error_rate	coverage	set
+clear	325	26	35	0.108	0.898	batch2/heldout
+near-threshold	8	5	3	0.375	0.022	batch2/heldout
+conflicting	7	3	2	0.286	0.019	batch2/heldout
+unlike-training	22	2	10	0.455	0.061	batch2/heldout
+clear	69	6	4	0.058	0.719	e013/heldout
+near-threshold	2	1	2	1.0	0.021	e013/heldout
+conflicting	1	1	0	0.0	0.01	e013/heldout
+unlike-training	24	2	0	0.0	0.25	e013/heldout
+clear	214	16	15	0.07	0.877	e013/train
+near-threshold	5	3	0	0.0	0.02	e013/train
+conflicting	25	6	24	0.96	0.102	e013/train
+clear	167	9	0	0.0	0.977	v1/heldout
+near-threshold	4	1	1	0.25	0.023	v1/heldout
+clear	455	21	2	0.004	0.996	v1/train
+near-threshold	2	1	0	0.0	0.004	v1/train

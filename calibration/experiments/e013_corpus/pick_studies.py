@@ -14,6 +14,11 @@ A third of the picks are held out, again by CRC32, so the split is by study as i
 Usage (from calibration/):
   uv run python experiments/e013_corpus/pick_studies.py PMC_COUNTS.tsv
 Writes picked_studies.tsv here.
+
+A later batch: `--batch N` excludes every study in picked_studies*.tsv here, takes
+the next studies in the same order, holds them all out (an evaluation set nobody has
+seen errors from), and writes picked_studies_batchN.tsv. Batch 2 (2026-12-21) is the
+clean held-out set #60 asks for, since E015's errors informed E016.
 """
 
 import sys
@@ -48,6 +53,7 @@ def crc(s: str) -> int:
     return zlib.crc32(s.encode())
 
 
+batch = int(sys.argv[sys.argv.index("--batch") + 1]) if "--batch" in sys.argv else 1
 c = pl.read_csv(HERE / "candidates.tsv", separator="\t", infer_schema_length=0).with_columns(
     pl.col("stratum").str.split(";"))
 pmc = pl.read_csv(sys.argv[1], separator="\t")
@@ -57,11 +63,16 @@ with_paper = set(pmc.filter(pl.col("papers") >= 1)["study_accession"])
 runs = c.explode("stratum")
 
 picked: dict[str, str] = {}
+earlier: set[str] = set()
+if batch > 1:
+    for f in HERE.glob("picked_studies*.tsv"):
+        earlier |= set(pl.read_csv(f, separator="\t")["study_accession"])
 
 
 def eligible(df: pl.DataFrame) -> list[str]:
     n = df.group_by("study_accession").len().filter(pl.col("len") >= MIN_RUNS)["study_accession"].to_list()
-    return sorted((s for s in n if s in with_paper and s not in bench and s not in picked), key=crc)
+    return sorted((s for s in n if s in with_paper and s not in bench and s not in picked and s not in earlier),
+                  key=crc)
 
 
 for stratum, k in PLAN:
@@ -81,9 +92,9 @@ out = (pl.DataFrame({"study_accession": list(picked), "picked_for": list(picked.
              on="study_accession"))
 # Hold out every third study in CRC32 order: a split by study, fixed before any labels exist.
 out = (out.sort("h").with_row_index("i")
-       .with_columns(split=pl.when(pl.col("i") % 3 == 0).then(pl.lit("heldout")).otherwise(pl.lit("train")))
+       .with_columns(split=pl.when((pl.col("i") % 3 == 0) | (batch > 1)).then(pl.lit("heldout")).otherwise(pl.lit("train")))
        .drop("i", "h").sort("picked_for", "study_accession"))
-out.write_csv(HERE / "picked_studies.tsv", separator="\t")
+out.write_csv(HERE / ("picked_studies.tsv" if batch == 1 else f"picked_studies_batch{batch}.tsv"), separator="\t")
 with pl.Config(tbl_rows=60, tbl_width_chars=200, fmt_str_lengths=40):
     print(out.select("study_accession", "picked_for", "split", "papers", "methods_mentions", "candidate_runs",
                      "platforms", "verdicts"))
