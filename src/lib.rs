@@ -6,6 +6,7 @@
 //! Python bindings: [`probe`] turns an [`Input`] into a [`Record`].
 
 pub mod confidence;
+pub mod crosscheck;
 pub mod decide;
 pub mod ena;
 pub mod output;
