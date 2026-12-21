@@ -12,6 +12,7 @@ pub const MIN_HITS: usize = 2;
 
 static SSU_BYTES: &[u8] = include_bytes!("../reference/silva138.2_ssu_k21_s16_m5.u64");
 static LSU_BYTES: &[u8] = include_bytes!("../reference/silva138.2_lsuonly_k21_s16_m5.u64");
+static SRNA_BYTES: &[u8] = include_bytes!("../reference/rfam15.2_srna_k21_s16.u64");
 
 fn to_u64s(b: &[u8]) -> Vec<u64> {
     b.chunks_exact(8)
@@ -29,6 +30,12 @@ pub fn ssu() -> &'static [u64] {
 pub fn lsu() -> &'static [u64] {
     static R: OnceLock<Vec<u64>> = OnceLock::new();
     R.get_or_init(|| to_u64s(LSU_BYTES))
+}
+
+/// Bacterial small-RNA sketch (Rfam tmRNA, 6S, RNase P, SRP; E018), sorted.
+pub fn srna() -> &'static [u64] {
+    static R: OnceLock<Vec<u64>> = OnceLock::new();
+    R.get_or_init(|| to_u64s(SRNA_BYTES))
 }
 
 pub fn splitmix64(mut x: u64) -> u64 {

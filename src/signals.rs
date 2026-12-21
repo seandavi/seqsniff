@@ -387,10 +387,22 @@ pub fn features(reads: &[Read]) -> Features {
         .iter()
         .map(|s| rrna::is_rrna(&s.as_bytes()[..s.len().min(RRNA_PREFIX)], rrna::ssu()))
         .collect();
-    let lsu = seqs
+    let lsu_flags: Vec<bool> = seqs
         .iter()
-        .filter(|s| rrna::is_rrna(&s.as_bytes()[..s.len().min(RRNA_PREFIX)], rrna::lsu()))
+        .map(|s| rrna::is_rrna(&s.as_bytes()[..s.len().min(RRNA_PREFIX)], rrna::lsu()))
+        .collect();
+    let lsu = lsu_flags.iter().filter(|&&x| x).count();
+    // Bacterial small RNAs (tmRNA, 6S, RNase P, SRP; E018): single-copy genes, but among
+    // the most abundant transcripts, and kept through rRNA depletion. rRNA reads don't
+    // count: some Rfam RNase P sequences share k-mers with SSU rRNA.
+    let srna = seqs
+        .iter()
+        .zip(ssu.iter().zip(&lsu_flags))
+        .filter(|(s, (a, b))| {
+            !**a && !**b && rrna::is_rrna(&s.as_bytes()[..s.len().min(RRNA_PREFIX)], rrna::srna())
+        })
         .count();
+    f.insert("srna_frac".into(), json!(rnd(srna as f64 / mf, 4)));
     let ssu_frac = rnd(ssu.iter().filter(|&&x| x).count() as f64 / mf, 3);
     f.insert("rrna_ssu_frac".into(), json!(ssu_frac));
     f.insert("rrna_lsu_frac".into(), json!(rnd(lsu as f64 / mf, 3)));

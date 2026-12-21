@@ -3,6 +3,7 @@
 | File | What it is |
 |---|---|
 | `silva138.2_ssu_k21_s16_m5.u64` | FracMinHash sketch (scale 1/16) of canonical 21-mers from SILVA 138.2 SSU Ref NR99, keeping k-mers seen in at least 5 sequences |
+| `rfam15.2_srna_k21_s16.u64` | FracMinHash sketch (scale 1/16, k = 21, same hash) of the Rfam 15.2 bacterial small-RNA families tmRNA (RF00023), 6S (RF00013), RNase P A and B (RF00010, RF00011) and small SRP (RF00169), with homopolymer runs of 8+ masked; the `srna_frac` signal (E018). Rebuild: `uv run python scripts/write_srna_reference.py RFAM_FASTA_DIR ../reference` from `calibration/`, with `RFxxxxx.fa.gz` from https://ftp.ebi.ac.uk/pub/databases/Rfam/15.2/fasta_files/ |
 | `silva138.2_lsuonly_k21_s16_m5.u64` | The same for SILVA 138.2 LSU Ref NR99, minus every k-mer in any SSU sequence, so it marks LSU (23S/28S) reads only |
 
 | `ecoli_16S.fa` | E. coli K-12 MC4100 16S rRNA (SILVA 138.2 HG738867.3353849.3355390), the coordinate system for 16S regions (E004) |
@@ -26,3 +27,7 @@ uv run python scripts/write_rrna_reference.py DIR_WITH_NPZ ../reference
 **Attribution.** These files are derived from the SILVA ribosomal RNA database, release
 138.2 (Quast et al. 2013, *Nucleic Acids Res.* 41:D590–D596, doi:10.1093/nar/gks1219;
 https://www.arb-silva.de), which is licensed under CC BY 4.0.
+
+The small-RNA sketch is derived from Rfam 15.2 (Ontiveros-Palacios et al., "Rfam 15: RNA
+families database in 2025", *Nucleic Acids Res.*, doi:10.1093/nar/gkae1023;
+https://rfam.org), whose data are released under CC0.
