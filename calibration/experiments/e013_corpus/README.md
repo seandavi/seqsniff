@@ -54,10 +54,25 @@ aren't in git (about 1M rows). Per AGENTS.md, the full table goes to Hugging Fac
   finished chunks.
 - **A pinned binary.** `bin/seqsniff` (main @ 1d77033, version 0.1.0) is copied out of
   the repo, so a rebuild during the run can't change results halfway.
-- **Errored runs are retried from ENA (`retry`).** Nearly all NCBI errors are "item not
-  found": recent ENA submissions that NCBI hasn't mirrored yet. Another NCBI pass would
-  fail the same way. The ENA path needs `fastq_ftp`, so the CLI looks each run up at
-  `-j 4`. That's slow but involves few runs (0.8% of the first 20k).
+- **Errored runs are retried from ENA (`retry`).** Every NCBI error is "item not found",
+  and there are two kinds:
+  - **Not mirrored yet:** recent ENA submissions (PRJEB10xxxx) that NCBI hasn't copied.
+    ENA serves them.
+  - **Not public anywhere:** dbGaP-controlled studies. The catalog marks their reads
+    `open` and only their metadata `controlled`. TEDDY (PRJNA416160) alone is 43,327
+    runs; NCBI answers "Access denied", and ENA lists no FASTQ.
+
+  *Why ask ENA in bulk first:* letting the CLI look each errored run up would mean
+  about 50k serial requests, about 14 h, mostly on runs that ENA doesn't serve either.
+  `retry` asks ENA's portal search about 1,000 runs per request (about 1 s each),
+  fetches only runs that have FASTQ (`--meta` with `fastq_ftp`, `-j 4`), and records the
+  rest in `retry/unavailable.tsv`. `collect` then marks them "not available: no public
+  FASTQ at NCBI or ENA", so the summaries report them apart from real errors. Found
+  2026-12-20, about 868k runs in (#50).
+- **Cost of those runs in the probe itself.** The CLI retries every `fastq-dump` failure
+  4 times with backoff, so a chunk of 2,000 inaccessible runs takes about 47 min to
+  produce nothing (TEDDY: about 22 chunks). Not fixed in the pinned binary mid-run; the
+  CLI fix (don't retry permanent errors) is #51.
 - **The sra-tools cache is off, and its root is off `/home`.** `/home` is 95% full, and
   caching would store blobs we don't need.
 
