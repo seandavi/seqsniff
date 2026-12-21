@@ -205,6 +205,9 @@ pub fn fastq_dump(acc_or_path: &str, n: usize, start: usize) -> Result<Vec<Read>
             Ok(o) => last = String::from_utf8_lossy(&o.stderr).trim().to_string(),
             Err(e) => bail!("fastq-dump is not available: {e}"),
         }
+        if is_permanent(&last) {
+            break;
+        }
         if attempt < 3 {
             std::thread::sleep(Duration::from_secs(5 << attempt));
         }
@@ -213,6 +216,13 @@ pub fn fastq_dump(acc_or_path: &str, n: usize, start: usize) -> Result<Vec<Read>
         "fastq-dump failed: {}",
         &last[last.len().saturating_sub(200)..]
     )
+}
+
+/// Whether a `fastq-dump` error won't go away on retry: the run isn't at NCBI (e.g. ENA-only)
+/// or is access-controlled (dbGaP). These fail in seconds, and retrying them with backoff
+/// only holds a slot.
+fn is_permanent(stderr: &str) -> bool {
+    stderr.contains("item not found") || stderr.contains("Access denied")
 }
 
 /// Keep the first biological read of each spot (read 1; for 454, the read after the
@@ -242,6 +252,20 @@ mod tests {
     use super::*;
     use flate2::{write::GzEncoder, Compression};
     use std::io::Write;
+
+    #[test]
+    fn permanent_fastq_dump_errors() {
+        assert!(is_permanent(
+            "err: item not found while constructing within virtual database module"
+        ));
+        assert!(is_permanent(
+            "failed to resolve accession 'SRR1' - Access denied - please request permission"
+        ));
+        assert!(!is_permanent(
+            "err: timeout exhausted while reading file within network system module"
+        ));
+        assert!(!is_permanent(""));
+    }
 
     fn fq(seqs: &[&str]) -> String {
         seqs.iter()
