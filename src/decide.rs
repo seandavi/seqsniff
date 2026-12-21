@@ -1,5 +1,6 @@
 //! The v1 decision rule and the archive label check (calibration E005).
 
+use crate::confidence::{p_at_least, p_same};
 use crate::signals::Features;
 use serde::{Deserialize, Serialize};
 
@@ -7,6 +8,8 @@ pub const DEFAULT_THRESHOLDS: &str = include_str!("../thresholds.toml");
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct Thresholds {
+    #[serde(default)]
+    pub confidence: Confidence,
     pub low_info: LowInfo,
     pub amplicon: Amplicon,
     pub mixed: Mixed,
@@ -41,6 +44,19 @@ fn default_min_srna_frac() -> f64 {
     0.01
 }
 
+/// Sampling-uncertainty settings (#60).
+#[derive(Debug, Clone, Deserialize, Serialize)]
+pub struct Confidence {
+    /// `p_stable` below this triggers adaptive depth.
+    pub min_p_stable: f64,
+}
+
+impl Default for Confidence {
+    fn default() -> Self {
+        Self { min_p_stable: 0.95 }
+    }
+}
+
 impl Default for Thresholds {
     fn default() -> Self {
         toml::from_str(DEFAULT_THRESHOLDS).expect("embedded thresholds.toml parses")
@@ -53,6 +69,8 @@ pub struct Verdict {
     pub reason: String,
     pub target: String,
     pub amplicon_frac: f64,
+    /// Chance the verdict holds with more reads (confidence.rs, #60).
+    pub p_stable: f64,
 }
 
 fn num(f: &Features, k: &str, default: f64) -> f64 {
@@ -67,25 +85,41 @@ fn pct(x: f64, decimals: usize) -> String {
 /// strand, mixed, metatranscriptome by small RNAs, shotgun. The first that matches gives the verdict and the reason.
 pub fn decide(f: &Features, t: &Thresholds, read_count: Option<u64>) -> Verdict {
     let amp = num(f, "amplicon_read_frac", 0.0);
-    let v = |verdict, reason: String, target: &str| Verdict {
+    // Every read-fraction comparison on the way to the verdict, as the chance it keeps its
+    // outcome with more reads (confidence.rs); p_stable is their product.
+    let mut stable: Vec<f64> = Vec::new();
+    let n_inf = num(f, "informative_reads", 0.0) as u64;
+    let ge = |stable: &mut Vec<f64>, frac: f64, th: f64, n: u64| {
+        let outcome = frac >= th;
+        stable.push(p_same((frac * n as f64).round() as u64, n, th, outcome));
+        outcome
+    };
+    let v = |verdict, reason: String, target: &str, stable: &[f64]| Verdict {
         verdict,
         reason,
         target: target.to_string(),
         amplicon_frac: amp,
+        p_stable: (stable.iter().product::<f64>() * 1000.0).round() / 1000.0,
     };
     if let Some(rc) = read_count.filter(|&rc| rc < t.low_info.min_reads) {
         return v(
             "low-info",
             format!("near-empty: {rc} reads in the archive"),
             "",
+            &stable,
         );
     }
     let sampled = num(f, "reads_sampled", 0.0);
     if sampled < t.low_info.min_sampled as f64 {
-        return v("low-info", format!("only {sampled} reads"), "");
+        return v("low-info", format!("only {sampled} reads"), "", &stable);
     }
     let informative = num(f, "informative_frac", 1.0);
-    if informative < t.low_info.min_informative_frac {
+    if !ge(
+        &mut stable,
+        informative,
+        t.low_info.min_informative_frac,
+        sampled as u64,
+    ) {
         return v(
             "low-info",
             format!(
@@ -93,6 +127,7 @@ pub fn decide(f: &Features, t: &Thresholds, read_count: Option<u64>) -> Verdict 
                 pct(1.0 - informative, 0)
             ),
             "",
+            &stable,
         );
     }
     let target = f
@@ -101,25 +136,35 @@ pub fn decide(f: &Features, t: &Thresholds, read_count: Option<u64>) -> Verdict 
         .unwrap_or("")
         .to_string();
     let lsu = num(f, "rrna_lsu_frac", 0.0);
-    if lsu >= t.metatranscriptome.min_lsu_frac {
+    if ge(&mut stable, lsu, t.metatranscriptome.min_lsu_frac, n_inf) {
         return v(
             "metatranscriptome",
             format!("{} LSU rRNA reads", pct(lsu, 1)),
             "",
+            &stable,
         );
     }
-    if amp >= t.amplicon.min_amplicon_frac {
+    if ge(&mut stable, amp, t.amplicon.min_amplicon_frac, n_inf) {
         return v(
             "amplicon",
             format!("{} of reads look amplicon-derived", pct(amp, 0)),
             &target,
+            &stable,
         );
     }
     let mapped = num(f, "rrna_mapped_reads", 0.0);
     let plus = num(f, "rrna_plus_frac", -1.0);
-    if mapped >= t.metatranscriptome.min_mapped_reads as f64
-        && (plus - 0.5).abs() * 2.0 >= 1.0 - t.metatranscriptome.max_strand_balance
-    {
+    let enough = mapped >= t.metatranscriptome.min_mapped_reads as f64;
+    let stranded =
+        enough && (plus - 0.5).abs() * 2.0 >= 1.0 - t.metatranscriptome.max_strand_balance;
+    if enough {
+        // strand share in either tail: chance it stays as judged
+        let (k, n) = ((plus * mapped).round() as u64, mapped as u64);
+        let half = (1.0 - t.metatranscriptome.max_strand_balance) / 2.0;
+        let tail = p_at_least(k, n, 0.5 + half) + 1.0 - p_at_least(k, n, 0.5 - half);
+        stable.push(if stranded { tail } else { 1.0 - tail });
+    }
+    if stranded {
         return v(
             "metatranscriptome",
             format!(
@@ -127,9 +172,10 @@ pub fn decide(f: &Features, t: &Thresholds, read_count: Option<u64>) -> Verdict 
                 pct(plus, 0)
             ),
             "",
+            &stable,
         );
     }
-    if amp >= t.mixed.min_amplicon_frac {
+    if ge(&mut stable, amp, t.mixed.min_amplicon_frac, n_inf) {
         return v(
             "mixed",
             format!(
@@ -137,12 +183,13 @@ pub fn decide(f: &Features, t: &Thresholds, read_count: Option<u64>) -> Verdict 
                 pct(amp, 0)
             ),
             &target,
+            &stable,
         );
     }
     // Small RNAs (E018): unstranded, rRNA-depleted RNA libraries have little LSU and
     // balanced strands, but keep tmRNA/6S/RNase P reads, which DNA almost never has.
     let srna = num(f, "srna_frac", 0.0);
-    if srna >= t.metatranscriptome.min_srna_frac {
+    if ge(&mut stable, srna, t.metatranscriptome.min_srna_frac, n_inf) {
         return v(
             "metatranscriptome",
             format!(
@@ -150,12 +197,14 @@ pub fn decide(f: &Features, t: &Thresholds, read_count: Option<u64>) -> Verdict 
                 pct(srna, 1)
             ),
             "",
+            &stable,
         );
     }
     v(
         "shotgun",
         format!("random read starts; {} amplicon-like reads", pct(amp, 1)),
         "",
+        &stable,
     )
 }
 

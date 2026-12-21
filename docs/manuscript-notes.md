@@ -64,6 +64,7 @@ carries its reason.
 | 16S region | Consistent with the Methods in 242/252 16S runs (V4, V3–V4, V1–V2, V1–V3, full-length; Illumina, Ion, 454, PacBio, ONT) | E004 |
 | rRNA sketch | SILVA SSU (3.9 MB) / LSU-minus-SSU (1.4 MB) at 1/16: 16S amplicons ≥ 0.82 SSU vs shotgun ≤ 0.027; metatranscriptome LSU median 0.26 vs shotgun 0.003 | E002 |
 | Expanded benchmark | On 24 studies added from the corpus (E013, picked where tools and labels disagree): 0.79 train / 0.83 held-out with v1 thresholds; errors from ONT adapters, very short reads, host-rich and unstranded RNA libraries | E015 |
+| Verdict stability | `p_stable` < 0.95 for 2.3% of runs; adaptive re-sampling at 10k: +1 run, +5% time. Runs it rates 0.5–0.8 keep their verdict at 10k 93% of the time; 41 of 48 errors have `p_stable` ≥ 0.99 (not sampling). It misses runs whose head isn't representative (multi-library runs) | E019 |
 | Small-RNA signal | tmRNA/6S/RNase P/SRP read share (Rfam sketch, 2.2 MB): shotgun max 0.23%, amplicon 0; a 1% rule fixes 4 of 5 unstranded rRNA-depleted held-out metatranscriptomes (original held-out 0.971 → 0.994), no new errors | E018 |
 | Anchor gate | Skip the start-anchor tag when the median read is under 60 bp or over 1 kb (ONT adapters, SOLiD/cfDNA): +22 correct runs, none broken (E016; the held-out part was informed by E015) | E016 |
 | Read depth | 10k, 30k or 100k reads instead of 3k: 1/628 verdicts changes (a metatranscriptome on the LSU threshold); CPU per run grows 27× | E012 |

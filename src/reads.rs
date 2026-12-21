@@ -12,6 +12,8 @@ use std::process::Command;
 use std::time::Duration;
 
 pub const DEFAULT_READS: usize = 3000;
+/// Reads re-sampled when a verdict is near a threshold (#60; E012: depth only matters there).
+pub const ADAPTIVE_READS: usize = 10_000;
 pub const DEFAULT_BYTES: usize = 1_500_000;
 pub const USER_AGENT: &str = concat!(
     "seqsniff/",

@@ -1,0 +1,10 @@
+arm	split	runs	correct	accuracy	runs_at_10k	p_below_0.95	cli_seconds
+k3	train	701	660	0.9415	0	14	14.3
+k3	heldout	267	260	0.9738	0	8	14.3
+k3	all	968	920	0.9504	0	22	14.3
+adaptive	train	701	661	0.9429	8	6	15.1
+adaptive	heldout	267	260	0.9738	7	4	15.1
+adaptive	all	968	921	0.9514	15	10	15.1
+k10	train	701	658	0.9387	655	7	43.0
+k10	heldout	267	260	0.9738	247	4	43.0
+k10	all	968	918	0.9483	902	11	43.0

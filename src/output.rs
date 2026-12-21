@@ -70,6 +70,7 @@ pub const CORE_COLUMNS: &[&str] = &[
     "verdict",
     "target",
     "amplicon_frac",
+    "p_stable",
     "reason",
     "label_flag",
     "layout_flag",
@@ -108,6 +109,10 @@ pub fn to_json(r: &Record) -> Value {
     o.insert(
         "amplicon_frac".into(),
         v.map(|v| json!(v.amplicon_frac)).unwrap_or(Value::Null),
+    );
+    o.insert(
+        "p_stable".into(),
+        v.map(|v| json!(v.p_stable)).unwrap_or(Value::Null),
     );
     o.insert(
         "reason".into(),
