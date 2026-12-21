@@ -171,9 +171,10 @@ verdict, and the verdict's `reason` column names the check. Thresholds are in
 | 3 | `amplicon_frac` | ≥ 0.5 | `amplicon` |
 | 4 | rRNA reads on one strand (away from the common start) | `\|plus − 0.5\| × 2 ≥ 0.85`, ≥ 20 reads | `metatranscriptome` |
 | 5 | `amplicon_frac` | ≥ 0.1 | `mixed` |
-| 6 | Otherwise | | `shotgun` |
+| 6 | Reads from always-expressed bacterial small RNAs (tmRNA, 6S, RNase P, SRP; `srna_frac`, E018) | ≥ 1% | `metatranscriptome` |
+| 7 | Otherwise | | `shotgun` |
 
-*Table 1. The decision rule, with its thresholds.*
+*Table 1. The decision rule, with its thresholds. Figure 2 predates check 6 (E018).*
 
 **Why this order.**
 - LSU comes before the amplicon check: an RNA library can be half SSU rRNA and would
@@ -216,6 +217,7 @@ One row per run (`--format tsv`, the default, or `--format json` for JSON lines)
 | `verdict` | See [Verdicts](#verdicts) |
 | `target` | Amplicon target/region, for `amplicon` and `mixed` |
 | `amplicon_frac` | Share of informative reads that look amplicon-derived |
+| `p_stable` | Chance the verdict would hold with more reads, from Beta(k+1, n−k+1) posteriors on the read fractions the rule compared (#60, E019). Below 0.95 the run is re-sampled at `--adaptive-reads` (10,000) and decided again; `reads_sampled` says which depth was used. It assumes the run's first reads are representative, so it can't see runs that hold several libraries |
 | `reason` | The rule that decided the verdict |
 | `label_flag` | `label=X verdict=Y` when `library_strategy` claims something else (WGS, AMPLICON and RNA-Seq make claims; OTHER doesn't) |
 | `layout_flag` | Layout and platform disagreements: PAIRED with one non-interleaved FASTQ and one read per spot (one mate deposited), SINGLE with two FASTQ files, long reads on a short-read platform or the reverse |

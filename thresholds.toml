@@ -1,6 +1,9 @@
 # seqsniff decision thresholds. Tuned on the benchmark's train split (calibration E005);
 # the Rust tool reads this file. Fractions are of informative (adapter-trimmed) reads.
 
+[confidence]
+min_p_stable = 0.95       # p_stable below this: re-sample at --adaptive-reads and decide again (#60)
+
 [low_info]
 min_reads = 1000          # archive read count below this: near-empty
 min_sampled = 100         # reads parsed from the sample (when the archive count is unknown)

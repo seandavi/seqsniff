@@ -5,6 +5,7 @@
 //! the archive's label agrees. The library API is the seam for the CLI and for future
 //! Python bindings: [`probe`] turns an [`Input`] into a [`Record`].
 
+pub mod confidence;
 pub mod decide;
 pub mod ena;
 pub mod output;
@@ -43,6 +44,9 @@ pub enum RemoteSource {
 pub struct Options {
     pub reads: usize,
     pub bytes: usize,
+    /// Reads to re-sample when `p_stable` is below `confidence.min_p_stable` (#60); 0 or
+    /// at most `reads` turns adaptive depth off.
+    pub adaptive_reads: usize,
     pub source: RemoteSource,
     pub thresholds: Thresholds,
 }
@@ -52,6 +56,7 @@ impl Default for Options {
         Self {
             reads: reads::DEFAULT_READS,
             bytes: reads::DEFAULT_BYTES,
+            adaptive_reads: reads::ADAPTIVE_READS,
             source: RemoteSource::Ena,
             thresholds: Thresholds::default(),
         }
@@ -117,10 +122,35 @@ pub fn probe(input: &Input, opts: &Options, client: &reqwest::blocking::Client) 
         Input::Remote(m) => (m.run_accession.clone(), Some((**m).clone())),
         Input::Fastq(p) | Input::Sra(p) => (p.to_string_lossy().into_owned(), None),
     };
-    match fetch(input, opts, client) {
-        Ok(rs) => {
-            let rc = meta.as_ref().and_then(|m| m.read_count());
-            let (features, v) = classify(&rs, &opts.thresholds, rc);
+    let rc = meta.as_ref().and_then(|m| m.read_count());
+    let first = fetch(input, opts, client).map(|rs| {
+        let (f, v) = classify(&rs, &opts.thresholds, rc);
+        (rs, f, v)
+    });
+    // Adaptive depth (#60): a verdict near a threshold gets a deeper sample (the same run
+    // head, more reads) and is decided again. If the deeper fetch fails, the first stands.
+    let first = match first {
+        Ok((_, _, ref v))
+            if opts.adaptive_reads > opts.reads
+                && v.p_stable < opts.thresholds.confidence.min_p_stable =>
+        {
+            let deeper = Options {
+                reads: opts.adaptive_reads,
+                bytes: opts.bytes * opts.adaptive_reads.div_ceil(opts.reads.max(1)),
+                ..opts.clone()
+            };
+            match fetch(input, &deeper, client) {
+                Ok(rs) => {
+                    let (f, v) = classify(&rs, &opts.thresholds, rc);
+                    Ok((rs, f, v))
+                }
+                Err(_) => first,
+            }
+        }
+        other => other,
+    };
+    match first {
+        Ok((rs, features, v)) => {
             let label_flag = meta
                 .as_ref()
                 .map(|m| decide::label_check(v.verdict, &m.library_strategy))

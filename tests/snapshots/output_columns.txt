@@ -12,6 +12,7 @@ read_count
 verdict
 target
 amplicon_frac
+p_stable
 reason
 label_flag
 layout_flag

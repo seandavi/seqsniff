@@ -27,6 +27,10 @@ struct Cli {
     /// Reads to sample per run.
     #[arg(short = 'n', long, default_value_t = seqsniff::reads::DEFAULT_READS)]
     reads: usize,
+    /// Reads to re-sample when a verdict is near a threshold (p_stable below
+    /// confidence.min_p_stable); 0 turns this off.
+    #[arg(long, default_value_t = seqsniff::reads::ADAPTIVE_READS)]
+    adaptive_reads: usize,
     /// Bytes to fetch from the start of each remote FASTQ.
     #[arg(long, default_value_t = seqsniff::reads::DEFAULT_BYTES)]
     bytes: usize,
@@ -66,6 +70,7 @@ fn main() -> Result<()> {
     let opts = Options {
         reads: cli.reads,
         bytes: cli.bytes,
+        adaptive_reads: cli.adaptive_reads,
         source: cli.source,
         thresholds,
     };
