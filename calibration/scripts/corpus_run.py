@@ -12,10 +12,10 @@ fail for reasons other than "not at NCBI" is assumed to be an outage: it is disc
 and retried after a pause. Needs
 fastq-dump on PATH.
 
-`retry` reads the runs NCBI couldn't serve from ENA instead. Most are recent ENA
-submissions that NCBI hasn't mirrored yet ("item not found"), so another NCBI pass
-would fail the same way. ENA needs `fastq_ftp`, which the catalog lacks, so the CLI looks
-each run up in ENA itself, at a polite `-j 4`. `collect` merges chunks and retries, the
+`retry` reads the runs NCBI couldn't serve ("item not found") from ENA instead. Some are
+recent ENA submissions NCBI hasn't mirrored; others aren't public anywhere (dbGaP).
+ENA's portal is asked in bulk which runs have FASTQ; only those are fetched, at a polite
+`-j 4`, and the rest are recorded as unavailable. `collect` merges chunks and retries, the
 latest attempt winning, with a `source` column saying where the reads came from.
 """
 
@@ -102,18 +102,74 @@ def read_tsvs(paths: list[Path]) -> pl.DataFrame:
     return pl.concat([pl.read_csv(p, separator="\t", infer_schema_length=0) for p in paths], how="diagonal")
 
 
+ENA_FIELDS = ["run_accession", "study_accession", "sample_accession", "library_strategy", "library_selection",
+              "library_source", "instrument_platform", "instrument_model", "library_layout", "scientific_name",
+              "sample_alias", "read_count", "base_count", "fastq_ftp"]
+UNAVAILABLE = "not available: no public FASTQ at NCBI or ENA"
+
+
+def ena_runs(accessions: list[str]) -> pl.DataFrame:
+    """ENA metadata for many runs in one POST to the portal search (missing runs are left out)."""
+    import io
+    import urllib.parse
+    import urllib.request
+
+    from seqsniff_cal.reads import USER_AGENT
+
+    body = urllib.parse.urlencode(dict(result="read_run", includeAccessions=",".join(accessions),
+                                       fields=",".join(ENA_FIELDS), format="tsv", limit="0")).encode()
+    req = urllib.request.Request("https://www.ebi.ac.uk/ena/portal/api/search", data=body,
+                                 headers={"User-Agent": USER_AGENT})
+    text = ""
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r:
+                text = r.read().decode()
+            break
+        except OSError:
+            if attempt == 5:
+                raise
+            time.sleep(10 * 2**attempt)
+    if not text.strip():
+        return pl.DataFrame(schema={c: pl.String for c in ENA_FIELDS})
+    return pl.read_csv(io.StringIO(text), separator="\t", infer_schema_length=0)
+
+
 def retry(outdir: Path, binary: str) -> None:
+    """Retry the runs NCBI couldn't serve, from ENA.
+
+    Looks the errored runs up in ENA in bulk (1,000 per request), rather than letting the
+    CLI ask once per run: about 50 requests instead of ~50k serial lookups. Runs ENA has
+    no FASTQ for (e.g. dbGaP-controlled studies such as TEDDY, PRJNA416160, which the
+    catalog lists as open) go to retry/unavailable.tsv and aren't fetched. The rest get
+    `--meta` TSVs (with `fastq_ftp`, so the layout check works) and one CLI call each.
+    """
     rdir = outdir / "retry"
     rdir.mkdir(exist_ok=True)
-    done = read_tsvs(sorted(rdir.glob("*.tsv")))["run_accession"].to_list() if any(rdir.glob("*.tsv")) else []
-    d = read_tsvs(sorted((outdir / "chunks").glob("*[0-9].tsv")))
-    todo = d.filter((pl.col("error").fill_null("") != "") & ~pl.col("run_accession").is_in(done))["run_accession"].to_list()
-    print(f"{len(todo)} runs to retry from ENA", flush=True)
-    for i in range(0, len(todo), 500):
-        out = rdir / f"{len(done) + i:07d}.tsv"
+    metas = sorted(rdir.glob("*.meta.tsv"))
+    if not metas:  # first time: plan the retry (deterministic, so resuming reuses it)
+        d = read_tsvs(sorted((outdir / "chunks").glob("*[0-9].tsv")))
+        todo = d.filter(pl.col("error").fill_null("") != "")["run_accession"].sort().to_list()
+        print(f"{len(todo):,} errored runs; asking ENA which have FASTQ", flush=True)
+        found = []
+        for i in range(0, len(todo), 1000):
+            found.append(ena_runs(todo[i : i + 1000]))
+            time.sleep(1)
+        ena = pl.concat(found).filter(pl.col("fastq_ftp").fill_null("") != "").unique("run_accession")
+        missing = sorted(set(todo) - set(ena["run_accession"]))
+        pl.DataFrame({"run_accession": missing}, schema={"run_accession": pl.String}).write_csv(
+            rdir / "unavailable.tsv", separator="\t")
+        for n, part in enumerate(ena.sort("run_accession").iter_slices(500)):
+            part.select(ENA_FIELDS).write_csv(rdir / f"{n:05d}.meta.tsv", separator="\t")
+        metas = sorted(rdir.glob("*.meta.tsv"))
+        print(f"{ena.height:,} runs to fetch from ENA in {len(metas)} chunks; {len(missing):,} unavailable", flush=True)
+    for meta in metas:
+        out = meta.with_name(meta.name.replace(".meta.tsv", ".tsv"))
+        if out.exists():
+            continue
         tmp = out.with_suffix(".tmp")
         with (outdir / "seqsniff.log").open("a") as lf:
-            subprocess.run([binary, *todo[i : i + 500], "--source", "ena", "-j", "4", "-o", str(tmp)],
+            subprocess.run([binary, "--meta", str(meta), "--source", "ena", "-j", "4", "-o", str(tmp)],
                            stderr=lf, check=False)
         if tmp.exists():
             tmp.rename(out)
@@ -123,12 +179,18 @@ def retry(outdir: Path, binary: str) -> None:
 def collect(outdir: Path) -> None:
     first = read_tsvs(sorted((outdir / "chunks").glob("*[0-9].tsv"))).with_columns(source=pl.lit("sra"))
     parts = [first]
-    if any((outdir / "retry").glob("*.tsv")):
-        parts.append(read_tsvs(sorted((outdir / "retry").glob("*.tsv"))).with_columns(source=pl.lit("ena")))
+    retried = sorted((outdir / "retry").glob("*[0-9].tsv"))  # not *.meta.tsv or unavailable.tsv
+    if retried:
+        parts.append(read_tsvs(retried).with_columns(source=pl.lit("ena")))
     d = (pl.concat(parts, how="diagonal")
          .with_columns(ok=pl.col("error").fill_null("") == "")
          # a successful attempt beats a failed one; among equals, the later attempt wins
          .with_row_index("_i").sort(["ok", "_i"]).unique("run_accession", keep="last").drop("_i", "ok"))
+    gone = outdir / "retry" / "unavailable.tsv"
+    if gone.exists():  # say why these have no verdict, instead of fastq-dump's message
+        miss = pl.read_csv(gone, separator="\t")["run_accession"].implode()
+        d = d.with_columns(error=pl.when(pl.col("run_accession").is_in(miss) & (pl.col("error").fill_null("") != ""))
+                           .then(pl.lit(UNAVAILABLE)).otherwise(pl.col("error")))
     for c in d.columns:  # numeric where every value parses; text stays text
         try:
             d = d.with_columns(pl.col(c).cast(pl.Float64))
