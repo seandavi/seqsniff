@@ -73,6 +73,24 @@ carries its reason.
 | Reproduction | The packaged reader reproduces the 2026-12-10 prototype exactly on 55/55 runs that still served FASTQ | E001 |
 | Rust vs Python | Identical features on all 968 runs, `anchor_kmer` included since E016's deterministic tie-break; identical verdicts (`cargo test`) | `just parity` |
 
+## How results are reported (decided 2026-12-21, #60)
+
+- **Uncertainty without priors.** We don't publish class probabilities. With no
+  defensible prior, and about 54 independent studies, a "0.81" would claim precision we
+  can't check. Each verdict instead gets:
+  - `p_stable`: the chance it holds with more reads, from Beta posteriors on read
+    counts. Exact and assumption-light.
+  - a confidence tier: `clear`, `near-threshold`, `conflicting` or `unlike-training`.
+- **The main result is accuracy against coverage.** That's the error rate of each tier
+  on held-out studies, e.g. "`clear` covers y% of runs and is wrong x% of the time", and
+  it's what a curator acts on.
+- **The study is the unit.** Splits are by study; counts are given in studies as well as
+  runs; confidence intervals come from a study-level bootstrap. Per-class recall and
+  precision go next to overall accuracy, which shotgun dominates.
+- **Clean held-out estimates.** Any held-out batch whose errors informed a design change
+  (E015 → E016's short-read gate) is reported as such. Final numbers come from a fresh
+  held-out batch picked the same way (E013 `pick_studies.py`).
+
 ## Speed
 
 - **Remote (ENA).** 81 runs in 3 min 12 s at the default 4 concurrent requests, about
