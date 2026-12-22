@@ -4,12 +4,13 @@ Public sequencing runs whose true library type is known from evidence other than
 archive's own label. The benchmark is used to tune seqsniff's signals and thresholds
 (`train` split) and to score them (`heldout` split).
 
-**Status (2026-12-21):** 1,330 runs from 81 studies:
+**Status (2026-12-21):** 1,831 runs from 108 studies:
 
 - 628 runs from 30 studies (2026-12-18);
 - 340 runs from 24 studies picked from the corpus run (E013 batch 1, below);
-- 362 runs from 27 studies in **batch 2**, all held out and never used for tuning: the
-  clean evaluation set (E021). Every label has evidence, either a
+- 362 runs from 27 studies in **batch 2**, all held out (E021);
+- 501 runs from 27 studies in **batch 3**, all held out and never used for tuning: the
+  clean evaluation set for the preprint (E025). Every label has evidence, either a
 verbatim quote from the study's Methods or an inspection rule. The Methods labels were
 proposed by a model and reviewed by an agent, and still need a human spot-check (see
 "Provenance").
@@ -138,6 +139,28 @@ design decision uses them. Their dossiers' PMC export is in
   negative-control blanks.
 - **Accepted (30):** 31 rules in all, from 27 studies, once the near-empty runs are
   counted; medium confidence is noted in `verified`.
+
+## E013 batch 3: clean held-out (2026-12-21)
+
+**Picked and labeled after E023–E024.** 43 studies, by `pick_studies.py --batch 3`:
+same strata and order as batches 1 and 2, excluding both. Every study is held out, and no
+design decision uses them. Their dossiers' PMC export is in
+`/data/davsean/seqsniff-ref/pmc-e013b3`.
+
+**Agent review of the 51 proposed rules (claude-code, 2026-12-21).**
+
+- **Rejected (7 rules / 5 studies):**
+  - Viromes made by random amplification of total nucleic acid, DNA and RNA together
+    (PRJNA494633, PRJNA804384 NetoVIR, PRJNA1210680). Same reasoning as batches 1–2.
+  - PRJNA922183: FFPE tumor tissue RNA (host tumor RNA-seq, not microbial community)
+    and host-subtracted FFPE tumor DNA. Kept as #47 negative-control candidates.
+  - PRJNA1241481: SeqCap EZ hybrid-capture targeted metagenomics.
+- **Narrowed / adjusted (2 rules):**
+  - PRJEB30796: rejected the mixed MiSeq rule (18/32 runs were phi-29 MDA amplified) and
+    kept the non-MDA HiSeq 2500 Nextera XT phage shotgun rule.
+  - PRJNA1247491: narrowed to `sample_alias~^AGM` (the 90 Nextera XT shallow shotgun runs).
+- **Accepted (43):** 43 rules in all, from 27 studies, 501 runs (128 amplicon, 7 low-info,
+  60 metatranscriptome, 306 shotgun); medium confidence is noted in `verified`.
 
 ## Splits
 
