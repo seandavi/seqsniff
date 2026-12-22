@@ -151,6 +151,11 @@ carries its reason.
   sequences.
 - PARTIE is compared from its published 2020 calls, not rerun (its databases' host was down). BMD-SRA has no released model or data (its Zenodo record is a poster), so it can't be compared.
 
+## Funding
+
+Supported by the National Cancer Institute of the National Institutes of Health under
+award number R01CA230551 (curatedMetagenomicData, Levi Waldron and Sean Davis).
+
 ## Reproduce
 
 ```sh
