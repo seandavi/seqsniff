@@ -83,7 +83,7 @@ def fulltext_paragraphs(pmcid: str) -> list[tuple[str, str]]:
     root = None
     for url in sources:
         try:
-            root = ET.fromstring(http_get(url, tries=2))
+            root = ET.fromstring(http_get(url, tries=1, timeout=3))
             if root.find(".//body") is not None:
                 break
         except Exception:  # noqa: BLE001 - not open access here, or service down
@@ -117,9 +117,9 @@ METHODS_SECTION = re.compile(
 def _pmc_html_paragraphs(pmcid: str) -> list[tuple[str, str]]:
     """Fallback for publishers that block JATS XML: headings and paragraphs from PMC's HTML."""
     try:
-        page = http_get(f"https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/", tries=2).decode(
-            errors="ignore"
-        )
+        page = http_get(
+            f"https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/", tries=1, timeout=3
+        ).decode(errors="ignore")
     except Exception:  # noqa: BLE001
         return []
     out: list[tuple[str, str]] = []
