@@ -1,0 +1,7 @@
+# regenerate figures and the numbers used in the text
+build:
+    uv run --script build.py
+
+# HTML, PDF and Word into _output/
+render: build
+    quarto render

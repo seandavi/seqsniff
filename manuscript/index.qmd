@@ -1,0 +1,155 @@
+---
+title: "seqsniff: checking what a public sequencing library is from a few thousand reads"
+author:
+  - name: Sean Davis
+    affiliations: University of Colorado Anschutz Medical Campus, Aurora, CO, USA
+keywords: [metagenomics, metadata quality, Sequence Read Archive, amplicon sequencing, metatranscriptomics, data reuse]
+---
+
+## Abstract
+
+**Background.** Public sequence archives label each run with a library strategy that the submitter chose. People who reuse metagenomes at scale select runs by that label, and when it is wrong they usually find out after the compute has been spent.
+
+**Findings.** seqsniff reads the first 3,000 reads of a run, without downloading the rest, and reports whether the library is shotgun, amplicon, metatranscriptome, a mixture, or too poor to classify. It gives the reason for each verdict, a confidence tier, and whether the archive's label agrees. We built a benchmark of {{< var runs >}} runs from {{< var studies >}} studies, labeled from published Methods sections or by inspection. On {{< var b3_runs >}} runs from {{< var b3_studies >}} studies that were picked and labeled after the method was fixed, {{< var b3_acc >}} of verdicts were correct (95% confidence interval {{< var b3_acc_ci >}}, resampling studies). Every amplicon run was recognized; metatranscriptomes were the weak point, at {{< var mt_rec >}}. **[PENDING E026: survey of the 981,889-run Microbiome Repo catalog, one sentence.]**
+
+**Conclusions.** A small sample of reads is enough to catch many mislabeled libraries before they enter an analysis. seqsniff is a single static program with its reference data built in, available under the MIT license.
+
+## Background
+
+The Sequence Read Archive and its partners hold most of the world's public sequencing data [@doi:10.1093/nar/gkab1053], and for many questions in microbiome research the data already exist. Resources such as curatedMetagenomicData [@doi:10.1038/nmeth.4468] depend on finding the right runs among them, and the first filter is nearly always `library_strategy`, a field that the submitter fills in and that the reads can contradict.
+
+This work began with that curation. While adding studies to curatedMetagenomicData we met 16S amplicon runs labeled as whole-genome shotgun, shotgun runs in which 11 to 59% of reads were fungal ITS amplicons, and extraction blanks that were almost entirely adapter dimers. In one study every run was labeled paired-end though only the second mate had been deposited. A profiler will often run to completion on such data and return a table, so the mistake is easy to miss.
+
+PARTIE [@doi:10.1093/bioinformatics/btx184] showed that sampled reads can separate amplicon from shotgun runs, and its authors published calls for about 2.4 million runs. It answers a two-way question, however, and it needs several gigabytes of alignment databases. We wanted a tool that also recognizes RNA libraries, mixtures and failed libraries, that explains its answer, and that runs on a cluster login node with nothing else installed.
+
+## Methods
+
+### Sampling reads
+
+seqsniff takes accessions or local files. For accessions it reads the start of the run, either with one HTTP range request to the European Nucleotide Archive (ENA) or with `fastq-dump` from the NCBI, which fetches only the blocks it needs. The default is 3,000 reads. Illumina adapters are trimmed first, and only reads with at least 30 bases of insert are counted as informative.
+
+### Signals
+
+A read is tagged as amplicon-derived if any of four things is true: a known 16S, 18S or ITS primer starts within its first 70 bases; it begins where the run's reads most often begin on *E. coli* 16S coordinates; it matches small-subunit (SSU) rRNA; or it carries the most common 12-mer found at the start of the run's reads. The last signal finds amplicons whose primers were removed before deposit. It is ignored when the median read is shorter than 60 or longer than 1,000 bases, when the 12-mer is a tandem repeat, and when the sequence after it varies from read to read, as it does behind a nanopore barcode.
+
+rRNA is recognized with k-mer sketches (k = 21, one hash in 16) of SILVA 138.2 [@doi:10.1093/nar/gks1219]. The large-subunit (LSU) sketch omits every k-mer that also occurs in an SSU sequence. A third sketch holds bacterial small RNAs that are always expressed (tmRNA, 6S, RNase P and signal recognition particle RNA) from Rfam 15.2 [@doi:10.1093/nar/gkae1023]. These come from single-copy genes, so they are rare in DNA, but they are abundant in RNA and survive rRNA depletion.
+
+### Decision rule
+
+The rule is a short ordered list, and the first condition that holds gives the verdict (@tbl-rule). We preferred this to a trained classifier because a curator can read the reason and disagree with it. Thresholds are kept in a configuration file.
+
+| Order | Condition | Verdict |
+|:--|:-----------|:---|
+| 1 | Fewer than 1,000 reads in the archive, fewer than 100 sampled, or under half of reads informative | low-info |
+| 2 | At least 2% LSU rRNA reads | metatranscriptome |
+| 3 | At least 50% amplicon-derived reads | amplicon |
+| 4 | At least 20 reads placed on 16S, at least 92.5% of them on one strand | metatranscriptome |
+| 5 | At least 10% amplicon-derived reads | mixed |
+| 6 | At least 1% bacterial small-RNA reads | metatranscriptome |
+| 7 | None of the above | shotgun |
+
+: The decision rule. Conditions are tested in order. {#tbl-rule}
+
+A label is flagged when `library_strategy` makes a claim that the verdict contradicts. `WGS` and `WGA` claim shotgun, `AMPLICON` claims amplicon and `RNA-Seq` claims RNA. Other values make no claim, and low-info runs are never flagged.
+
+### Confidence
+
+We do not report class probabilities, because we have no defensible prior for them and too few independent studies to check them. Each verdict gets one of four tiers instead, and we measure how often each tier is wrong. A run is `unlike-training` if its platform or median read length was not covered by the training studies. It is `conflicting` if 3,000 reads taken from a quarter of the way into the run give a different verdict. It is `near-threshold` if the chance that every comparison in the rule would keep its outcome with more reads, computed from Beta posteriors on the read counts, is below 0.95. Everything else is `clear`.
+
+### Benchmark
+
+Labels had to come from something other than the archive's own label. For each study we assembled a dossier of ENA run groups and the sentences in open-access papers that name the accession. A language model (`claude-opus-5-5`) proposed rules that assign groups of runs to an assay, each with a supporting quotation from the Methods. The model did not see seqsniff's verdicts. A script checks that each quotation appears word for word in the dossier, and a software agent reviewed each proposal, rejecting those that did not fit a class. Mixed libraries and adapter-dimer runs were labeled by inspecting reads, and runs with fewer than 1,000 reads were labeled low-info. **[PENDING: human spot-check of the labels; report the number checked and the agreement.]**
+
+The benchmark grew in four steps. The first 628 runs, from 30 studies, were chosen to cover assays and platforms. Three later batches were drawn from a first survey of the Microbiome Repo catalog. They favor runs where seqsniff, PARTIE and the archive disagreed, along with rare platforms and a background sample, in an arbitrary fixed order within each group. The later batches are therefore harder than the archive as a whole, and accuracy on them is not an estimate of accuracy across the archive.
+
+All splits are by study. Errors in batch 2 led to a change in the rule, so batch 2 no longer counts as unseen. Batch 3 was picked, labeled and scored after the last change, and it provides our main result. Confidence intervals come from 2,000 bootstrap resamples of its studies.
+
+### Survey of a public catalog
+
+**[PENDING E026.]** We are running seqsniff 0.2.0 on the 981,889 runs of the Microbiome Repo catalog of human microbiome studies (snapshot of 2026-12-19). The catalog contains no runs labeled `AMPLICON`, so it can show amplicon or RNA data labeled as shotgun but not the reverse.
+
+## Results
+
+### Accuracy on unseen studies
+
+seqsniff classified {{< var b3_correct >}} of the {{< var b3_runs >}} batch 3 runs correctly ({{< var b3_acc >}}, 95% CI {{< var b3_acc_ci >}}). It recognized all {{< var amp_n >}} amplicon runs and all {{< var li_n >}} low-info runs, and {{< var sg_ok >}} of {{< var sg_n >}} shotgun runs ({{< var sg_rec >}}). Of the {{< var mt_n >}} metatranscriptomes it found {{< var mt_ok >}} ({{< var mt_rec >}}), and these come from only {{< var mt_st >}} studies (@tbl-class, @fig-features).
+
+| True class | Studies | Runs | Correct | Recall |
+|:---|--:|--:|--:|--:|
+| Shotgun | {{< var sg_st >}} | {{< var sg_n >}} | {{< var sg_ok >}} | {{< var sg_rec >}} |
+| Amplicon | {{< var amp_st >}} | {{< var amp_n >}} | {{< var amp_ok >}} | {{< var amp_rec >}} |
+| Metatranscriptome | {{< var mt_st >}} | {{< var mt_n >}} | {{< var mt_ok >}} | {{< var mt_rec >}} |
+| Low-info | {{< var li_st >}} | {{< var li_n >}} | {{< var li_ok >}} | {{< var li_rec >}} |
+
+: Results on batch 3. A study can contribute to more than one class. {#tbl-class}
+
+![Two of the read fractions behind the verdicts, for batch 3. Color gives the true class, and crosses mark wrong verdicts. The dashed line is the LSU threshold for RNA; the dotted lines are the thresholds for mixed and amplicon libraries.](figures/features.png){#fig-features}
+
+Most of the missed metatranscriptomes came from mucosal biopsies and oral biofilm samples. When host RNA dominates, there is too little bacterial RNA for the rRNA and small-RNA signals, and the run looks like DNA.
+
+The same rule scores {{< var b2_acc >}} on batch 2 ({{< var b2_runs >}} runs, {{< var b2_studies >}} studies), even though that batch informed it. Batch 2 includes plasma cell-free DNA, urine and cerebrospinal fluid, where many of its errors fall. We take the difference as a reminder that accuracy depends on which kinds of study are being checked.
+
+### What the confidence tiers do and don't catch
+
+The `clear` tier covered {{< var b3_clear_cov >}} of batch 3 (95% CI {{< var b3_clear_cov_ci >}}) and was wrong {{< var b3_clear_err >}} of the time (95% CI {{< var b3_clear_err_ci >}}). The other three tiers together were wrong for {{< var b3_rest_errors >}} of {{< var b3_rest >}} runs ({{< var b3_rest_err >}}; @fig-tiers). The tiers therefore raise the odds of finding an error, but they do not contain them: {{< var b3_clear_errors >}} of the {{< var b3_errors >}} errors were in the `clear` tier. Thirteen of those are metatranscriptomes from two studies, where the missing RNA signal is missing throughout the run, so a second sample from the same run agrees with the first.
+
+![Batch 3 runs by confidence tier.](figures/tiers.png){#fig-tiers}
+
+### Flagged labels need a second look
+
+Of the {{< var b3_flags >}} batch 3 runs whose label seqsniff flagged, {{< var b3_flags_true >}} were truly mislabeled, all from one study. The rest were seqsniff's own errors. This is what one expects when most labels are right: even a small error rate produces more false flags than true ones. The kind of flag matters. For runs labeled shotgun that seqsniff called amplicon, {{< var b3_wgs_amp_true >}} of {{< var b3_wgs_amp >}} flags were right. A flag is a reason to read the Methods, and one that covers most of a study's runs is a better reason than one on a single run.
+
+### Estimating the amplicon share of mixed libraries
+
+Real mixed libraries with known proportions are rare, so we made 800 mixtures from 20 shotgun backgrounds and five amplicon protocols. The estimated amplicon share was within 0.05 of the true share in 778 of them, and the median estimate was about 0.003 when no amplicon reads had been added (@fig-mixtures). The other 22 involve four backgrounds. In eight mixtures, made with three of those backgrounds, the estimate fell short, by as much as 0.19. The fourth background had an amplicon-like share of 0.09 before anything was added; it comes from the study that supplied our real mixed runs and may contain ITS reads itself. Each signal was needed. Without the shared-start signal, ITS amplicons with trimmed primers were invisible.
+
+![Estimated against true amplicon share in 800 simulated mixtures.](figures/mixtures.png){#fig-mixtures}
+
+### How many reads, and from where
+
+Reading 10,000, 30,000 or 100,000 reads in place of 3,000 changed one verdict among the first 628 benchmark runs. Taking the reads from the middle or the end of a run changed none among 90 runs from 29 studies. Later batches did contain exceptions, including runs that seem to combine several libraries, and the second sample behind the `conflicting` tier was added because of them.
+
+### Comparison with PARTIE
+
+We could not rerun PARTIE because the server that hosts its databases did not respond, so we used its published 2020 calls. They cover 231 benchmark runs that are amplicon, shotgun or metatranscriptome. On PARTIE's own two-way task, on the 67 of these from held-out studies, PARTIE was right for 63 and seqsniff for all 67. The comparison has limits. It covers four held-out studies, the two tools saw different reads, and the archive's label was also right for every one of these runs, so it says nothing about finding mislabeled data.
+
+### Speed
+
+From the NCBI copy of the archive, 64 concurrent requests sampled 716 runs per minute on one server. Taking the second sample for the `conflicting` check lowers that to about 240. On local files, seqsniff needs about 0.2 seconds of CPU time per run.
+
+### Survey
+
+**[PENDING E026: verdicts and flags by kind, in runs and in studies; confirmed fraction from a Methods check of sampled flagged and unflagged studies.]**
+
+## Discussion
+
+A few thousand reads were enough to classify most of the libraries we tested, at a cost low enough to check every run before using it. Amplicon data labeled as shotgun, the error that most often sent us back to the start, is also the one seqsniff finds most reliably.
+
+It is less reliable elsewhere, and the pattern is consistent. Samples with much more host than microbial material are the hard cases, whether host-rich RNA that looks like DNA or plasma cell-free DNA that looks like RNA or a mixture. seqsniff does not yet recognize libraries that are not metagenomes at all, such as isolate genomes or host sequencing, and an isolate genome will usually be called shotgun. Amplicons of markers outside its primer list are called amplicon without a named target.
+
+The benchmark has limits of its own. Studies without an open-access paper are missing from it. Labels rest on what the Methods say, which can differ from what was deposited, and we kept labels that the reads appear to contradict because removing them would have flattered the tool. There are only six real mixed runs, all from one study.
+
+We suggest using seqsniff as a first pass: accept verdicts that agree with the label, and read the paper when they do not. We would be glad to receive corrections to the benchmark, which is versioned with the code and carries the evidence for each label.
+
+## Availability of source code and requirements
+
+- Project name: seqsniff
+- Project home page: <https://github.com/seandavi/seqsniff>
+- Operating systems: Linux, macOS
+- Programming language: Rust, with Python bindings
+- Other requirements: `fastq-dump` (sra-tools) for reading from the NCBI or from `.sra` files
+- License: MIT
+
+## Data availability
+
+The benchmark, its evidence and the scripts and outputs of every experiment are in the project repository. **[PENDING: Zenodo DOI for the release; Hugging Face dataset for the survey verdicts.]** All sequencing data are public, under the accessions listed in `benchmark/labels.tsv`.
+
+## Funding
+
+This work was supported by the National Cancer Institute of the National Institutes of Health under award number R01CA230551.
+
+## Declarations
+
+**[PENDING: author list and contributions, competing interests, and a statement on the use of AI tools beyond the labeling described in Methods.]**
+
+## References
