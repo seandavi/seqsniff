@@ -1,0 +1,4 @@
+stat	point	lo95	hi95
+accuracy	0.962	0.922	0.99
+clear_error	0.028	0.004	0.066
+clear_coverage	0.978	0.96	0.992

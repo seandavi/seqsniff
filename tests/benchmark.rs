@@ -1,7 +1,7 @@
 //! The benchmark as an integration test (issue #13): the decision rule, applied to the
 //! committed benchmark features, must reproduce the committed verdicts exactly.
 //! The fixture is the latest scoring experiment's verdicts (E025: the current rule on all
-//! 1,831 runs, batch 3 included; E023 on 1,330 runs; E021 before it on the same runs; E018, E016
+//! 1,831 runs, batch 3 included, plus E027 for the 719 runs of batch 4; E023 on 1,330 runs; E021 before it on the same runs; E018, E016
 //! and E015 earlier rules on the first 968; E005 the original 628-run calibration). Update it deliberately when the
 //! rule, the thresholds or the benchmark change.
 
@@ -36,6 +36,7 @@ fn benchmark_verdicts_are_stable() {
     let expected: HashMap<String, String> =
         read_tsv("calibration/experiments/e025_batch3/verdicts.tsv")
             .into_iter()
+            .chain(read_tsv("calibration/experiments/e027_vertebrates/runs.tsv"))
             .map(|r| (r["run_accession"].clone(), r["verdict"].clone()))
             .collect();
     let t = Thresholds::default();
