@@ -36,7 +36,9 @@ fn benchmark_verdicts_are_stable() {
     let expected: HashMap<String, String> =
         read_tsv("calibration/experiments/e025_batch3/verdicts.tsv")
             .into_iter()
-            .chain(read_tsv("calibration/experiments/e027_vertebrates/runs.tsv"))
+            .chain(read_tsv(
+                "calibration/experiments/e027_vertebrates/runs.tsv",
+            ))
             .map(|r| (r["run_accession"].clone(), r["verdict"].clone()))
             .collect();
     let t = Thresholds::default();
