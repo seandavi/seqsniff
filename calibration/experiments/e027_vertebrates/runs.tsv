@@ -1,0 +1,720 @@
+run_accession	study_accession	host_group	organism	assay	verdict	reason	p_stable	mid_verdict	tier	platform	read_len_median	strategy	flag	mislabeled	amplicon_read_frac	rrna_ssu_frac	rrna_lsu_frac	srna_frac	rrna_plus_frac	ok
+ERR6050739	PRJEB38343	fish	fish gut metagenome	shotgun	shotgun	random read starts; 8.0% amplicon-like reads	1.0	mixed	conflicting	ILLUMINA	151	WGS	false	false	0.08	0.08	0.001	0.0	0.4	true
+ERR6050748	PRJEB38343	fish	fish gut metagenome	shotgun	shotgun	random read starts; 0.6% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.006	0.006	0.001	0.0	0.5	true
+ERR6050750	PRJEB38343	fish	fish gut metagenome	shotgun	shotgun	random read starts; 1.0% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.01	0.01	0.0	0.0	0.571	true
+ERR6050754	PRJEB38343	fish	fish gut metagenome	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.004	0.004	0.003	0.0	0.474	true
+ERR6050758	PRJEB38343	fish	fish gut metagenome	shotgun	shotgun	random read starts; 1.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.015	0.015	0.001	0.0	0.522	true
+ERR6050760	PRJEB38343	fish	fish gut metagenome	shotgun	shotgun	random read starts; 0.7% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.007	0.007	0.0	0.0	0.333	true
+ERR6050764	PRJEB38343	fish	fish gut metagenome	shotgun	shotgun	random read starts; 0.9% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.009	0.009	0.001	0.0	0.467	true
+ERR6050768	PRJEB38343	fish	fish gut metagenome	shotgun	shotgun	random read starts; 6.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.061	0.029	0.002	0.0	0.364	true
+ERR6050770	PRJEB38343	fish	fish gut metagenome	shotgun	shotgun	random read starts; 2.0% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.02	0.02	0.0	0.0	0.575	true
+ERR6050774	PRJEB38343	fish	fish gut metagenome	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.005	0.005	0.0	0.0	0.45	true
+ERR6050778	PRJEB38343	fish	fish gut metagenome	shotgun	mixed	random read starts, but 12% of reads look amplicon-derived	1.0	mixed	clear	ILLUMINA	151	WGS	true	false	0.12	0.043	0.001	0.0	0.486	false
+ERR6050783	PRJEB38343	fish	fish gut metagenome	shotgun	mixed	random read starts, but 10% of reads look amplicon-derived	0.654	mixed	near-threshold	ILLUMINA	151	WGS	true	false	0.102	0.079	0.001	0.0	0.176	false
+ERR4173140	PRJEB38457	rodent	human gut metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	0.994	0.993	0.0	0.0	-1.0	true
+ERR4173144	PRJEB38457	rodent	human gut metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.994	0.993	0.0	0.0	-1.0	true
+ERR4173148	PRJEB38457	rodent	human gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.997	0.996	0.0	0.0	-1.0	true
+ERR4173211	PRJEB38457	rodent	mouse gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	1.0	0.994	0.0	0.0	1.0	true
+ERR4173215	PRJEB38457	rodent	mouse gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.996	0.994	0.0	0.0	-1.0	true
+ERR4173219	PRJEB38457	rodent	mouse gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.997	0.996	0.0	0.0	1.0	true
+ERR4173240	PRJEB38457	rodent	mouse gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.995	0.995	0.0	0.0	-1.0	true
+ERR4173248	PRJEB38457	rodent	mouse gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	249	AMPLICON	false	false	0.996	0.985	0.0	0.0	1.0	true
+ERR4173311	PRJEB38457	rodent	mouse gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.999	0.998	0.0	0.0	-1.0	true
+ERR4173315	PRJEB38457	rodent	mouse gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	249	AMPLICON	false	false	0.996	0.996	0.0	0.0	-1.0	true
+ERR4173340	PRJEB38457	rodent	mouse gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.996	0.995	0.0	0.0	1.0	true
+ERR4173348	PRJEB38457	rodent	mouse gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	249	AMPLICON	false	false	0.997	0.997	0.0	0.0	-1.0	true
+ERR4191854	PRJEB38606	bird	gut metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.002	0.002	0.002	0.0007	0.5	true
+ERR4191858	PRJEB38606	bird	gut metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.002	0.002	0.001	0.0	0.368	true
+ERR4191860	PRJEB38606	bird	gut metagenome	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.001	0.001	0.001	0.0003	0.515	true
+ERR4191864	PRJEB38606	bird	gut metagenome	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.001	0.001	0.002	0.0	0.5	true
+ERR4191865	PRJEB38606	bird	gut metagenome	shotgun	shotgun	random read starts; 0.0% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.0	0.0	0.003	0.0	0.441	true
+ERR4191868	PRJEB38606	bird	gut metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.002	0.002	0.002	0.0	0.548	true
+ERR4191870	PRJEB38606	bird	gut metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.002	0.002	0.002	0.0003	0.619	true
+ERR4191871	PRJEB38606	bird	gut metagenome	shotgun	shotgun	random read starts; 0.0% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.0	0.0	0.002	0.0	0.487	true
+ERR4191874	PRJEB38606	bird	gut metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.003	0.003	0.001	0.0003	0.56	true
+ERR4191875	PRJEB38606	bird	gut metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.002	0.002	0.001	0.0	0.462	true
+ERR4191878	PRJEB38606	bird	gut metagenome	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.001	0.001	0.002	0.0	0.575	true
+ERR4191879	PRJEB38606	bird	gut metagenome	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.001	0.001	0.002	0.0	0.556	true
+ERR6798949	PRJEB47651	livestock	Bos taurus	amplicon	amplicon	82% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	0.817	0.211	0.0	0.0	1.0	true
+ERR6798950	PRJEB47651	livestock	Bos taurus	amplicon	amplicon	66% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	0.657	0.507	0.0	0.0	0.857	true
+ERR6798951	PRJEB47651	livestock	Bos taurus	amplicon	amplicon	70% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	0.703	0.278	0.0	0.0	0.8	true
+ERR6798954	PRJEB47651	livestock	Bos taurus	amplicon	amplicon	96% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	0.964	0.952	0.0	0.0	1.0	true
+ERR6798955	PRJEB47651	livestock	Bos taurus	amplicon	amplicon	87% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	0.87	0.283	0.0	0.0	1.0	true
+ERR6798958	PRJEB47651	livestock	Bos taurus	amplicon	amplicon	73% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	0.733	0.582	0.0	0.0	0.909	true
+ERR6798959	PRJEB47651	livestock	Bos taurus	amplicon	amplicon	96% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	0.964	0.954	0.0	0.0	1.0	true
+ERR6798960	PRJEB47651	livestock	Bos taurus	amplicon	amplicon	90% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	0.902	0.84	0.0	0.0	1.0	true
+ERR6798961	PRJEB47651	livestock	Bos taurus	amplicon	amplicon	95% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	0.947	0.924	0.0	0.0	1.0	true
+ERR6798964	PRJEB47651	livestock	Bos taurus	amplicon	amplicon	83% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	0.829	0.736	0.0	0.0	1.0	true
+ERR6798965	PRJEB47651	livestock	Bos taurus	amplicon	amplicon	94% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	0.944	0.921	0.0	0.0	1.0	true
+ERR6798967	PRJEB47651	livestock	Bos taurus	low-info	low-info	near-empty: 26 reads in the archive	1.0		clear	ILLUMINA	251	AMPLICON	false	false	0.769	0.538	0.0	0.0	-1.0	true
+ERR9465693	PRJEB52004	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 3.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.035	0.035	0.002	0.0	0.429	true
+ERR9465697	PRJEB52004	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 2.6% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.026	0.026	0.001	0.0	0.605	true
+ERR9465700	PRJEB52004	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 2.6% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.026	0.026	0.001	0.0	0.48	true
+ERR9465701	PRJEB52004	rodent	mouse gut metagenome	shotgun	mixed	random read starts, but 11% of reads look amplicon-derived	0.869	shotgun	conflicting	ILLUMINA	150	WGS	true	false	0.106	0.106	0.0	0.0	0.517	false
+ERR9465704	PRJEB52004	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 4.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.045	0.045	0.001	0.0003	0.643	true
+ERR9465705	PRJEB52004	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 8.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.082	0.082	0.001	0.0	0.543	true
+ERR9465709	PRJEB52004	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 5.7% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.057	0.057	0.001	0.0	0.514	true
+ERR9465711	PRJEB52004	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 2.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.023	0.023	0.001	0.0	0.435	true
+ERR9465715	PRJEB52004	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 2.6% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.026	0.026	0.001	0.0	0.641	true
+ERR9465719	PRJEB52004	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 2.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.021	0.021	0.001	0.0	0.743	true
+ERR9465721	PRJEB52004	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 1.8% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.018	0.018	0.002	0.0	0.543	true
+ERR9465725	PRJEB52004	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 1.6% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.016	0.016	0.001	0.0	0.576	true
+ERR11531835	PRJEB62878	bird	metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.002	0.002	0.005	0.0003	0.412	true
+ERR11532797	PRJEB62878	bird	metagenome	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.001	0.001	0.003	0.001	0.515	true
+ERR11532960	PRJEB62878	bird	metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.002	0.002	0.003	0.0003	0.448	true
+ERR11533953	PRJEB62878	bird	metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.003	0.003	0.002	0.0	0.568	true
+ERR11534054	PRJEB62878	bird	metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.003	0.003	0.002	0.0	0.467	true
+ERR11534711	PRJEB62878	bird	metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.003	0.003	0.001	0.0	0.483	true
+ERR11534754	PRJEB62878	bird	metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.003	0.003	0.003	0.0	0.486	true
+ERR11534911	PRJEB62878	bird	metagenome	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.001	0.001	0.002	0.0	0.462	true
+ERR11535077	PRJEB62878	bird	metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.003	0.003	0.004	0.0003	0.561	true
+ERR12015094	PRJEB62878	bird	metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.003	0.003	0.002	0.0	0.479	true
+ERR12020523	PRJEB62878	bird	metagenome	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.004	0.004	0.005	0.0007	0.5	true
+ERR12020527	PRJEB62878	bird	metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.002	0.002	0.005	0.0	0.674	true
+ERR12509377	PRJEB71944	rodent	Rattus norvegicus	amplicon	amplicon	95% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.95	0.945	0.0	0.0	-1.0	true
+ERR12509380	PRJEB71944	rodent	Rattus norvegicus	amplicon	amplicon	89% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.889	0.885	0.0	0.0	1.0	true
+ERR12509381	PRJEB71944	rodent	Rattus norvegicus	amplicon	amplicon	94% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.937	0.932	0.0	0.0	1.0	true
+ERR12509384	PRJEB71944	rodent	Rattus norvegicus	amplicon	amplicon	93% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.934	0.931	0.0	0.0	1.0	true
+ERR12509388	PRJEB71944	rodent	Rattus norvegicus	amplicon	amplicon	90% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.896	0.892	0.0	0.0	1.0	true
+ERR12509390	PRJEB71944	rodent	Rattus norvegicus	amplicon	amplicon	79% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.791	0.789	0.0	0.0	1.0	true
+ERR12509394	PRJEB71944	rodent	Rattus norvegicus	amplicon	amplicon	92% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.922	0.919	0.0	0.0	1.0	true
+ERR12509398	PRJEB71944	rodent	Rattus norvegicus	amplicon	amplicon	89% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.893	0.889	0.0	0.0	1.0	true
+ERR12509402	PRJEB71944	rodent	Rattus norvegicus	amplicon	amplicon	87% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.872	0.869	0.0	0.0	-1.0	true
+ERR12509406	PRJEB71944	rodent	Rattus norvegicus	amplicon	amplicon	93% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.927	0.924	0.0	0.0	-1.0	true
+ERR12509412	PRJEB71944	rodent	Rattus norvegicus	amplicon	amplicon	92% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.917	0.914	0.0	0.0	1.0	true
+ERR12509416	PRJEB71944	rodent	Rattus norvegicus	amplicon	amplicon	93% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.932	0.931	0.0	0.0	1.0	true
+SRR26348444	PRJNA1025322	bird	chicken gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	1.0	0.999	0.0	0.0	1.0	true
+SRR26348445	PRJNA1025322	bird	chicken gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	1.0	0.998	0.0	0.0	-1.0	true
+SRR26348448	PRJNA1025322	bird	chicken gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	1.0	1.0	0.0	0.0	-1.0	true
+SRR26348449	PRJNA1025322	bird	chicken gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	1.0	1.0	0.0	0.0	1.0	true
+SRR26348450	PRJNA1025322	bird	chicken gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	1.0	1.0	0.0	0.0	-1.0	true
+SRR26348451	PRJNA1025322	bird	chicken gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	1.0	0.999	0.0	0.0	-1.0	true
+SRR26348454	PRJNA1025322	bird	chicken gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	1.0	1.0	0.0	0.0	1.0	true
+SRR26348455	PRJNA1025322	bird	chicken gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	1.0	0.999	0.0	0.0	1.0	true
+SRR26348458	PRJNA1025322	bird	chicken gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	1.0	1.0	0.0	0.0	-1.0	true
+SRR26348459	PRJNA1025322	bird	chicken gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	1.0	0.999	0.0	0.0	-1.0	true
+SRR26348460	PRJNA1025322	bird	chicken gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	1.0	1.0	0.0	0.0	-1.0	true
+SRR26348464	PRJNA1025322	bird	chicken gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	1.0	1.0	0.0	0.0	1.0	true
+SRR26560330	PRJNA1030990	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 0.6% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.006	0.006	0.009	0.0	0.545	true
+SRR26560334	PRJNA1030990	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 4.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.044	0.007	0.006	0.0	0.472	true
+SRR26560338	PRJNA1030990	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.004	0.004	0.003	0.0	0.517	true
+SRR26560340	PRJNA1030990	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 0.8% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.008	0.008	0.009	0.0007	0.545	true
+SRR26560341	PRJNA1030990	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 2.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.025	0.008	0.004	0.0007	0.409	true
+SRR26560344	PRJNA1030990	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.004	0.004	0.008	0.0003	0.517	true
+SRR26560345	PRJNA1030990	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 2.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.022	0.004	0.004	0.0	0.577	true
+SRR26560349	PRJNA1030990	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.002	0.002	0.003	0.0	0.406	true
+SRR26560350	PRJNA1030990	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.001	0.001	0.003	0.0	0.474	true
+SRR26560351	PRJNA1030990	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 0.6% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.006	0.006	0.011	0.0	0.415	true
+SRR26560354	PRJNA1030990	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 2.9% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.029	0.004	0.004	0.0003	0.647	true
+SRR26560355	PRJNA1030990	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.005	0.005	0.004	0.0013	0.657	true
+SRR30922981	PRJNA1051380	fish	fish gut metagenome	metatranscriptome	metatranscriptome	16.4% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.137	0.136	0.164	0.0007	0.5	true
+SRR30922985	PRJNA1051380	fish	fish gut metagenome	metatranscriptome	metatranscriptome	21.4% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.162	0.162	0.214	0.0017	0.505	true
+SRR30922989	PRJNA1051380	fish	fish gut metagenome	metatranscriptome	metatranscriptome	40.8% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.288	0.177	0.408	0.0003	0.556	true
+SRR30922991	PRJNA1051380	fish	fish gut metagenome	metatranscriptome	metatranscriptome	15.7% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.176	0.176	0.157	0.001	0.519	true
+SRR30922995	PRJNA1051380	fish	fish gut metagenome	metatranscriptome	metatranscriptome	89.8% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.389	0.035	0.898	0.0	0.25	true
+SRR30922998	PRJNA1051380	fish	fish gut metagenome	metatranscriptome	metatranscriptome	34.0% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.189	0.122	0.34	0.0003	0.467	true
+SRR30922999	PRJNA1051380	fish	fish gut metagenome	metatranscriptome	metatranscriptome	15.7% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.229	0.229	0.157	0.0027	0.474	true
+SRR30923000	PRJNA1051380	fish	fish gut metagenome	metatranscriptome	metatranscriptome	61.8% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.295	0.128	0.618	0.0	0.432	true
+SRR30923004	PRJNA1051380	fish	fish gut metagenome	metatranscriptome	metatranscriptome	13.3% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.182	0.182	0.133	0.001	0.54	true
+SRR30923008	PRJNA1051380	fish	fish gut metagenome	metatranscriptome	metatranscriptome	24.9% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.195	0.194	0.249	0.0003	0.425	true
+SRR30923010	PRJNA1051380	fish	fish gut metagenome	metatranscriptome	metatranscriptome	61.2% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.303	0.137	0.612	0.0	0.505	true
+SRR30923011	PRJNA1051380	fish	fish gut metagenome	metatranscriptome	metatranscriptome	21.4% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.176	0.176	0.214	0.0003	0.519	true
+SRR27755806	PRJNA1070330	livestock	bovine gut metagenome	shotgun	shotgun	random read starts; 0.0% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.0	0.0	0.0	0.0007	0.459	true
+SRR27755807	PRJNA1070330	livestock	bovine gut metagenome	shotgun	shotgun	random read starts; 0.0% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.0	0.0	0.001	0.0007	0.654	true
+SRR27755812	PRJNA1070330	livestock	bovine gut metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	0.999	shotgun	clear	ILLUMINA	151	WGS	false	false	0.002	0.002	0.001	0.0	0.739	true
+SRR27755813	PRJNA1070330	livestock	bovine gut metagenome	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.001	0.001	0.0	0.0003	0.548	true
+SRR27755816	PRJNA1070330	livestock	bovine gut metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.002	0.002	0.002	0.0	0.407	true
+SRR27755817	PRJNA1070330	livestock	bovine gut metagenome	shotgun	shotgun	random read starts; 0.0% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.0	0.0	0.002	0.0	0.5	true
+SRR27755822	PRJNA1070330	livestock	bovine gut metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.002	0.002	0.002	0.0	0.6	true
+SRR27755823	PRJNA1070330	livestock	bovine gut metagenome	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.001	0.001	0.001	0.0	0.5	true
+SRR27755826	PRJNA1070330	livestock	bovine gut metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.002	0.002	0.003	0.0	0.478	true
+SRR27755827	PRJNA1070330	livestock	bovine gut metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.002	0.002	0.003	0.0	0.577	true
+SRR27755832	PRJNA1070330	livestock	bovine gut metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.002	0.002	0.003	0.0	0.519	true
+SRR27755833	PRJNA1070330	livestock	bovine gut metagenome	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.001	0.001	0.003	0.0	0.56	true
+SRR28327880	PRJNA1087128	bird	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	225	AMPLICON	false	false	0.999	0.999	0.0	0.0	-1.0	true
+SRR28327884	PRJNA1087128	bird	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	225	AMPLICON	false	false	1.0	0.999	0.0	0.0	-1.0	true
+SRR28327888	PRJNA1087128	bird	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	225	AMPLICON	false	false	0.999	0.999	0.0	0.0	-1.0	true
+SRR28327890	PRJNA1087128	bird	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	225	AMPLICON	false	false	0.999	0.999	0.0	0.0	-1.0	true
+SRR28327894	PRJNA1087128	bird	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	225	AMPLICON	false	false	0.999	0.998	0.0	0.0	1.0	true
+SRR28327898	PRJNA1087128	bird	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	225	AMPLICON	false	false	0.999	0.998	0.0	0.0	1.0	true
+SRR28327922	PRJNA1087128	bird	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	225	AMPLICON	false	false	0.999	0.999	0.0	0.0	-1.0	true
+SRR28327926	PRJNA1087128	bird	metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	225	AMPLICON	false	false	0.994	0.993	0.0	0.0	-1.0	true
+SRR28327932	PRJNA1087128	bird	metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	225	AMPLICON	false	false	0.999	0.997	0.0	0.0	-1.0	true
+SRR28327936	PRJNA1087128	bird	metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	225	AMPLICON	false	false	0.989	0.95	0.0	0.0	-1.0	true
+SRR28327963	PRJNA1087128	bird	metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	225	AMPLICON	false	false	0.998	0.998	0.0	0.0	-1.0	true
+SRR28327967	PRJNA1087128	bird	metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	225	AMPLICON	false	false	0.998	0.997	0.0	0.0	-1.0	true
+SRR28473476	PRJNA1088854	fish	fish metagenome	metatranscriptome	mixed	random read starts, but 13% of reads look amplicon-derived	0.867	metatranscriptome	conflicting	ILLUMINA	150	RNA-Seq	true	false	0.129	0.03	0.017	0.0	0.267	false
+SRR28473477	PRJNA1088854	fish	fish metagenome	metatranscriptome	mixed	random read starts, but 12% of reads look amplicon-derived	0.971	mixed	clear	ILLUMINA	150	RNA-Seq	true	false	0.115	0.027	0.015	0.0	0.45	false
+SRR28473480	PRJNA1088854	fish	fish metagenome	metatranscriptome	metatranscriptome	14.4% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.11	0.008	0.144	0.0	0.522	true
+SRR28473481	PRJNA1088854	fish	fish metagenome	metatranscriptome	metatranscriptome	16.6% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.084	0.011	0.166	0.0	0.417	true
+SRR28473484	PRJNA1088854	fish	fish metagenome	metatranscriptome	mixed	random read starts, but 17% of reads look amplicon-derived	0.999	mixed	clear	ILLUMINA	150	RNA-Seq	true	false	0.167	0.022	0.012	0.0	0.368	false
+SRR28473485	PRJNA1088854	fish	fish metagenome	metatranscriptome	metatranscriptome	15.4% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.102	0.013	0.154	0.0	0.667	true
+SRR28473488	PRJNA1088854	fish	fish metagenome	metatranscriptome	metatranscriptome	38.4% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.185	0.015	0.384	0.0	0.158	true
+SRR28473489	PRJNA1088854	fish	fish metagenome	metatranscriptome	metatranscriptome	30.0% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.189	0.014	0.3	0.0	0.238	true
+SRR28473490	PRJNA1088854	fish	fish metagenome	metatranscriptome	metatranscriptome	9.8% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.052	0.009	0.098	0.0	0.464	true
+SRR28473491	PRJNA1088854	fish	fish metagenome	metatranscriptome	metatranscriptome	9.6% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.061	0.013	0.096	0.0	0.455	true
+SRR28473494	PRJNA1088854	fish	fish metagenome	metatranscriptome	metatranscriptome	9.6% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.071	0.015	0.096	0.0	0.452	true
+SRR28473495	PRJNA1088854	fish	fish metagenome	metatranscriptome	metatranscriptome	11.7% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.075	0.017	0.117	0.0	0.286	true
+SRR28425193	PRJNA1091038	other	metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.003	0.003	0.003	0.0	0.5	true
+SRR28425194	PRJNA1091038	other	metagenome	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.001	0.001	0.002	0.0	0.615	true
+SRR28425196	PRJNA1091038	other	metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.003	0.003	0.002	0.0	0.478	true
+SRR28425197	PRJNA1091038	other	metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.003	0.003	0.001	0.0	0.559	true
+SRR28425198	PRJNA1091038	other	metagenome	shotgun	shotgun	random read starts; 1.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.013	0.003	0.002	0.0	0.517	true
+SRR28425199	PRJNA1091038	other	metagenome	shotgun	shotgun	random read starts; 0.0% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.0	0.0	0.003	0.0	0.654	true
+SRR28425200	PRJNA1091038	other	metagenome	shotgun	shotgun	random read starts; 2.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.025	0.003	0.001	0.0003	0.571	true
+SRR28425201	PRJNA1091038	other	metagenome	shotgun	shotgun	random read starts; 1.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.015	0.003	0.004	0.0003	0.477	true
+SRR28425202	PRJNA1091038	other	metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.002	0.002	0.006	0.0	0.457	true
+SRR28425204	PRJNA1091038	other	metagenome	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.001	0.001	0.003	0.0	0.436	true
+SRR28425205	PRJNA1091038	other	metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.002	0.002	0.004	0.0	0.619	true
+SRR28425206	PRJNA1091038	other	metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.002	0.002	0.004	0.0	0.471	true
+SRR29372412	PRJNA1096733	livestock	bovine gut metagenome	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.004	0.004	0.007	0.0003	0.375	true
+SRR29372413	PRJNA1096733	livestock	bovine gut metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.003	0.003	0.002	0.0	0.415	true
+SRR29372414	PRJNA1096733	livestock	bovine gut metagenome	shotgun	shotgun	random read starts; 0.7% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.007	0.007	0.006	0.0007	0.452	true
+SRR29372415	PRJNA1096733	livestock	bovine gut metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.003	0.003	0.002	0.0013	0.459	true
+SRR29372416	PRJNA1096733	livestock	bovine gut metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.002	0.002	0.004	0.0	0.486	true
+SRR29372417	PRJNA1096733	livestock	bovine gut metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.003	0.003	0.002	0.0	0.409	true
+SRR29372418	PRJNA1096733	livestock	bovine gut metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.002	0.002	0.004	0.0	0.258	true
+SRR29372419	PRJNA1096733	livestock	bovine gut metagenome	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.005	0.005	0.005	0.0	0.464	true
+SRR29372420	PRJNA1096733	livestock	bovine gut metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.003	0.003	0.003	0.0	0.575	true
+SRR29372421	PRJNA1096733	livestock	bovine gut metagenome	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.001	0.001	0.002	0.0	0.581	true
+SRR29372422	PRJNA1096733	livestock	bovine gut metagenome	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.004	0.004	0.004	0.0	0.474	true
+SRR29372423	PRJNA1096733	livestock	bovine gut metagenome	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.005	0.005	0.004	0.0007	0.548	true
+SRR29268458	PRJNA1118223	rodent	mouse gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	424	WXS	false	false	1.0	1.0	0.0	0.0	-1.0	true
+SRR29268459	PRJNA1118223	rodent	mouse gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	422	WXS	false	false	1.0	1.0	0.0	0.0	-1.0	true
+SRR29268460	PRJNA1118223	rodent	mouse gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	424	WXS	false	false	1.0	1.0	0.0	0.0	-1.0	true
+SRR29268461	PRJNA1118223	rodent	mouse gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	422	WXS	false	false	1.0	1.0	0.0	0.0	-1.0	true
+SRR29268464	PRJNA1118223	rodent	mouse gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	424	WXS	false	false	1.0	1.0	0.0	0.0	-1.0	true
+SRR29268465	PRJNA1118223	rodent	mouse gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	422	WXS	false	false	1.0	1.0	0.0	0.0	-1.0	true
+SRR29268468	PRJNA1118223	rodent	mouse gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	424	WXS	false	false	1.0	1.0	0.0	0.0	1.0	true
+SRR29268469	PRJNA1118223	rodent	mouse gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	424	WXS	false	false	1.0	1.0	0.0	0.0	-1.0	true
+SRR29268470	PRJNA1118223	rodent	mouse gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	423	WXS	false	false	1.0	1.0	0.0	0.0	-1.0	true
+SRR29268471	PRJNA1118223	rodent	mouse gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	426	WXS	false	false	1.0	1.0	0.0	0.0	-1.0	true
+SRR29268474	PRJNA1118223	rodent	mouse gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	423	WXS	false	false	1.0	1.0	0.0	0.0	-1.0	true
+SRR29268475	PRJNA1118223	rodent	mouse gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	422	WXS	false	false	1.0	1.0	0.0	0.0	-1.0	true
+SRR30218823	PRJNA1145556	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.003	0.003	0.003	0.0	0.4	true
+SRR30218826	PRJNA1145556	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 0.7% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.007	0.007	0.006	0.0	0.372	true
+SRR30218827	PRJNA1145556	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.004	0.004	0.005	0.0	0.5	true
+SRR30218832	PRJNA1145556	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.002	0.002	0.003	0.0	0.6	true
+SRR30218833	PRJNA1145556	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.005	0.005	0.005	0.0	0.517	true
+SRR30218836	PRJNA1145556	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.002	0.002	0.002	0.0003	0.55	true
+SRR30218837	PRJNA1145556	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.002	0.002	0.002	0.0	0.308	true
+SRR30218842	PRJNA1145556	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.002	0.002	0.003	0.0	0.581	true
+SRR30218843	PRJNA1145556	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.003	0.003	0.002	0.0007	0.409	true
+SRR30218846	PRJNA1145556	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.003	0.003	0.002	0.0003	0.37	true
+SRR30218847	PRJNA1145556	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.001	0.001	0.002	0.0	0.533	true
+SRR30218852	PRJNA1145556	rodent	mouse gut metagenome	shotgun	shotgun	random read starts; 0.6% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.006	0.006	0.004	0.0003	0.356	true
+SRR30718495	PRJNA1162705	fish	fish gut metagenome	amplicon	amplicon	93% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	0.934	0.661	0.0	0.0	1.0	true
+SRR30718499	PRJNA1162705	fish	fish gut metagenome	amplicon	amplicon	96% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	0.958	0.766	0.0	0.0	1.0	true
+SRR30718523	PRJNA1162705	fish	fish gut metagenome	amplicon	amplicon	89% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	0.888	0.665	0.0	0.0	1.0	true
+SRR30718527	PRJNA1162705	fish	fish gut metagenome	amplicon	amplicon	98% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	0.976	0.9	0.0	0.0	1.0	true
+SRR30718533	PRJNA1162705	fish	fish gut metagenome	amplicon	amplicon	92% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	0.919	0.616	0.0	0.0	1.0	true
+SRR30718572	PRJNA1162705	fish	fish gut metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	0.986	0.927	0.0	0.0	1.0	true
+SRR30718576	PRJNA1162705	fish	fish gut metagenome	amplicon	amplicon	96% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	0.956	0.766	0.0	0.0	0.976	true
+SRR30718591	PRJNA1162705	fish	fish gut metagenome	amplicon	amplicon	93% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	0.928	0.719	0.0	0.0	1.0	true
+SRR30718595	PRJNA1162705	fish	fish gut metagenome	amplicon	amplicon	95% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	0.947	0.75	0.0	0.0	1.0	true
+SRR30718599	PRJNA1162705	fish	fish gut metagenome	amplicon	amplicon	87% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	0.87	0.426	0.0	0.0	1.0	true
+SRR30718623	PRJNA1162705	fish	fish gut metagenome	amplicon	amplicon	98% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	0.979	0.886	0.0	0.0	1.0	true
+SRR30718627	PRJNA1162705	fish	fish gut metagenome	amplicon	amplicon	95% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	0.953	0.839	0.0	0.0	1.0	true
+SRR31485987	PRJNA1182763	other	feces metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	1493	WGA	true	true	0.999	0.998	0.0	0.0	1.0	true
+SRR31485992	PRJNA1182763	other	feces metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	1491	WGA	true	true	1.0	0.996	0.0	0.0	1.0	true
+SRR31485993	PRJNA1182763	other	feces metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	1492	WGA	true	true	0.999	0.999	0.0	0.0	1.0	true
+SRR31485994	PRJNA1182763	other	feces metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	1493	WGA	true	true	0.999	0.998	0.0	0.0	1.0	true
+SRR31485996	PRJNA1182763	other	feces metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	1492	WGA	true	true	0.999	0.999	0.0	0.0	1.0	true
+SRR31485997	PRJNA1182763	other	feces metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	1493	WGA	true	true	1.0	1.0	0.0	0.0	1.0	true
+SRR31486000	PRJNA1182763	other	feces metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	1492	WGA	true	true	1.0	0.998	0.0	0.0	1.0	true
+SRR31486001	PRJNA1182763	other	feces metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0		clear	ILLUMINA	1495	WGA	true	true	0.999	0.996	0.0	0.0	1.0	true
+SRR31486002	PRJNA1182763	other	feces metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	1490	WGA	true	true	1.0	0.999	0.0	0.0	0.998	true
+SRR31486004	PRJNA1182763	other	feces metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	1491	WGA	true	true	1.0	1.0	0.0	0.0	1.0	true
+SRR31486005	PRJNA1182763	other	feces metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	1492	WGA	true	true	1.0	0.999	0.0	0.0	1.0	true
+SRR31486006	PRJNA1182763	other	feces metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	1492	WGA	true	true	1.0	0.999	0.0	0.0	0.997	true
+SRR31913091	PRJNA1202519	fish	gut metagenome	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.004	0.004	0.003	0.0	0.75	true
+SRR31913094	PRJNA1202519	fish	gut metagenome	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.005	0.005	0.004	0.001	0.5	true
+SRR31913095	PRJNA1202519	fish	gut metagenome	shotgun	shotgun	random read starts; 0.8% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.008	0.008	0.002	0.0	0.55	true
+SRR31913098	PRJNA1202519	fish	gut metagenome	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.005	0.005	0.0	0.0	0.538	true
+SRR31913099	PRJNA1202519	fish	gut metagenome	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.004	0.004	0.007	0.0007	0.5	true
+SRR31913102	PRJNA1202519	fish	gut metagenome	shotgun	shotgun	random read starts; 1.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.015	0.004	0.001	0.0	0.581	true
+SRR31913106	PRJNA1202519	fish	gut metagenome	shotgun	shotgun	random read starts; 0.6% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.006	0.006	0.002	0.0	0.333	true
+SRR31913112	PRJNA1202519	fish	gut metagenome	shotgun	shotgun	random read starts; 0.7% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.007	0.007	0.001	0.0	0.391	true
+SRR31913113	PRJNA1202519	fish	gut metagenome	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.001	0.001	0.001	0.0	0.52	true
+SRR31913116	PRJNA1202519	fish	gut metagenome	shotgun	shotgun	random read starts; 2.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.022	0.004	0.001	0.0	0.375	true
+SRR31913117	PRJNA1202519	fish	gut metagenome	shotgun	shotgun	random read starts; 1.6% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.016	0.016	0.002	0.0	0.545	true
+SRR31913122	PRJNA1202519	fish	gut metagenome	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.005	0.005	0.003	0.0003	0.484	true
+SRR32088648	PRJNA1212293	fish	fish metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	220	WGS	true	true	0.991	0.0	0.0	0.0	1.0	true
+SRR32088649	PRJNA1212293	fish	fish metagenome	amplicon	amplicon	95% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	219	WGS	true	true	0.95	0.0	0.0	0.0	-1.0	true
+SRR32088650	PRJNA1212293	fish	fish metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	217	WGS	true	true	0.987	0.0	0.0	0.0	1.0	true
+SRR32088651	PRJNA1212293	fish	fish metagenome	amplicon	amplicon	98% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	215	WGS	true	true	0.978	0.0	0.0	0.0	1.0	true
+SRR32088655	PRJNA1212293	fish	fish metagenome	amplicon	amplicon	94% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	215	WGS	true	true	0.945	0.001	0.0	0.0	1.0	true
+SRR32088658	PRJNA1212293	fish	fish metagenome	amplicon	amplicon	96% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	217	WGS	true	true	0.961	0.013	0.0	0.0	1.0	true
+SRR32088659	PRJNA1212293	fish	fish metagenome	amplicon	amplicon	96% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	216	WGS	true	true	0.961	0.01	0.0	0.0	0.767	true
+SRR32088661	PRJNA1212293	fish	fish metagenome	amplicon	amplicon	94% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	216	WGS	true	true	0.94	0.009	0.0	0.0	0.833	true
+SRR32088665	PRJNA1212293	fish	fish metagenome	amplicon	amplicon	94% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	215	WGS	true	true	0.941	0.006	0.0	0.0	0.949	true
+SRR32088669	PRJNA1212293	fish	fish metagenome	amplicon	amplicon	95% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	213	WGS	true	true	0.949	0.0	0.0	0.0	0.5	true
+SRR32088671	PRJNA1212293	fish	fish metagenome	amplicon	amplicon	98% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	214	WGS	true	true	0.978	0.0	0.0	0.0	-1.0	true
+SRR32088675	PRJNA1212293	fish	fish metagenome	amplicon	amplicon	98% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	220	WGS	true	true	0.975	0.0	0.0	0.0	1.0	true
+SRR32489882	PRJNA1228348	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	1.0	1.0	0.0	0.0	-1.0	true
+SRR32489900	PRJNA1228348	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	1.0	1.0	0.0	0.0	-1.0	true
+SRR32489904	PRJNA1228348	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	1.0	1.0	0.0	0.0	-1.0	true
+SRR32489908	PRJNA1228348	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	1.0	1.0	0.0	0.0	-1.0	true
+SRR32489910	PRJNA1228348	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	1.0	1.0	0.0	0.0	-1.0	true
+SRR32489914	PRJNA1228348	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	1.0	1.0	0.0	0.0	-1.0	true
+SRR32489918	PRJNA1228348	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	1.0	1.0	0.0	0.0	-1.0	true
+SRR32489930	PRJNA1228348	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	1.0	1.0	0.0	0.0	-1.0	true
+SRR32489934	PRJNA1228348	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	1.0	1.0	0.0	0.0	-1.0	true
+SRR32489938	PRJNA1228348	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	1.0	1.0	0.0	0.0	-1.0	true
+SRR32489941	PRJNA1228348	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	1.0	1.0	0.0	0.0	-1.0	true
+SRR32489945	PRJNA1228348	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	1.0	1.0	0.0	0.0	-1.0	true
+SRR33509529	PRJNA1260568	other	skin metagenome	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	108	WGS	false	false	0.001	0.001	0.001	0.0	0.677	true
+SRR33509531	PRJNA1260568	other	skin metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	108	WGS	false	false	0.002	0.002	0.001	0.0	0.536	true
+SRR33509535	PRJNA1260568	other	skin metagenome	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	108	WGS	false	false	0.001	0.001	0.001	0.0	0.436	true
+SRR33509539	PRJNA1260568	other	skin metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	108	WGS	false	false	0.003	0.003	0.002	0.0003	0.63	true
+SRR33509560	PRJNA1260568	other	skin metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	108	WGS	false	false	0.002	0.002	0.002	0.0	0.355	true
+SRR33509564	PRJNA1260568	other	skin metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	0.873	shotgun	near-threshold	ILLUMINA	108	WGS	false	false	0.002	0.002	0.0	0.0	0.12	true
+SRR33509568	PRJNA1260568	other	skin metagenome	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	0.959	shotgun	clear	ILLUMINA	108	WGS	false	false	0.004	0.004	0.001	0.0	0.84	true
+SRR33509574	PRJNA1260568	other	skin metagenome	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	108	WGS	false	false	0.004	0.004	0.001	0.0	0.4	true
+SRR33509583	PRJNA1260568	other	skin metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	108	WGS	false	false	0.002	0.002	0.001	0.0	0.45	true
+SRR33509587	PRJNA1260568	other	skin metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	108	WGS	false	false	0.002	0.002	0.002	0.0	0.458	true
+SRR33509593	PRJNA1260568	other	skin metagenome	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	108	WGS	false	false	0.001	0.001	0.001	0.0	0.579	true
+SRR33509597	PRJNA1260568	other	skin metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	108	WGS	false	false	0.003	0.003	0.003	0.0	0.576	true
+SRR34538901	PRJNA1291440	rodent	rat gut metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	429	AMPLICON	false	false	0.988	0.988	0.0	0.0	-1.0	true
+SRR34538905	PRJNA1291440	rodent	rat gut metagenome	amplicon	amplicon	92% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	404	AMPLICON	false	false	0.916	0.916	0.0	0.0	-1.0	true
+SRR34538909	PRJNA1291440	rodent	rat gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	407	AMPLICON	false	false	1.0	1.0	0.0	0.0	1.0	true
+SRR34538911	PRJNA1291440	rodent	rat gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	424	AMPLICON	false	false	1.0	1.0	0.0	0.0	-1.0	true
+SRR34538915	PRJNA1291440	rodent	rat gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	425	AMPLICON	false	false	1.0	0.999	0.0	0.0	-1.0	true
+SRR34538919	PRJNA1291440	rodent	rat gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	429	AMPLICON	false	false	1.0	1.0	0.0	0.0	-1.0	true
+SRR34538940	PRJNA1291440	rodent	rat gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	414	AMPLICON	false	false	0.995	0.995	0.0	0.0	-1.0	true
+SRR34538944	PRJNA1291440	rodent	rat gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	407	AMPLICON	false	false	1.0	1.0	0.0	0.0	-1.0	true
+SRR34538948	PRJNA1291440	rodent	rat gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	424	AMPLICON	false	false	1.0	1.0	0.0	0.0	-1.0	true
+SRR34538950	PRJNA1291440	rodent	rat gut metagenome	amplicon	amplicon	66% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	429	AMPLICON	false	false	0.665	0.665	0.0	0.0	0.667	true
+SRR34538954	PRJNA1291440	rodent	rat gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	423	AMPLICON	false	false	1.0	1.0	0.0	0.0	-1.0	true
+SRR34538958	PRJNA1291440	rodent	rat gut metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	404	AMPLICON	false	false	0.986	0.986	0.0	0.0	-1.0	true
+SRR35051340	PRJNA1308598	livestock	""	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.004	0.004	0.003	0.0	0.407	true
+SRR35051344	PRJNA1308598	livestock	""	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.001	0.001	0.002	0.0	0.455	true
+SRR35051348	PRJNA1308598	livestock	""	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.004	0.004	0.003	0.0	0.485	true
+SRR35051350	PRJNA1308598	livestock	""	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	134	WGS	false	false	0.001	0.001	0.002	0.0	0.5	true
+SRR35051354	PRJNA1308598	livestock	""	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.003	0.003	0.002	0.0	0.361	true
+SRR35051358	PRJNA1308598	livestock	""	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	141	WGS	false	false	0.003	0.003	0.003	0.0003	0.419	true
+SRR35051401	PRJNA1308598	livestock	""	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.002	0.002	0.002	0.0	0.464	true
+SRR35051405	PRJNA1308598	livestock	""	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.001	0.001	0.003	0.0	0.417	true
+SRR35051409	PRJNA1308598	livestock	""	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	137	WGS	false	false	0.002	0.002	0.003	0.0	0.455	true
+SRR35051411	PRJNA1308598	livestock	""	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.002	0.002	0.004	0.0	0.536	true
+SRR35051415	PRJNA1308598	livestock	""	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	139	WGS	false	false	0.001	0.001	0.001	0.0	0.581	true
+SRR35051419	PRJNA1308598	livestock	""	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	141	WGS	false	false	0.003	0.003	0.002	0.0003	0.465	true
+SRR35428275	PRJNA1328827	other	feces metagenome	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.005	0.005	0.004	0.0003	0.542	true
+SRR35428279	PRJNA1328827	other	feces metagenome	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.005	0.005	0.007	0.0003	0.6	true
+SRR35428282	PRJNA1328827	other	feces metagenome	shotgun	shotgun	random read starts; 0.7% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.007	0.007	0.005	0.0003	0.41	true
+SRR35428286	PRJNA1328827	other	feces metagenome	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.005	0.005	0.006	0.0	0.5	true
+SRR35428292	PRJNA1328827	other	sediment metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.003	0.003	0.001	0.0	0.487	true
+SRR35428296	PRJNA1328827	other	soil metagenome	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.004	0.004	0.001	0.0	0.516	true
+SRR35428320	PRJNA1328827	other	feces metagenome	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.005	0.005	0.003	0.0	0.367	true
+SRR35428324	PRJNA1328827	other	feces metagenome	shotgun	shotgun	random read starts; 0.7% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.007	0.007	0.005	0.0013	0.429	true
+SRR35428328	PRJNA1328827	other	soil metagenome	shotgun	shotgun	random read starts; 0.7% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.007	0.007	0.001	0.0	0.464	true
+SRR35428330	PRJNA1328827	other	feces metagenome	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.005	0.005	0.005	0.0003	0.519	true
+SRR35428334	PRJNA1328827	other	sediment metagenome	shotgun	shotgun	random read starts; 0.8% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.008	0.008	0.003	0.0	0.457	true
+SRR35428338	PRJNA1328827	other	sediment metagenome	shotgun	shotgun	random read starts; 0.6% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.006	0.006	0.002	0.0	0.515	true
+SRR35711862	PRJNA1337436	fish	zebrafish metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	WGS	true	true	0.997	0.991	0.0	0.0	1.0	true
+SRR35711863	PRJNA1337436	fish	zebrafish metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	WGS	true	true	0.986	0.96	0.0	0.0	0.667	true
+SRR35711864	PRJNA1337436	fish	zebrafish metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	WGS	true	true	0.991	0.973	0.0	0.0	0.0	true
+SRR35711865	PRJNA1337436	fish	zebrafish metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	WGS	true	true	0.996	0.981	0.0	0.0	0.0	true
+SRR35711866	PRJNA1337436	fish	zebrafish metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	WGS	true	true	0.987	0.957	0.0	0.0	0.0	true
+SRR35711867	PRJNA1337436	fish	zebrafish metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	WGS	true	true	0.988	0.968	0.0	0.0	0.571	true
+SRR35711868	PRJNA1337436	fish	zebrafish metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	WGS	true	true	0.986	0.966	0.0	0.0	0.0	true
+SRR35711869	PRJNA1337436	fish	zebrafish metagenome	amplicon	amplicon	96% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	WGS	true	true	0.964	0.919	0.0	0.0	0.0	true
+SRR35711870	PRJNA1337436	fish	zebrafish metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	WGS	true	true	0.995	0.983	0.0	0.0	0.333	true
+SRR35711871	PRJNA1337436	fish	zebrafish metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	WGS	true	true	0.993	0.971	0.0	0.0	0.0	true
+SRR35711872	PRJNA1337436	fish	zebrafish metagenome	amplicon	amplicon	98% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	WGS	true	true	0.981	0.94	0.0	0.0	0.2	true
+SRR35711873	PRJNA1337436	fish	zebrafish metagenome	amplicon	amplicon	98% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	WGS	true	true	0.985	0.943	0.0	0.0	0.667	true
+SRR37389068	PRJNA1428137	other	""	metatranscriptome	metatranscriptome	3.9% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.037	0.014	0.039	0.0	0.516	true
+SRR37389070	PRJNA1428137	other	""	metatranscriptome	metatranscriptome	3.9% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.058	0.012	0.039	0.0	0.333	true
+SRR37389074	PRJNA1428137	other	""	metatranscriptome	metatranscriptome	3.3% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.052	0.016	0.033	0.0	0.556	true
+SRR37389078	PRJNA1428137	other	""	metatranscriptome	metatranscriptome	2.7% LSU rRNA reads	0.997	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.033	0.013	0.027	0.0137	0.484	true
+SRR37389083	PRJNA1428137	other	""	metatranscriptome	metatranscriptome	6.2% small-RNA reads (tmRNA, 6S, RNase P, SRP): an RNA library	0.998	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.008	0.008	0.013	0.0621	0.6	true
+SRR37389087	PRJNA1428137	other	""	metatranscriptome	metatranscriptome	2.5% LSU rRNA reads	0.976	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.1	0.021	0.025	0.0003	0.476	true
+SRR37389093	PRJNA1428137	other	""	metatranscriptome	metatranscriptome	3.0% small-RNA reads (tmRNA, 6S, RNase P, SRP): an RNA library	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.005	0.005	0.01	0.03	0.526	true
+SRR37389097	PRJNA1428137	other	""	metatranscriptome	metatranscriptome	6.0% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.039	0.008	0.06	0.003	0.4	true
+SRR37389101	PRJNA1428137	other	""	metatranscriptome	metatranscriptome	2.6% LSU rRNA reads	0.99	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.07	0.028	0.026	0.0003	0.333	true
+SRR37389105	PRJNA1428137	other	""	metatranscriptome	metatranscriptome	5.6% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.068	0.011	0.056	0.0	0.562	true
+SRR37389109	PRJNA1428137	other	""	metatranscriptome	metatranscriptome	3.5% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.041	0.007	0.035	0.0364	0.586	true
+SRR37389111	PRJNA1428137	other	""	metatranscriptome	shotgun	random read starts; 5.3% amplicon-like reads	0.759	metatranscriptome	conflicting	ILLUMINA	150	RNA-Seq	true	false	0.053	0.006	0.018	0.0017	0.722	false
+SRR38493402	PRJNA1464059	rodent	""	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.003	0.003	0.005	0.0	0.444	true
+SRR38493403	PRJNA1464059	rodent	""	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.003	0.003	0.002	0.0	0.615	true
+SRR38493405	PRJNA1464059	rodent	""	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.004	0.004	0.004	0.0017	0.378	true
+SRR38493406	PRJNA1464059	rodent	""	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.003	0.003	0.003	0.0	0.407	true
+SRR38493407	PRJNA1464059	rodent	""	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.003	0.003	0.002	0.0	0.414	true
+SRR38493409	PRJNA1464059	rodent	""	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.002	0.002	0.004	0.0	0.444	true
+SRR38493412	PRJNA1464059	rodent	""	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.002	0.002	0.003	0.0	0.559	true
+SRR38493413	PRJNA1464059	rodent	""	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.002	0.002	0.005	0.0003	0.556	true
+SRR38493415	PRJNA1464059	rodent	""	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.002	0.002	0.004	0.0	0.436	true
+SRR38493416	PRJNA1464059	rodent	""	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.002	0.002	0.002	0.0003	0.37	true
+SRR38493417	PRJNA1464059	rodent	""	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.001	0.001	0.003	0.0	0.52	true
+SRR38493419	PRJNA1464059	rodent	""	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.003	0.003	0.003	0.0003	0.5	true
+SRR38673651	PRJNA1467345	rodent	gut metagenome	shotgun	shotgun	random read starts; 2.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.025	0.006	0.002	0.0003	0.562	true
+SRR38673652	PRJNA1467345	rodent	gut metagenome	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.004	0.004	0.003	0.0	0.574	true
+SRR38673653	PRJNA1467345	rodent	gut metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.002	0.002	0.003	0.0	0.52	true
+SRR38673654	PRJNA1467345	rodent	gut metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.003	0.003	0.003	0.0	0.491	true
+SRR38673655	PRJNA1467345	rodent	gut metagenome	shotgun	shotgun	random read starts; 1.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.015	0.002	0.002	0.0003	0.528	true
+SRR38673656	PRJNA1467345	rodent	gut metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.002	0.002	0.002	0.0	0.419	true
+SRR38673657	PRJNA1467345	rodent	gut metagenome	shotgun	shotgun	random read starts; 1.6% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.016	0.007	0.003	0.0	0.381	true
+SRR38673658	PRJNA1467345	rodent	gut metagenome	shotgun	shotgun	random read starts; 2.9% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.029	0.007	0.002	0.0	0.545	true
+SRR38673659	PRJNA1467345	rodent	gut metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.003	0.003	0.004	0.0	0.533	true
+SRR38673660	PRJNA1467345	rodent	gut metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.003	0.003	0.001	0.0	0.364	true
+SRR38673661	PRJNA1467345	rodent	gut metagenome	shotgun	shotgun	random read starts; 1.9% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.019	0.003	0.001	0.0	0.5	true
+SRR38673662	PRJNA1467345	rodent	gut metagenome	shotgun	shotgun	random read starts; 2.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.022	0.006	0.002	0.0	0.565	true
+SRR39246963	PRJNA1480428	other	""	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.003	0.003	0.002	0.0	0.4	true
+SRR39246964	PRJNA1480428	other	""	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.002	0.002	0.002	0.0	0.366	true
+SRR39246965	PRJNA1480428	other	""	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.005	0.005	0.004	0.0	0.63	true
+SRR39246967	PRJNA1480428	other	""	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	0.979	shotgun	clear	ILLUMINA	151	WGS	false	false	0.004	0.004	0.004	0.0	0.81	true
+SRR39246968	PRJNA1480428	other	""	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.003	0.003	0.002	0.0	0.55	true
+SRR39246969	PRJNA1480428	other	""	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.002	0.002	0.001	0.0	0.565	true
+SRR39246970	PRJNA1480428	other	""	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.004	0.004	0.003	0.0	0.423	true
+SRR39246971	PRJNA1480428	other	""	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.002	0.002	0.003	0.0007	0.5	true
+SRR39246973	PRJNA1480428	other	""	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.004	0.004	0.002	0.0	0.452	true
+SRR39246974	PRJNA1480428	other	""	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	0.999	shotgun	clear	ILLUMINA	151	WGS	false	false	0.004	0.004	0.005	0.0	0.7	true
+SRR39246975	PRJNA1480428	other	""	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.003	0.003	0.002	0.0	0.488	true
+SRR39246978	PRJNA1480428	other	""	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.002	0.002	0.002	0.0003	0.5	true
+SRR39459398	PRJNA1489321	bird	gut metagenome	shotgun	shotgun	random read starts; 1.4% amplicon-like reads	0.974	shotgun	clear	ILLUMINA	150	WGS	false	false	0.014	0.014	0.015	0.0	0.457	true
+SRR39459399	PRJNA1489321	bird	gut metagenome	shotgun	shotgun	random read starts; 0.8% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.008	0.008	0.004	0.0007	0.483	true
+SRR39459401	PRJNA1489321	bird	gut metagenome	shotgun	shotgun	random read starts; 7.0% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.07	0.07	0.002	0.0	0.516	true
+SRR39459402	PRJNA1489321	bird	gut metagenome	shotgun	shotgun	random read starts; 1.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.012	0.012	0.002	0.0	0.535	true
+SRR39459403	PRJNA1489321	bird	gut metagenome	shotgun	shotgun	random read starts; 0.7% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.007	0.007	0.004	0.0	0.647	true
+SRR39459406	PRJNA1489321	bird	gut metagenome	shotgun	shotgun	random read starts; 0.9% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.009	0.009	0.006	0.0007	0.333	true
+SRR39459407	PRJNA1489321	bird	gut metagenome	shotgun	shotgun	random read starts; 0.9% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.009	0.009	0.006	0.0	0.588	true
+SRR39459409	PRJNA1489321	bird	gut metagenome	shotgun	shotgun	random read starts; 0.6% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.006	0.006	0.006	0.0	0.469	true
+SRR39459412	PRJNA1489321	bird	gut metagenome	shotgun	shotgun	random read starts; 1.3% amplicon-like reads	0.998	shotgun	clear	ILLUMINA	150	WGS	false	false	0.013	0.013	0.013	0.0	0.56	true
+SRR39459413	PRJNA1489321	bird	gut metagenome	shotgun	shotgun	random read starts; 1.5% amplicon-like reads	0.866	shotgun	near-threshold	ILLUMINA	150	WGS	false	false	0.015	0.015	0.017	0.0	0.528	true
+SRR39459416	PRJNA1489321	bird	gut metagenome	shotgun	shotgun	random read starts; 1.8% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.018	0.018	0.003	0.0	0.393	true
+SRR39459417	PRJNA1489321	bird	gut metagenome	shotgun	metatranscriptome	2.1% LSU rRNA reads	0.684	shotgun	conflicting	ILLUMINA	150	WGS	true	false	0.015	0.015	0.021	0.001	0.543	false
+SRR2177375	PRJNA291670	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	300	AMPLICON	false	false	1.0	0.996	0.0	0.0	1.0	true
+SRR2177376	PRJNA291670	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	300	AMPLICON	false	false	1.0	0.996	0.0	0.0	1.0	true
+SRR2177378	PRJNA291670	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	300	AMPLICON	false	false	1.0	0.996	0.0	0.0	1.0	true
+SRR2177379	PRJNA291670	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	300	AMPLICON	false	false	0.999	0.996	0.0	0.0	1.0	true
+SRR2177380	PRJNA291670	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	300	AMPLICON	false	false	0.999	0.998	0.0	0.0	1.0	true
+SRR2177381	PRJNA291670	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	300	AMPLICON	false	false	0.999	0.997	0.0	0.0	0.889	true
+SRR2177383	PRJNA291670	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	300	AMPLICON	false	false	0.999	0.996	0.0	0.0	0.5	true
+SRR2177386	PRJNA291670	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	300	AMPLICON	false	false	0.999	0.994	0.0	0.0	1.0	true
+SRR2177391	PRJNA291670	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	300	AMPLICON	false	false	0.999	0.995	0.0	0.0	1.0	true
+SRR2177396	PRJNA291670	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	300	AMPLICON	false	false	1.0	0.997	0.0	0.0	1.0	true
+SRR2177400	PRJNA291670	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	300	AMPLICON	false	false	0.999	0.996	0.0	0.0	1.0	true
+SRR3135293	PRJNA310100	bird	viral metagenome	metatranscriptome	metatranscriptome	38.6% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	101	RNA-Seq	false	false	0.352	0.352	0.386	0.0	0.337	true
+SRR3135297	PRJNA310100	bird	viral metagenome	metatranscriptome	metatranscriptome	37.9% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	101	RNA-Seq	false	false	0.361	0.361	0.379	0.0	0.529	true
+SRR3135301	PRJNA310100	bird	viral metagenome	metatranscriptome	metatranscriptome	30.2% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	101	RNA-Seq	false	false	0.376	0.327	0.302	0.0	0.347	true
+SRR3135305	PRJNA310100	bird	viral metagenome	metatranscriptome	metatranscriptome	38.9% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	101	RNA-Seq	false	false	0.336	0.336	0.389	0.0	0.349	true
+SRR3135309	PRJNA310100	bird	viral metagenome	metatranscriptome	metatranscriptome	30.0% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	101	RNA-Seq	false	false	0.285	0.282	0.3	0.0	0.411	true
+SRR3135319	PRJNA310100	bird	viral metagenome	metatranscriptome	metatranscriptome	41.0% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	101	RNA-Seq	false	false	0.41	0.41	0.41	0.0	0.442	true
+SRR3135321	PRJNA310100	bird	viral metagenome	metatranscriptome	metatranscriptome	40.2% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	101	RNA-Seq	false	false	0.38	0.38	0.402	0.0	0.357	true
+SRR3135325	PRJNA310100	bird	viral metagenome	metatranscriptome	metatranscriptome	46.8% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	101	RNA-Seq	false	false	0.291	0.242	0.468	0.0	0.494	true
+SRR3135329	PRJNA310100	bird	viral metagenome	metatranscriptome	metatranscriptome	22.2% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	101	RNA-Seq	false	false	0.142	0.142	0.222	0.0	0.388	true
+SRR3135331	PRJNA310100	bird	viral metagenome	metatranscriptome	metatranscriptome	29.2% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	101	RNA-Seq	false	false	0.278	0.278	0.292	0.0	0.356	true
+SRR3135335	PRJNA310100	bird	viral metagenome	metatranscriptome	metatranscriptome	42.0% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	101	RNA-Seq	false	false	0.404	0.367	0.42	0.0	0.377	true
+SRR3135339	PRJNA310100	bird	viral metagenome	metatranscriptome	metatranscriptome	47.3% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	101	RNA-Seq	false	false	0.314	0.273	0.473	0.0	0.523	true
+SRR5763251	PRJNA375981	bird	chicken gut metagenome	amplicon	amplicon	98% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	547	AMPLICON	false	false	0.977	0.97	0.0	0.0	-1.0	true
+SRR5763255	PRJNA375981	bird	chicken gut metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	545	AMPLICON	false	false	0.991	0.99	0.0	0.0	-1.0	true
+SRR5763259	PRJNA375981	bird	chicken gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	566	AMPLICON	false	false	0.996	0.995	0.0	0.0	1.0	true
+SRR5763300	PRJNA375981	bird	chicken gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	566	AMPLICON	false	false	1.0	0.999	0.0	0.0	1.0	true
+SRR5763304	PRJNA375981	bird	chicken gut metagenome	amplicon	amplicon	98% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	569	AMPLICON	false	false	0.979	0.967	0.0	0.0	1.0	true
+SRR5763308	PRJNA375981	bird	chicken gut metagenome	amplicon	amplicon	95% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	566	AMPLICON	false	false	0.948	0.898	0.0	0.0	1.0	true
+SRR5763351	PRJNA375981	bird	chicken gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	570	AMPLICON	false	false	1.0	1.0	0.0	0.0	-1.0	true
+SRR5763355	PRJNA375981	bird	chicken gut metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	570	AMPLICON	false	false	0.992	0.989	0.0	0.0	1.0	true
+SRR5763359	PRJNA375981	bird	chicken gut metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	566	AMPLICON	false	false	0.992	0.987	0.0	0.0	1.0	true
+SRR5763400	PRJNA375981	bird	chicken gut metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	545	AMPLICON	false	false	0.994	0.993	0.0	0.0	1.0	true
+SRR5763404	PRJNA375981	bird	chicken gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	569	AMPLICON	false	false	0.996	0.996	0.0	0.0	1.0	true
+SRR5763408	PRJNA375981	bird	chicken gut metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	546	AMPLICON	false	false	0.992	0.988	0.0	0.0	0.0	true
+SRR5912569	PRJNA396214	other	upper respiratory tract metagenome	metatranscriptome	metatranscriptome	33.7% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	125	OTHER	false	false	0.094	0.094	0.337	0.0	0.464	true
+SRR5912571	PRJNA396214	other	upper respiratory tract metagenome	metatranscriptome	metatranscriptome	54.7% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	125	OTHER	false	false	0.123	0.123	0.547	0.0	0.465	true
+SRR5912575	PRJNA396214	other	upper respiratory tract metagenome	metatranscriptome	shotgun	random read starts; 0.8% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	125	OTHER	false	false	0.008	0.008	0.008	0.0	0.433	false
+SRR5912579	PRJNA396214	other	upper respiratory tract metagenome	metatranscriptome	metatranscriptome	42.8% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	125	OTHER	false	false	0.157	0.155	0.428	0.0	0.494	true
+SRR5912592	PRJNA396214	other	upper respiratory tract metagenome	metatranscriptome	metatranscriptome	34.7% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	125	OTHER	false	false	0.123	0.122	0.347	0.0	0.537	true
+SRR5912596	PRJNA396214	other	upper respiratory tract metagenome	metatranscriptome	metatranscriptome	61.2% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	125	OTHER	false	false	0.143	0.142	0.612	0.0	0.517	true
+SRR5912620	PRJNA396214	other	upper respiratory tract metagenome	metatranscriptome	metatranscriptome	6.0% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	125	OTHER	false	false	0.036	0.036	0.06	0.0	0.492	true
+SRR5912624	PRJNA396214	other	upper respiratory tract metagenome	metatranscriptome	metatranscriptome	61.4% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	125	OTHER	false	false	0.12	0.119	0.614	0.0	0.45	true
+SRR5912628	PRJNA396214	other	upper respiratory tract metagenome	metatranscriptome	metatranscriptome	27.1% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	125	OTHER	false	false	0.189	0.188	0.271	0.0	0.5	true
+SRR5912634	PRJNA396214	other	upper respiratory tract metagenome	metatranscriptome	metatranscriptome	45.6% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	125	OTHER	false	false	0.111	0.11	0.456	0.0	0.552	true
+SRR5912671	PRJNA396214	other	upper respiratory tract metagenome	metatranscriptome	metatranscriptome	87.3% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	300	OTHER	false	false	0.103	0.103	0.873	0.0	0.555	true
+SRR5912675	PRJNA396214	other	upper respiratory tract metagenome	metatranscriptome	metatranscriptome	5.9% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	188	OTHER	false	false	0.034	0.034	0.059	0.0	0.404	true
+SRR6915403	PRJNA447997	bird	Gallus gallus	low-info	low-info	near-empty: 117 reads in the archive	1.0		clear	ILLUMINA	362	AMPLICON	false	false	0.12	0.12	0.0	0.0	-1.0	true
+SRR6915407	PRJNA447997	bird	Gallus gallus	low-info	low-info	near-empty: 197 reads in the archive	1.0		clear	ILLUMINA	355	AMPLICON	false	false	0.132	0.132	0.0	0.0	-1.0	true
+SRR6915452	PRJNA447997	bird	Gallus gallus	low-info	low-info	near-empty: 38 reads in the archive	1.0		clear	ILLUMINA	343	AMPLICON	false	false	0.289	0.289	0.0	0.0	-1.0	true
+SRR6915456	PRJNA447997	bird	Gallus gallus	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	253	AMPLICON	false	false	0.99	0.988	0.0	0.0	1.0	true
+SRR6915503	PRJNA447997	bird	Gallus gallus	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	253	AMPLICON	false	false	0.995	0.992	0.0	0.0	1.0	true
+SRR6915507	PRJNA447997	bird	Gallus gallus	amplicon	amplicon	98% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	253	AMPLICON	false	false	0.982	0.881	0.0	0.0	1.0	true
+SRR6915513	PRJNA447997	bird	Gallus gallus	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	253	AMPLICON	false	false	0.987	0.983	0.0	0.0	1.0	true
+SRR6915552	PRJNA447997	bird	Gallus gallus	amplicon	amplicon	96% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	253	AMPLICON	false	false	0.96	0.953	0.0	0.0	1.0	true
+SRR6915556	PRJNA447997	bird	Gallus gallus	low-info	low-info	near-empty: 55 reads in the archive	1.0		clear	ILLUMINA	356	AMPLICON	false	false	0.182	0.182	0.0	0.0	-1.0	true
+SRR6915603	PRJNA447997	bird	Gallus gallus	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	253	AMPLICON	false	false	0.986	0.98	0.0	0.0	1.0	true
+SRR6915607	PRJNA447997	bird	Gallus gallus	amplicon	amplicon	98% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	253	AMPLICON	false	false	0.984	0.979	0.0	0.0	1.0	true
+SRR6915613	PRJNA447997	bird	Gallus gallus	amplicon	amplicon	98% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	253	AMPLICON	false	false	0.985	0.983	0.0	0.0	1.0	true
+SRR8881013	PRJNA529353	livestock	milk metagenome	shotgun	shotgun	random read starts; 3.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.034	0.0	0.0	0.0	0.614	true
+SRR8881017	PRJNA529353	livestock	milk metagenome	shotgun	shotgun	random read starts; 3.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.033	0.0	0.0	0.0	0.523	true
+SRR8881022	PRJNA529353	livestock	milk metagenome	shotgun	shotgun	random read starts; 3.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.035	0.0	0.0	0.0	0.441	true
+SRR8881023	PRJNA529353	livestock	milk metagenome	shotgun	shotgun	random read starts; 3.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.033	0.003	0.0	0.0	0.581	true
+SRR8881027	PRJNA529353	livestock	milk metagenome	shotgun	shotgun	random read starts; 6.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.062	0.0	0.0	0.0	0.481	true
+SRR8881032	PRJNA529353	livestock	milk metagenome	shotgun	shotgun	random read starts; 5.7% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.057	0.001	0.0	0.0	0.571	true
+SRR8881033	PRJNA529353	livestock	milk metagenome	shotgun	shotgun	random read starts; 7.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.073	0.001	0.0	0.0	0.552	true
+SRR8881036	PRJNA529353	livestock	milk metagenome	shotgun	shotgun	random read starts; 2.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.024	0.001	0.0	0.0	0.667	true
+SRR8881037	PRJNA529353	livestock	milk metagenome	shotgun	shotgun	random read starts; 2.9% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.029	0.002	0.0	0.0	0.542	true
+SRR8881042	PRJNA529353	livestock	milk metagenome	shotgun	shotgun	random read starts; 3.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.034	0.001	0.0	0.0	0.5	true
+SRR8881046	PRJNA529353	livestock	milk metagenome	shotgun	shotgun	random read starts; 4.8% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.048	0.002	0.0	0.0	0.647	true
+SRR8881052	PRJNA529353	livestock	milk metagenome	shotgun	shotgun	random read starts; 3.7% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.037	0.002	0.0	0.0	0.55	true
+SRR10482978	PRJNA590002	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	227	AMPLICON	false	false	0.997	0.992	0.0	0.0	1.0	true
+SRR10482979	PRJNA590002	other	gut metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	227	AMPLICON	false	false	0.993	0.99	0.0	0.0	1.0	true
+SRR10482981	PRJNA590002	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	227	AMPLICON	false	false	0.996	0.995	0.0	0.0	1.0	true
+SRR10482982	PRJNA590002	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	227	AMPLICON	false	false	0.998	0.997	0.0	0.0	1.0	true
+SRR10482983	PRJNA590002	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	227	AMPLICON	false	false	0.997	0.994	0.0	0.0	1.0	true
+SRR10482985	PRJNA590002	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	227	AMPLICON	false	false	0.995	0.994	0.0	0.0	1.0	true
+SRR10482986	PRJNA590002	other	gut metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	227	AMPLICON	false	false	0.994	0.991	0.0	0.0	1.0	true
+SRR10482987	PRJNA590002	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	227	AMPLICON	false	false	0.997	0.993	0.0	0.0	-1.0	true
+SRR10482989	PRJNA590002	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	227	AMPLICON	false	false	0.995	0.993	0.0	0.0	-1.0	true
+SRR10482991	PRJNA590002	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	227	AMPLICON	false	false	0.996	0.993	0.0	0.0	1.0	true
+SRR10482992	PRJNA590002	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	227	AMPLICON	false	false	0.997	0.995	0.0	0.0	-1.0	true
+SRR10482993	PRJNA590002	other	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	227	AMPLICON	false	false	0.998	0.995	0.0	0.0	1.0	true
+SRR10768892	PRJNA597701	fish	fish gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	1.0	0.997	0.0	0.0	1.0	true
+SRR10768893	PRJNA597701	fish	fish gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	1.0	0.995	0.0	0.0	1.0	true
+SRR10768896	PRJNA597701	fish	fish gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	1.0	0.994	0.0	0.0	1.0	true
+SRR10768897	PRJNA597701	fish	fish gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	1.0	0.995	0.0	0.0	1.0	true
+SRR10768900	PRJNA597701	fish	fish gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	1.0	0.997	0.0	0.0	1.0	true
+SRR10768901	PRJNA597701	fish	fish gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	1.0	0.992	0.0	0.0	1.0	true
+SRR10768904	PRJNA597701	fish	fish gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	0.999	0.993	0.0	0.0	1.0	true
+SRR10768905	PRJNA597701	fish	fish gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	0.996	0.972	0.0	0.0	1.0	true
+SRR10768908	PRJNA597701	fish	fish gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	1.0	0.995	0.0	0.0	0.833	true
+SRR10768909	PRJNA597701	fish	fish gut metagenome	amplicon	amplicon	97% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	0.973	0.834	0.0	0.0	1.0	true
+SRR10768910	PRJNA597701	fish	fish gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	1.0	0.998	0.0	0.0	1.0	true
+SRR10768911	PRJNA597701	fish	fish gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	0.999	0.996	0.0	0.0	1.0	true
+SRR11610450	PRJNA628126	rodent	manure metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	WGA	true	true	0.997	0.994	0.0	0.0	1.0	true
+SRR11610451	PRJNA628126	rodent	manure metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	WGA	true	true	0.998	0.992	0.0	0.0	1.0	true
+SRR11610454	PRJNA628126	rodent	manure metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	WGA	true	true	0.999	0.996	0.0	0.0	1.0	true
+SRR11610458	PRJNA628126	rodent	manure metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	WGA	true	true	1.0	0.997	0.0	0.0	1.0	true
+SRR11610460	PRJNA628126	rodent	manure metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	WGA	true	true	1.0	0.997	0.0	0.0	-1.0	true
+SRR11610464	PRJNA628126	rodent	manure metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	WGA	true	true	0.999	0.998	0.0	0.0	-1.0	true
+SRR11610468	PRJNA628126	rodent	manure metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	WGA	true	true	0.998	0.993	0.0	0.0	1.0	true
+SRR11610470	PRJNA628126	rodent	manure metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	WGA	true	true	0.999	0.997	0.0	0.0	1.0	true
+SRR11610474	PRJNA628126	rodent	manure metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	WGA	true	true	1.0	0.996	0.0	0.0	1.0	true
+SRR11610478	PRJNA628126	rodent	manure metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	WGA	true	true	1.0	0.995	0.0	0.0	1.0	true
+SRR11610483	PRJNA628126	rodent	manure metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	WGA	true	true	1.0	0.997	0.0	0.0	1.0	true
+SRR11610487	PRJNA628126	rodent	manure metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	WGA	true	true	0.998	0.994	0.0	0.0	1.0	true
+SRR12203177	PRJNA645191	livestock	pig gut metagenome	shotgun	shotgun	random read starts; 2.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	147	WGS	false	false	0.021	0.007	0.0	0.0	0.417	true
+SRR12203180	PRJNA645191	livestock	pig gut metagenome	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	149	WGS	false	false	0.005	0.005	0.005	0.0	0.488	true
+SRR12203184	PRJNA645191	livestock	pig gut metagenome	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	149	WGS	false	false	0.004	0.004	0.004	0.0	0.571	true
+SRR12203188	PRJNA645191	livestock	pig gut metagenome	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	148	WGS	false	false	0.004	0.004	0.003	0.0	0.452	true
+SRR12203190	PRJNA645191	livestock	pig gut metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	147	WGS	false	false	0.002	0.002	0.001	0.0	0.629	true
+SRR12203194	PRJNA645191	livestock	pig gut metagenome	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	149	WGS	false	false	0.001	0.001	0.005	0.0	0.429	true
+SRR12203198	PRJNA645191	livestock	pig gut metagenome	shotgun	shotgun	random read starts; 2.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	147	WGS	false	false	0.021	0.009	0.001	0.0	0.333	true
+SRR12203222	PRJNA645191	livestock	pig gut metagenome	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	149	WGS	false	false	0.004	0.004	0.004	0.0	0.567	true
+SRR12203226	PRJNA645191	livestock	pig gut metagenome	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	147	WGS	false	false	0.004	0.004	0.002	0.0	0.424	true
+SRR12203232	PRJNA645191	livestock	pig gut metagenome	shotgun	shotgun	random read starts; 1.9% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	147	WGS	false	false	0.019	0.008	0.0	0.0	0.478	true
+SRR12203236	PRJNA645191	livestock	pig gut metagenome	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	148	WGS	false	false	0.005	0.005	0.002	0.0007	0.4	true
+SRR12203263	PRJNA645191	livestock	pig gut metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	149	WGS	false	false	0.003	0.003	0.008	0.0007	0.4	true
+SRR12730712	PRJNA666163	bird	chicken gut metagenome	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.001	0.001	0.003	0.0	0.667	true
+SRR12730713	PRJNA666163	bird	chicken gut metagenome	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.004	0.004	0.003	0.0003	0.6	true
+SRR12730716	PRJNA666163	bird	chicken gut metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.003	0.003	0.001	0.0003	0.607	true
+SRR12730717	PRJNA666163	bird	chicken gut metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.003	0.003	0.002	0.001	0.531	true
+SRR12730722	PRJNA666163	bird	chicken gut metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.003	0.003	0.005	0.0007	0.333	true
+SRR12730726	PRJNA666163	bird	chicken gut metagenome	shotgun	shotgun	random read starts; 0.6% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.006	0.006	0.002	0.0003	0.375	true
+SRR12730732	PRJNA666163	bird	chicken gut metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.002	0.002	0.002	0.0003	0.5	true
+SRR12730736	PRJNA666163	bird	chicken gut metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.003	0.003	0.003	0.0	0.472	true
+SRR12730742	PRJNA666163	bird	chicken gut metagenome	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.004	0.004	0.001	0.0	0.545	true
+SRR12730743	PRJNA666163	bird	chicken gut metagenome	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.005	0.005	0.002	0.0	0.636	true
+SRR12730746	PRJNA666163	bird	chicken gut metagenome	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	151	WGS	false	false	0.001	0.001	0.002	0.0	0.463	true
+SRR12730747	PRJNA666163	bird	chicken gut metagenome	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	0.999	shotgun	clear	ILLUMINA	151	WGS	false	false	0.004	0.004	0.003	0.0	0.7	true
+SRR12871740	PRJNA669652	bird	chicken gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	0.997	0.996	0.0	0.0	1.0	true
+SRR12871744	PRJNA669652	bird	chicken gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	1.0	0.998	0.0	0.0	1.0	true
+SRR12871748	PRJNA669652	bird	chicken gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	1.0	0.999	0.0	0.0	1.0	true
+SRR12871750	PRJNA669652	bird	chicken gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	0.999	0.999	0.0	0.0	1.0	true
+SRR12871754	PRJNA669652	bird	chicken gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	0.997	0.997	0.0	0.0	1.0	true
+SRR12871758	PRJNA669652	bird	chicken gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	0.999	0.997	0.0	0.0	1.0	true
+SRR12871760	PRJNA669652	bird	chicken gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	1.0	0.998	0.0	0.0	1.0	true
+SRR12871801	PRJNA669652	bird	chicken gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	1.0	0.999	0.0	0.0	1.0	true
+SRR12871805	PRJNA669652	bird	chicken gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	0.999	0.998	0.0	0.0	1.0	true
+SRR12871809	PRJNA669652	bird	chicken gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	1.0	1.0	0.0	0.0	1.0	true
+SRR12871811	PRJNA669652	bird	chicken gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	0.999	0.998	0.0	0.0	1.0	true
+SRR12871815	PRJNA669652	bird	chicken gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	1.0	0.999	0.0	0.0	1.0	true
+SRR13620517	PRJNA699145	fish	fish gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	300	AMPLICON	false	false	1.0	0.989	0.0	0.0	1.0	true
+SRR13620522	PRJNA699145	fish	fish gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	300	AMPLICON	false	false	1.0	0.991	0.0	0.0	1.0	true
+SRR13620523	PRJNA699145	fish	fish gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	300	AMPLICON	false	false	1.0	0.993	0.0	0.0	1.0	true
+SRR13620526	PRJNA699145	fish	fish gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	300	AMPLICON	false	false	1.0	0.979	0.0	0.0	1.0	true
+SRR13620527	PRJNA699145	fish	fish gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	300	AMPLICON	false	false	1.0	0.993	0.0	0.0	1.0	true
+SRR13620532	PRJNA699145	fish	fish gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	300	AMPLICON	false	false	1.0	0.991	0.0	0.0	1.0	true
+SRR13620533	PRJNA699145	fish	fish gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	300	AMPLICON	false	false	1.0	0.991	0.0	0.0	1.0	true
+SRR13620536	PRJNA699145	fish	fish gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	300	AMPLICON	false	false	1.0	0.992	0.0	0.0	1.0	true
+SRR13620537	PRJNA699145	fish	fish gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	300	AMPLICON	false	false	1.0	0.989	0.0	0.0	1.0	true
+SRR13620542	PRJNA699145	fish	fish gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	300	AMPLICON	false	false	1.0	0.991	0.0	0.0	-1.0	true
+SRR13620546	PRJNA699145	fish	fish gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	300	AMPLICON	false	false	0.999	0.976	0.0	0.0	0.5	true
+SRR13620552	PRJNA699145	fish	fish gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	300	AMPLICON	false	false	0.998	0.974	0.0	0.0	1.0	true
+SRR13661788	PRJNA700685	fish	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	243	WGS	true	true	1.0	0.957	0.0	0.0	1.0	true
+SRR13661789	PRJNA700685	fish	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	244	WGS	true	true	1.0	0.947	0.0	0.0	1.0	true
+SRR13661790	PRJNA700685	fish	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	244	WGS	true	true	1.0	0.917	0.0	0.0	1.0	true
+SRR13661791	PRJNA700685	fish	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	244	WGS	true	true	1.0	0.921	0.0	0.0	-1.0	true
+SRR13661793	PRJNA700685	fish	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	243	WGS	true	true	1.0	0.931	0.0	0.0	1.0	true
+SRR13661794	PRJNA700685	fish	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	244	WGS	true	true	1.0	0.975	0.0	0.0	-1.0	true
+SRR13661795	PRJNA700685	fish	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	244	WGS	true	true	1.0	0.943	0.0	0.0	1.0	true
+SRR13661797	PRJNA700685	fish	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	244	WGS	true	true	1.0	0.923	0.0	0.0	1.0	true
+SRR13661798	PRJNA700685	fish	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	243	WGS	true	true	1.0	0.794	0.0	0.0	1.0	true
+SRR13661799	PRJNA700685	fish	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	244	WGS	true	true	1.0	0.784	0.0	0.0	-1.0	true
+SRR13661802	PRJNA700685	fish	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	244	WGS	true	true	1.0	0.851	0.0	0.0	-1.0	true
+SRR13661803	PRJNA700685	fish	gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	244	WGS	true	true	1.0	0.956	0.0	0.0	-1.0	true
+SRR14163723	PRJNA720394	other	skin metagenome	amplicon	amplicon	98% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	0.979	0.903	0.0	0.0	-1.0	true
+SRR14163727	PRJNA720394	other	skin metagenome	amplicon	amplicon	97% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	0.966	0.946	0.0	0.0	-1.0	true
+SRR14163733	PRJNA720394	other	skin metagenome	amplicon	amplicon	97% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	0.967	0.935	0.0	0.0	-1.0	true
+SRR14163737	PRJNA720394	other	skin metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	0.991	0.988	0.0	0.0	-1.0	true
+SRR14163772	PRJNA720394	other	skin metagenome	amplicon	amplicon	88% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	0.875	0.866	0.0	0.0	-1.0	true
+SRR14163776	PRJNA720394	other	skin metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	0.99	0.987	0.0	0.0	-1.0	true
+SRR14163789	PRJNA720394	other	skin metagenome	amplicon	amplicon	90% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.901	0.873	0.0	0.0	-1.0	true
+SRR14163791	PRJNA720394	other	skin metagenome	amplicon	amplicon	75% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	0.754	0.736	0.0	0.0	-1.0	true
+SRR14163795	PRJNA720394	other	skin metagenome	amplicon	amplicon	94% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	0.938	0.936	0.0	0.0	-1.0	true
+SRR14163799	PRJNA720394	other	skin metagenome	amplicon	amplicon	97% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	0.972	0.968	0.0	0.0	-1.0	true
+SRR14163823	PRJNA720394	other	skin metagenome	amplicon	amplicon	98% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	251	AMPLICON	false	false	0.985	0.979	0.0	0.0	-1.0	true
+SRR14163827	PRJNA720394	other	skin metagenome	amplicon	mixed	random read starts, but 44% of reads look amplicon-derived	1.0	mixed	clear	ILLUMINA	251	AMPLICON	true	false	0.435	0.425	0.0	0.0	-1.0	false
+SRR14556274	PRJNA723432	livestock	gut metagenome	shotgun	shotgun	random read starts; 0.0% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.0	0.0	0.0	0.0	0.646	true
+SRR14556293	PRJNA723432	livestock	gut metagenome	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.001	0.001	0.002	0.0	0.477	true
+SRR14556329	PRJNA723432	livestock	gut metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.002	0.002	0.001	0.0	0.486	true
+SRR14556374	PRJNA723432	livestock	gut metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.002	0.002	0.002	0.0	0.433	true
+SRR14556393	PRJNA723432	livestock	gut metagenome	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.004	0.004	0.001	0.0	0.5	true
+SRR14556470	PRJNA723432	livestock	gut metagenome	shotgun	shotgun	random read starts; 0.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.004	0.004	0.004	0.0	0.543	true
+SRR14556474	PRJNA723432	livestock	gut metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.002	0.002	0.004	0.0	0.475	true
+SRR14556497	PRJNA723432	livestock	gut metagenome	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.001	0.001	0.001	0.0	0.545	true
+SRR14556570	PRJNA723432	livestock	gut metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	0.999	shotgun	clear	ILLUMINA	150	WGS	false	false	0.002	0.002	0.002	0.0	0.7	true
+SRR14556597	PRJNA723432	livestock	gut metagenome	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.001	0.001	0.003	0.0	0.704	true
+SRR14556670	PRJNA723432	livestock	gut metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.003	0.003	0.006	0.0	0.367	true
+SRR14556697	PRJNA723432	livestock	gut metagenome	shotgun	shotgun	random read starts; 0.0% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.0	0.0	0.002	0.0007	0.609	true
+SRR15112807	PRJNA745254	bird	lung metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	1.0	1.0	0.0	0.0	-1.0	true
+SRR15112808	PRJNA745254	bird	lung metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	0.999	0.991	0.0	0.0	0.75	true
+SRR15112809	PRJNA745254	bird	lung metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	1.0	0.989	0.0	0.0	1.0	true
+SRR15112810	PRJNA745254	bird	lung metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	0.999	0.958	0.0	0.0	1.0	true
+SRR15112811	PRJNA745254	bird	lung metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	1.0	0.991	0.0	0.0	1.0	true
+SRR15112812	PRJNA745254	bird	lung metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	1.0	0.98	0.0	0.0	1.0	true
+SRR15112813	PRJNA745254	bird	lung metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	0.999	0.978	0.0	0.0	1.0	true
+SRR15112814	PRJNA745254	bird	lung metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	0.999	0.971	0.0	0.0	1.0	true
+SRR15112815	PRJNA745254	bird	lung metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	0.998	0.979	0.0	0.0	1.0	true
+SRR15112816	PRJNA745254	bird	lung metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	0.997	0.965	0.0	0.0	1.0	true
+SRR15112817	PRJNA745254	bird	lung metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	0.999	0.964	0.0	0.0	1.0	true
+SRR15112818	PRJNA745254	bird	lung metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	RNA-Seq	true	true	0.993	0.817	0.0	0.0	1.0	true
+SRR17191324	PRJNA777442	livestock	gut metagenome	metatranscriptome	metatranscriptome	4.0% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.082	0.071	0.04	0.0	0.545	true
+SRR17191326	PRJNA777442	livestock	gut metagenome	metatranscriptome	shotgun	random read starts; 1.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	RNA-Seq	true	false	0.011	0.011	0.009	0.0	0.586	false
+SRR17191327	PRJNA777442	livestock	gut metagenome	metatranscriptome	shotgun	random read starts; 0.6% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	RNA-Seq	true	false	0.006	0.006	0.008	0.0	0.559	false
+SRR17191328	PRJNA777442	livestock	gut metagenome	metatranscriptome	shotgun	random read starts; 3.1% amplicon-like reads	0.999	shotgun	clear	ILLUMINA	150	RNA-Seq	true	false	0.031	0.014	0.012	0.0	0.396	false
+SRR17191330	PRJNA777442	livestock	gut metagenome	metatranscriptome	metatranscriptome	5.9% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.06	0.06	0.059	0.0	0.549	true
+SRR17191331	PRJNA777442	livestock	gut metagenome	metatranscriptome	metatranscriptome	3.8% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.095	0.083	0.038	0.0	0.509	true
+SRR17191332	PRJNA777442	livestock	gut metagenome	metatranscriptome	metatranscriptome	2.7% LSU rRNA reads	0.996	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.04	0.04	0.027	0.0	0.412	true
+SRR17191333	PRJNA777442	livestock	gut metagenome	metatranscriptome	shotgun	random read starts; 2.9% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	RNA-Seq	true	false	0.029	0.029	0.011	0.0	0.441	false
+SRR17191334	PRJNA777442	livestock	gut metagenome	metatranscriptome	shotgun	random read starts; 3.2% amplicon-like reads	0.622	metatranscriptome	conflicting	ILLUMINA	150	RNA-Seq	true	false	0.032	0.032	0.019	0.0	0.553	false
+SRR17191335	PRJNA777442	livestock	gut metagenome	metatranscriptome	metatranscriptome	3.5% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.046	0.046	0.035	0.0	0.472	true
+SRR17191336	PRJNA777442	livestock	gut metagenome	metatranscriptome	metatranscriptome	15.4% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.084	0.075	0.154	0.0	0.504	true
+SRR17191337	PRJNA777442	livestock	gut metagenome	metatranscriptome	metatranscriptome	4.2% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	150	RNA-Seq	false	false	0.077	0.064	0.042	0.0	0.533	true
+SRR19392781	PRJNA837707	fish	skin metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.003	0.003	0.0	0.0	0.344	true
+SRR19392789	PRJNA837707	fish	skin metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.003	0.003	0.0	0.0	0.421	true
+SRR19392790	PRJNA837707	fish	skin metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.003	0.003	0.001	0.0	0.4	true
+SRR19392791	PRJNA837707	fish	skin metagenome	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.001	0.001	0.0	0.0	0.391	true
+SRR19392794	PRJNA837707	fish	skin metagenome	shotgun	shotgun	random read starts; 0.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.001	0.001	0.001	0.0	0.545	true
+SRR19392795	PRJNA837707	fish	skin metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.002	0.002	0.001	0.0	0.529	true
+SRR19392799	PRJNA837707	fish	skin metagenome	shotgun	shotgun	random read starts; 0.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.002	0.002	0.002	0.0	0.615	true
+SRR19392802	PRJNA837707	fish	skin metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	148	WGS	false	false	0.003	0.003	0.002	0.0	0.609	true
+SRR19392803	PRJNA837707	fish	skin metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.003	0.003	0.001	0.0	0.5	true
+SRR19392806	PRJNA837707	fish	skin metagenome	shotgun	shotgun	random read starts; 0.7% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	148	WGS	false	false	0.007	0.007	0.0	0.0	0.455	true
+SRR19392807	PRJNA837707	fish	skin metagenome	shotgun	shotgun	random read starts; 0.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	147	WGS	false	false	0.003	0.003	0.0	0.0	0.517	true
+SRR19392812	PRJNA837707	fish	skin metagenome	shotgun	shotgun	random read starts; 0.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	WGS	false	false	0.005	0.005	0.0	0.0	0.64	true
+SRR19782304	PRJNA851069	livestock	bovine gut metagenome	amplicon	amplicon	98% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.979	0.978	0.0	0.0	0.981	true
+SRR19782310	PRJNA851069	livestock	bovine gut metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.987	0.986	0.0	0.0	0.982	true
+SRR19782314	PRJNA851069	livestock	bovine gut metagenome	amplicon	amplicon	98% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.975	0.972	0.0	0.0	0.868	true
+SRR19782318	PRJNA851069	livestock	bovine gut metagenome	amplicon	amplicon	97% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.972	0.971	0.0	0.0	0.976	true
+SRR19782341	PRJNA851069	livestock	bovine gut metagenome	amplicon	amplicon	97% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.966	0.964	0.0	0.0	0.918	true
+SRR19782345	PRJNA851069	livestock	bovine gut metagenome	amplicon	amplicon	98% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.978	0.976	0.0	0.0	0.973	true
+SRR19782349	PRJNA851069	livestock	bovine gut metagenome	amplicon	amplicon	98% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.978	0.977	0.0	0.0	0.993	true
+SRR19782359	PRJNA851069	livestock	bovine gut metagenome	amplicon	amplicon	98% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.979	0.976	0.0	0.0	0.921	true
+SRR19782404	PRJNA851069	livestock	bovine gut metagenome	amplicon	amplicon	98% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.982	0.98	0.0	0.0	0.977	true
+SRR19782410	PRJNA851069	livestock	bovine gut metagenome	amplicon	amplicon	96% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.959	0.956	0.0	0.0	1.0	true
+SRR19782414	PRJNA851069	livestock	bovine gut metagenome	amplicon	amplicon	97% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.968	0.966	0.0	0.0	0.9	true
+SRR19782418	PRJNA851069	livestock	bovine gut metagenome	amplicon	amplicon	98% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	250	AMPLICON	false	false	0.984	0.982	0.0	0.0	0.979	true
+SRR20702448	PRJNA863388	rodent	metagenome	metatranscriptome	shotgun	random read starts; 7.5% amplicon-like reads	0.998	shotgun	clear	ILLUMINA	150	RNA-Seq	true	false	0.075	0.022	0.003	0.0	0.767	false
+SRR20702449	PRJNA863388	rodent	metagenome	metatranscriptome	shotgun	random read starts; 7.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	RNA-Seq	true	false	0.075	0.013	0.001	0.0	0.529	false
+SRR20702450	PRJNA863388	rodent	metagenome	metatranscriptome	shotgun	random read starts; 8.7% amplicon-like reads	0.944	shotgun	near-threshold	ILLUMINA	150	RNA-Seq	true	false	0.087	0.02	0.006	0.0	0.846	false
+SRR20702451	PRJNA863388	rodent	metagenome	metatranscriptome	shotgun	random read starts; 7.6% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	RNA-Seq	true	false	0.076	0.015	0.0	0.0	0.704	false
+SRR20702454	PRJNA863388	rodent	metagenome	metatranscriptome	shotgun	random read starts; 5.6% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	RNA-Seq	true	false	0.056	0.018	0.006	0.0	0.71	false
+SRR20702455	PRJNA863388	rodent	metagenome	metatranscriptome	shotgun	random read starts; 7.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	RNA-Seq	true	false	0.074	0.017	0.007	0.0	0.417	false
+SRR20702458	PRJNA863388	rodent	metagenome	metatranscriptome	shotgun	random read starts; 7.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	RNA-Seq	true	false	0.073	0.016	0.002	0.0	0.538	false
+SRR20702459	PRJNA863388	rodent	metagenome	metatranscriptome	shotgun	random read starts; 7.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	RNA-Seq	true	false	0.072	0.02	0.005	0.0	0.364	false
+SRR20702460	PRJNA863388	rodent	metagenome	metatranscriptome	shotgun	random read starts; 5.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	RNA-Seq	true	false	0.052	0.009	0.01	0.0	0.442	false
+SRR20702461	PRJNA863388	rodent	metagenome	metatranscriptome	shotgun	random read starts; 6.3% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	RNA-Seq	true	false	0.063	0.017	0.008	0.0	0.528	false
+SRR20702464	PRJNA863388	rodent	metagenome	metatranscriptome	shotgun	random read starts; 8.8% amplicon-like reads	0.986	shotgun	clear	ILLUMINA	150	RNA-Seq	true	false	0.088	0.019	0.008	0.0	0.533	false
+SRR20702465	PRJNA863388	rodent	metagenome	metatranscriptome	shotgun	random read starts; 6.4% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	RNA-Seq	true	false	0.064	0.016	0.007	0.0	0.567	false
+SRR21787232	PRJNA886670	livestock	metagenome	shotgun	shotgun	random read starts; 4.0% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	205	WGS	false	false	0.04	0.022	0.001	0.0	0.294	true
+SRR21787233	PRJNA886670	livestock	metagenome	shotgun	shotgun	random read starts; 6.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	250	WGS	false	false	0.061	0.025	0.002	0.0	0.667	true
+SRR21787234	PRJNA886670	livestock	metagenome	shotgun	shotgun	random read starts; 6.9% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	250	WGS	false	false	0.069	0.032	0.001	0.0	0.523	true
+SRR21787235	PRJNA886670	livestock	metagenome	shotgun	shotgun	random read starts; 9.8% amplicon-like reads	0.631	shotgun	near-threshold	ILLUMINA	250	WGS	false	false	0.098	0.043	0.0	0.0	0.675	true
+SRR21787236	PRJNA886670	livestock	metagenome	shotgun	shotgun	random read starts; 6.6% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	204	WGS	false	false	0.066	0.033	0.0	0.0	0.548	true
+SRR21787237	PRJNA886670	livestock	metagenome	shotgun	shotgun	random read starts; 7.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	199	WGS	false	false	0.071	0.034	0.001	0.0	0.472	true
+SRR21787238	PRJNA886670	livestock	metagenome	shotgun	shotgun	random read starts; 7.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	200	WGS	false	false	0.075	0.033	0.001	0.0	0.526	true
+SRR21787239	PRJNA886670	livestock	metagenome	shotgun	shotgun	random read starts; 3.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	199	WGS	false	false	0.035	0.014	0.002	0.0	0.641	true
+SRR21787241	PRJNA886670	livestock	metagenome	shotgun	shotgun	random read starts; 7.0% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	201	WGS	false	false	0.07	0.033	0.001	0.0	0.586	true
+SRR21787242	PRJNA886670	livestock	metagenome	shotgun	shotgun	random read starts; 7.8% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	194	WGS	false	false	0.078	0.037	0.001	0.0	0.649	true
+SRR21787243	PRJNA886670	livestock	metagenome	shotgun	shotgun	random read starts; 7.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	204	WGS	false	false	0.072	0.034	0.001	0.0	0.458	true
+SRR21787245	PRJNA886670	livestock	metagenome	shotgun	shotgun	random read starts; 8.0% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	250	WGS	false	false	0.08	0.035	0.001	0.0	0.526	true
+SRR22378680	PRJNA902528	rodent	mouse metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	253	RNA-Seq	true	true	1.0	1.0	0.0	0.0	1.0	true
+SRR22378684	PRJNA902528	rodent	mouse metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	253	RNA-Seq	true	true	1.0	1.0	0.0	0.0	1.0	true
+SRR22378702	PRJNA902528	rodent	mouse metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	253	RNA-Seq	true	true	1.0	1.0	0.0	0.0	1.0	true
+SRR22378706	PRJNA902528	rodent	mouse metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	253	RNA-Seq	true	true	1.0	1.0	0.0	0.0	1.0	true
+SRR22378712	PRJNA902528	rodent	mouse metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	253	RNA-Seq	true	true	1.0	1.0	0.0	0.0	1.0	true
+SRR22378716	PRJNA902528	rodent	mouse metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	253	RNA-Seq	true	true	1.0	1.0	0.0	0.0	1.0	true
+SRR22378743	PRJNA902528	rodent	mouse metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	253	RNA-Seq	true	true	1.0	1.0	0.0	0.0	1.0	true
+SRR22378747	PRJNA902528	rodent	mouse metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	253	RNA-Seq	true	true	1.0	1.0	0.0	0.0	-1.0	true
+SRR22378753	PRJNA902528	rodent	mouse metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	253	RNA-Seq	true	true	1.0	1.0	0.0	0.0	1.0	true
+SRR22378757	PRJNA902528	rodent	mouse metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	253	RNA-Seq	true	true	1.0	1.0	0.0	0.0	1.0	true
+SRR22378763	PRJNA902528	rodent	mouse metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	253	RNA-Seq	true	true	1.0	1.0	0.0	0.0	1.0	true
+SRR22378767	PRJNA902528	rodent	mouse metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	253	RNA-Seq	true	true	1.0	1.0	0.0	0.0	1.0	true
+SRR22679324	PRJNA910976	other	Xenopus laevis	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	238	AMPLICON	false	false	1.0	0.998	0.0	0.0	1.0	true
+SRR22679325	PRJNA910976	other	Xenopus laevis	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	236	AMPLICON	false	false	1.0	0.998	0.0	0.0	1.0	true
+SRR22679326	PRJNA910976	other	Xenopus laevis	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	237	AMPLICON	false	false	0.999	0.998	0.0	0.0	0.0	true
+SRR22679327	PRJNA910976	other	Xenopus laevis	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	238	AMPLICON	false	false	0.999	0.997	0.0	0.0	1.0	true
+SRR22679328	PRJNA910976	other	Xenopus laevis	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	236	AMPLICON	false	false	1.0	0.997	0.0	0.0	1.0	true
+SRR22679329	PRJNA910976	other	Xenopus laevis	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	237	AMPLICON	false	false	1.0	1.0	0.0	0.0	1.0	true
+SRR22679330	PRJNA910976	other	Xenopus laevis	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	238	AMPLICON	false	false	1.0	0.998	0.0	0.0	1.0	true
+SRR22679331	PRJNA910976	other	Xenopus laevis	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	236	AMPLICON	false	false	0.999	0.996	0.0	0.0	1.0	true
+SRR22679332	PRJNA910976	other	Xenopus laevis	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	236	AMPLICON	false	false	1.0	0.999	0.0	0.0	1.0	true
+SRR22679333	PRJNA910976	other	Xenopus laevis	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	237	AMPLICON	false	false	0.999	0.995	0.0	0.0	1.0	true
+SRR22679334	PRJNA910976	other	Xenopus laevis	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	237	AMPLICON	false	false	0.999	0.998	0.0	0.0	0.999	true
+SRR22679335	PRJNA910976	other	Xenopus laevis	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	238	AMPLICON	false	false	1.0	0.995	0.0	0.0	1.0	true
+SRR22801593	PRJNA913581	rodent	metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	1.0	0.998	0.0	0.0	1.0	true
+SRR22801597	PRJNA913581	rodent	metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	0.999	0.995	0.0	0.0	1.0	true
+SRR22801611	PRJNA913581	rodent	metagenome	amplicon	amplicon	98% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	0.983	0.981	0.0	0.0	1.0	true
+SRR22801615	PRJNA913581	rodent	metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	0.995	0.995	0.0	0.0	0.5	true
+SRR22801619	PRJNA913581	rodent	metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	0.998	0.996	0.0	0.0	1.0	true
+SRR22801621	PRJNA913581	rodent	metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	0.999	0.995	0.0	0.0	1.0	true
+SRR22801625	PRJNA913581	rodent	metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	0.995	0.99	0.0	0.0	0.9	true
+SRR22801629	PRJNA913581	rodent	metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	0.993	0.987	0.0	0.0	1.0	true
+SRR22801631	PRJNA913581	rodent	metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	0.998	0.995	0.0	0.0	1.0	true
+SRR22801635	PRJNA913581	rodent	metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	0.999	0.995	0.0	0.0	1.0	true
+SRR22801639	PRJNA913581	rodent	metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	0.998	0.996	0.0	0.0	1.0	true
+SRR22801644	PRJNA913581	rodent	metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	301	AMPLICON	false	false	0.999	0.997	0.0	0.0	1.0	true
+SRR22975302	PRJNA913581	rodent	metagenome	metatranscriptome	metatranscriptome	6.1% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	151	RNA-Seq	false	false	0.05	0.006	0.061	0.0181	0.259	true
+SRR22975303	PRJNA913581	rodent	metagenome	metatranscriptome	metatranscriptome	7.1% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	151	RNA-Seq	false	false	0.053	0.015	0.071	0.024	0.217	true
+SRR22975306	PRJNA913581	rodent	metagenome	metatranscriptome	metatranscriptome	4.6% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	151	RNA-Seq	false	false	0.319	0.319	0.046	0.001	0.0	true
+SRR22975307	PRJNA913581	rodent	metagenome	metatranscriptome	metatranscriptome	4.7% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	151	RNA-Seq	false	false	0.32	0.32	0.047	0.0007	0.25	true
+SRR22975312	PRJNA913581	rodent	metagenome	metatranscriptome	metatranscriptome	4.3% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	151	RNA-Seq	false	false	0.336	0.253	0.043	0.004	0.462	true
+SRR22975313	PRJNA913581	rodent	metagenome	metatranscriptome	metatranscriptome	4.3% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	151	RNA-Seq	false	false	0.291	0.291	0.043	0.0017	0.75	true
+SRR22975316	PRJNA913581	rodent	metagenome	metatranscriptome	metatranscriptome	3.8% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	151	RNA-Seq	false	false	0.067	0.016	0.038	0.023	0.227	true
+SRR22975317	PRJNA913581	rodent	metagenome	metatranscriptome	metatranscriptome	3.9% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	151	RNA-Seq	false	false	0.023	0.004	0.039	0.0254	0.414	true
+SRR22975322	PRJNA913581	rodent	metagenome	metatranscriptome	metatranscriptome	4.6% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	151	RNA-Seq	false	false	0.034	0.009	0.046	0.009	0.478	true
+SRR22975323	PRJNA913581	rodent	metagenome	metatranscriptome	metatranscriptome	7.4% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	151	RNA-Seq	false	false	0.062	0.039	0.074	0.0134	0.169	true
+SRR22975326	PRJNA913581	rodent	metagenome	metatranscriptome	metatranscriptome	4.9% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	151	RNA-Seq	false	false	0.294	0.294	0.049	0.002	0.5	true
+SRR22975327	PRJNA913581	rodent	metagenome	metatranscriptome	metatranscriptome	4.3% LSU rRNA reads	1.0	metatranscriptome	clear	ILLUMINA	151	RNA-Seq	false	false	0.338	0.256	0.043	0.0023	0.0	true
+SRR22930339	PRJNA916642	fish	gut metagenome	shotgun	shotgun	random read starts; 3.9% amplicon-like reads	1.0	mixed	conflicting	ILLUMINA	150	POOLCLONE	false	false	0.039	0.039	0.0	0.0	0.421	true
+SRR22930340	PRJNA916642	fish	gut metagenome	shotgun	shotgun	random read starts; 1.8% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	POOLCLONE	false	false	0.018	0.018	0.0	0.0	0.417	true
+SRR22930341	PRJNA916642	fish	gut metagenome	shotgun	shotgun	random read starts; 1.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	POOLCLONE	false	false	0.015	0.015	0.0	0.0	0.444	true
+SRR22930342	PRJNA916642	fish	gut metagenome	shotgun	shotgun	random read starts; 1.9% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	POOLCLONE	false	false	0.019	0.019	0.0	0.0	0.444	true
+SRR22930343	PRJNA916642	fish	gut metagenome	shotgun	shotgun	random read starts; 2.2% amplicon-like reads	1.0	mixed	conflicting	ILLUMINA	150	POOLCLONE	false	false	0.022	0.022	0.0	0.0	0.357	true
+SRR22930344	PRJNA916642	fish	gut metagenome	shotgun	shotgun	random read starts; 2.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	POOLCLONE	false	false	0.022	0.022	0.0	0.0	0.733	true
+SRR22930345	PRJNA916642	fish	gut metagenome	shotgun	shotgun	random read starts; 4.1% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	POOLCLONE	false	false	0.041	0.041	0.0	0.0	0.586	true
+SRR22930346	PRJNA916642	fish	gut metagenome	shotgun	shotgun	random read starts; 2.8% amplicon-like reads	1.0	mixed	conflicting	ILLUMINA	150	POOLCLONE	false	false	0.028	0.028	0.0	0.0	0.478	true
+SRR22930347	PRJNA916642	fish	gut metagenome	shotgun	shotgun	random read starts; 2.2% amplicon-like reads	1.0	mixed	conflicting	ILLUMINA	150	POOLCLONE	false	false	0.022	0.022	0.0	0.0	0.435	true
+SRR22930348	PRJNA916642	fish	gut metagenome	shotgun	shotgun	random read starts; 3.5% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	POOLCLONE	false	false	0.035	0.035	0.0	0.0	0.526	true
+SRR22930349	PRJNA916642	fish	gut metagenome	shotgun	shotgun	random read starts; 4.2% amplicon-like reads	1.0	shotgun	clear	ILLUMINA	150	POOLCLONE	false	false	0.042	0.042	0.0	0.0	0.5	true
+SRR22930350	PRJNA916642	fish	gut metagenome	shotgun	shotgun	random read starts; 1.9% amplicon-like reads	1.0	mixed	conflicting	ILLUMINA	150	POOLCLONE	false	false	0.019	0.019	0.0	0.0	0.407	true
+SRR23462375	PRJNA935053	fish	fish gut metagenome	amplicon	amplicon	83% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	151	WGS	true	true	0.83	0.719	0.0	0.0	0.4	true
+SRR23462378	PRJNA935053	fish	fish gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	151	WGS	true	true	0.995	0.981	0.0	0.0	0.067	true
+SRR23462379	PRJNA935053	fish	fish gut metagenome	amplicon	amplicon	98% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	151	WGS	true	true	0.985	0.964	0.0	0.0	0.104	true
+SRR23462382	PRJNA935053	fish	fish gut metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	151	WGS	true	true	0.993	0.976	0.0	0.0	0.065	true
+SRR23462383	PRJNA935053	fish	fish gut metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	151	WGS	true	true	0.988	0.896	0.0	0.0	0.13	true
+SRR23462386	PRJNA935053	fish	fish gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	151	WGS	true	true	0.995	0.98	0.0	0.0	0.174	true
+SRR23462387	PRJNA935053	fish	fish gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	151	WGS	true	true	0.996	0.981	0.0	0.0	0.05	true
+SRR23462392	PRJNA935053	fish	fish gut metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	151	WGS	true	true	0.993	0.979	0.0	0.0	0.06	true
+SRR23462393	PRJNA935053	fish	fish gut metagenome	amplicon	amplicon	98% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	151	WGS	true	true	0.985	0.943	0.0	0.0	0.038	true
+SRR23462395	PRJNA935053	fish	fish gut metagenome	amplicon	amplicon	100% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	151	WGS	true	true	0.999	0.983	0.0	0.0	0.042	true
+SRR23462396	PRJNA935053	fish	fish gut metagenome	amplicon	amplicon	99% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	151	WGS	true	true	0.994	0.972	0.0	0.0	0.118	true
+SRR23462397	PRJNA935053	fish	fish gut metagenome	amplicon	amplicon	98% of reads look amplicon-derived	1.0	amplicon	clear	ILLUMINA	151	WGS	true	true	0.985	0.954	0.0	0.0	0.036	true

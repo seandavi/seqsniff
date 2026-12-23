@@ -4,13 +4,14 @@ Public sequencing runs whose true library type is known from evidence other than
 archive's own label. The benchmark is used to tune seqsniff's signals and thresholds
 (`train` split) and to score them (`heldout` split).
 
-**Status (2026-12-21):** 1,831 runs from 108 studies:
+**Status (2026-12-23):** 2,550 runs from 167 studies:
 
 - 628 runs from 30 studies (2026-12-18);
 - 340 runs from 24 studies picked from the corpus run (E013 batch 1, below);
 - 362 runs from 27 studies in **batch 2**, all held out (E021);
 - 501 runs from 27 studies in **batch 3**, all held out and never used for tuning: the
-  clean evaluation set for the preprint (E025). Every label has evidence, either a
+  clean evaluation set for the preprint (E025);
+- 719 runs from 59 studies in **batch 4**, non-human vertebrates, all held out (E027). Every label has evidence, either a
 verbatim quote from the study's Methods or an inspection rule. The Methods labels were
 proposed by a model and reviewed by an agent, and still need a human spot-check (see
 "Provenance").
@@ -161,6 +162,26 @@ design decision uses them. Their dossiers' PMC export is in
   - PRJNA1247491: narrowed to `sample_alias~^AGM` (the 90 Nextera XT shallow shotgun runs).
 - **Accepted (43):** 43 rules in all, from 27 studies, 501 runs (128 amplicon, 7 low-info,
   60 metatranscriptome, 306 shotgun); medium confidence is noted in `verified`.
+
+## Batch 4: non-human vertebrates, held out (2026-12-23)
+
+85 studies picked by `calibration/experiments/e027_vertebrates/pick_studies.py` (50, then
+35 more WGS- and RNA-labeled ones before any scoring). PMC exports are in
+`/data/davsean/seqsniff-ref/pmc-e027` and `pmc-e027t`.
+
+**Agent review of the 67 proposed rules (claude-code, 2026-12-23), blind to the reads.**
+
+- **Rejected (7):**
+  - genomes, not communities: PRJNA616250 (*E. coli* isolates), PRJNA913581's PacBio rule
+    (sorted protists), PRJNA1274953 (salmon pool-seq). #47 candidates;
+  - phi29-amplified DNA, as in batch 3: PRJNA777442's single-cell genomes, PRJNA1290322;
+  - out of scope: PRJEB39631 (its human runs), PRJNA837707's seawater rule.
+- **Narrowed (3):** negative, water and mock controls removed from PRJNA1162705,
+  PRJNA669652 and PRJEB38343.
+- **Accepted (60 rules, 59 studies).** Seven name a different instrument or organism in the
+  Methods than in the archive; `verified` says so.
+- **No rule proposed:** mostly thin dossiers, and host-tissue RNA-Seq filed as metagenomic
+  (PRJNA720177, PRJNA1021964, PRJNA762113).
 
 ## Splits
 

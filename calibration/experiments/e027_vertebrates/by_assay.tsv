@@ -1,0 +1,5 @@
+assay	runs	studies	correct	accuracy
+amplicon	330	28	329	0.997
+low-info	5	2	5	1.0
+metatranscriptome	96	8	74	0.771
+shotgun	288	24	284	0.986
