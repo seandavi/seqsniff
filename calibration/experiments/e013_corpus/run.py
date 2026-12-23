@@ -4,7 +4,7 @@ Reads the merged corpus table (`corpus_run.py collect`), the catalog's runs (for
 `nucleic_acid` call) and PARTIE's published calls, and writes small summary tables here.
 Disagreements are counted, not judged: none of these sources is ground truth.
 Usage (from calibration/):
-  uv run python experiments/e013_corpus/run.py CORPUS_DIR CATALOG_RUNS.parquet PARTIE_TYPES.tsv
+  uv run python experiments/e013_corpus/run.py CORPUS_DIR CATALOG_RUNS.parquet PARTIE_TYPES.tsv [OUTDIR]
 """
 
 import sys
@@ -14,6 +14,7 @@ import polars as pl
 
 HERE = Path(__file__).parent
 corpus, catalog_runs, partie_tsv = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+OUT = Path(sys.argv[4]) if len(sys.argv) > 4 else HERE  # a rerun (E026) must not overwrite E013's tables
 
 v = pl.read_parquet(corpus / "verdicts.parquet")
 runs = pl.read_parquet(corpus / "runs.parquet").select("run_accession", "gut")
@@ -30,7 +31,7 @@ d = (v.join(runs, on="run_accession", how="left").join(cat, on="run_accession", 
 def tab(df: pl.DataFrame, rows: str, name: str) -> pl.DataFrame:
     t = (df.group_by(rows, "verdict").len().pivot(on="verdict", index=rows, values="len")
          .fill_null(0).with_columns(runs=pl.sum_horizontal(pl.exclude(rows))).sort("runs", descending=True))
-    t.write_csv(HERE / f"{name}.tsv", separator="\t")
+    t.write_csv(OUT / f"{name}.tsv", separator="\t")
     return t
 
 
@@ -44,7 +45,7 @@ tab(d, "nucleic_acid", "by_catalog_nucleic_acid")
 flagged = d.filter(pl.col("label_flag").fill_null("") != "")
 flags = flagged.group_by("label_flag").agg(runs=pl.len(), studies=pl.col("study_accession").n_unique()).sort(
     "runs", descending=True)
-flags.write_csv(HERE / "label_flags.tsv", separator="\t")
+flags.write_csv(OUT / "label_flags.tsv", separator="\t")
 # Studies where most runs are flagged: likely study-level mislabels, not single odd runs.
 per_study = (d.filter(pl.col("verdict") != "error").group_by("study_accession")
              .agg(runs=pl.len(), flagged=(pl.col("label_flag").fill_null("") != "").sum(),
@@ -52,7 +53,7 @@ per_study = (d.filter(pl.col("verdict") != "error").group_by("study_accession")
                   strategy=pl.col("library_strategy").mode().first())
              .with_columns(flagged_frac=(pl.col("flagged") / pl.col("runs")).round(3))
              .filter(pl.col("flagged") > 0).sort("flagged", descending=True))
-per_study.write_csv(HERE / "flagged_studies.tsv", separator="\t")
+per_study.write_csv(OUT / "flagged_studies.tsv", separator="\t")
 
 # 3. PARTIE (2020 calls) vs seqsniff vs the archive on PARTIE's own two-way task.
 two_way = {"amplicon": "AMPLICON", "shotgun": "WGS", "metatranscriptome": "WGS"}
@@ -62,7 +63,7 @@ p = (d.filter(pl.col("partie").is_not_null())
                    .when(pl.col("library_strategy").is_in(["WGS", "RNA-Seq", "WGA"])).then(pl.lit("WGS"))
                    .otherwise(pl.lit("no claim"))))
 three = p.group_by("archive2", "partie", "seqsniff2", "verdict").len().sort("len", descending=True)
-three.write_csv(HERE / "partie_three_way.tsv", separator="\t")
+three.write_csv(OUT / "partie_three_way.tsv", separator="\t")
 both = p.filter(pl.col("partie").is_in(["AMPLICON", "WGS"]) & (pl.col("seqsniff2") != "other"))
 
 # 4. Errors left after the ENA retry.
@@ -70,13 +71,13 @@ errs = d.filter(pl.col("verdict") == "error").group_by(
     pl.col("error").str.replace_all(r"https?://\S+", "URL").str.replace_all(r"[SED]RR\d+", "RUN")
     .str.replace(r"^.*? err: ", "").str.slice(0, 100)
 ).agg(runs=pl.len(), studies=pl.col("study_accession").n_unique()).sort("runs", descending=True)
-errs.write_csv(HERE / "errors.tsv", separator="\t")
+errs.write_csv(OUT / "errors.tsv", separator="\t")
 
 n = d.height
 ok = d.filter(pl.col("verdict") != "error")
 vc = dict(ok.group_by("verdict").len().iter_rows())
 lines = [
-    f"# E013 summary ({n:,} runs, {d['study_accession'].n_unique():,} studies)",
+    f"# {OUT.resolve().name.split('_')[0].upper()} summary ({n:,} runs, {d['study_accession'].n_unique():,} studies)",
     "",
     f"- Probed: {ok.height:,}; errors left: {n - ok.height:,} ({(n - ok.height) / n:.1%}).",
     "- Verdicts: " + ", ".join(f"{k} {c:,} ({c / ok.height:.1%})" for k, c in sorted(vc.items(), key=lambda x: -x[1])),
@@ -88,5 +89,5 @@ lines = [
     f"({(both['partie'] == both['seqsniff2']).mean():.1%}).",
     f"- Benchmark runs in the corpus: {int(d['in_benchmark'].sum()):,}.",
 ]
-(HERE / "summary.md").write_text("\n".join(lines) + "\n")
+(OUT / "summary.md").write_text("\n".join(lines) + "\n")
 print("\n".join(lines))

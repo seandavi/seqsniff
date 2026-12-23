@@ -1,6 +1,6 @@
 [package]
 name = "seqsniff"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 rust-version = "1.82"
 description = "What is this sequencing library, really? Reads a few thousand reads per run and says shotgun, amplicon, mixed, metatranscriptome or low-info."

@@ -71,8 +71,9 @@ def run_chunk(meta: Path, binary: str, reads: str, log: Path) -> str:
             err = d["error"].fill_null("")
             failed = int((err != "").sum())
             # "item not found": the run isn't at NCBI (ENA-only; `retry` fetches it from ENA).
-            # That's permanent, not an outage, so it doesn't count toward the outage test.
-            transient = int(((err != "") & ~err.str.contains("item not found")).sum())
+            # "Access denied": dbGaP-controlled (e.g. TEDDY, ~22 chunks in a row).
+            # Both are permanent, not an outage, so they don't count toward the outage test.
+            transient = int(((err != "") & ~err.str.contains("item not found|Access denied")).sum())
             if transient <= d.height / 2:
                 tmp.rename(out)
                 return f"{out.name}: {d.height} runs, {failed} errors, {time.monotonic() - t0:.0f} s"
