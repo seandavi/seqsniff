@@ -9,7 +9,7 @@ repository = "https://github.com/seandavi/seqsniff"
 readme = "README.md"
 keywords = ["bioinformatics", "sequencing", "metagenomics", "amplicon", "sra"]
 categories = ["command-line-utilities", "science"]
-include = ["src/**", "reference/*.u64", "reference/ecoli_16S.fa", "reference/README.md", "thresholds.toml", "README.md", "LICENSE"]
+include = ["/src/**", "/reference/*.u64", "/reference/ecoli_16S.fa", "/reference/README.md", "/thresholds.toml", "/README.md", "/LICENSE"]
 
 [dependencies]
 anyhow = "1"
