@@ -38,3 +38,4 @@ A lab notebook for the calibration work. Each experiment is a directory `eNNN_<s
 | [E026](e026_corpus_v2/) | The Microbiome Repo survey (E013) again with 0.2.0: how often do the reads contradict the archive's label? | Running since 2026-12-23. |
 | [E027](e027_vertebrates/) | Does the rule hold on non-human vertebrates? | 719 runs, 59 unseen studies: accuracy 0.962 (CI 0.922-0.990). All 120 mislabeled runs flagged; 6 of 29 verifiable WGS-labeled studies are amplicon. |
 | [E028](e028_vertebrate_survey/) | The survey widened from the catalog to vertebrate microbiomes | Queued behind E026. |
+| [E029](e029_random_forest/) | Would a random forest on the same features beat the rule? | A little: 0.958 vs 0.936 (batch 3) and 0.982 vs 0.962 (batch 4), mostly on metatranscriptomes. Untested on mixed runs. |
