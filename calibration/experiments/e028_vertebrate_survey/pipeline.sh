@@ -1,15 +1,16 @@
 #!/bin/bash
-# E028: probe the runs in vertebrates-v0.2.0/todo.parquet once E026 has finished. Resumes.
-#   pipeline.sh ROOT     (run from calibration/, fastq-dump on PATH)
+# E028: probe the chunks in ROOT/RUN once the run in ROOT/AFTER has finished. Resumes.
+#   pipeline.sh ROOT [RUN AFTER]     (run from calibration/, fastq-dump on PATH)
+# Part 1 is the default; part 2 is `ROOT vertebrates-amplicon-v0.2.0 vertebrates-v0.2.0`.
 set -euo pipefail
 ROOT=$1
-RUN=$ROOT/vertebrates-v0.2.0
+RUN=$ROOT/${2:-vertebrates-v0.2.0}
 BIN=$ROOT/bin-0.2.0/seqsniff
-E026=$ROOT/olm-2026-12-23-v0.2.0
+AFTER=$ROOT/${3:-olm-2026-12-23-v0.2.0}
 exec 9> "$RUN/pipeline.lock"
 flock -n 9 || { echo "already running" >&2; exit 1; }
-echo "$(date -Is) waiting for E026 (one job at a time: E011's limit is 64 fetches)"
-until grep -q ' done$' "$E026/pipeline.log"; do sleep 300; done
+echo "$(date -Is) waiting for $AFTER (one job at a time: E011's limit is 64 fetches)"
+until grep -q ' done$' "$AFTER/pipeline.log"; do sleep 300; done
 PY=(uv run python)
 step() { echo "$(date -Is) $1"; shift; "$@"; }
 step probe "${PY[@]}" scripts/corpus_run.py run "$RUN" "$BIN" 3000
