@@ -1,5 +1,5 @@
 -- E028: runs to probe beyond the catalog. Run in the scope directory (see README).
--- In: runs.parquet (E027's scope.sql). Out: ../vertebrates-v0.2.0/todo.parquet
+-- In: runs.parquet (E027's scope.sql). Out: ../vertebrates-v0.2.1/todo.parquet
 LOAD httpfs; SET secret_directory='/data/davsean/tmp/nosecrets'; SET memory_limit='40GB';
 CREATE TABLE pick AS
   SELECT run, grp, labeled_amplicon FROM (
@@ -15,7 +15,7 @@ CREATE TABLE r AS SELECT accession, any_value(experiment_accession) experiment F
 COPY (SELECT p.run run_accession, x.* EXCLUDE (accession), s.spots read_count, s.bases base_count, p.grp, p.labeled_amplicon
   FROM pick p JOIN r ON r.accession = p.run JOIN exp x ON x.accession = r.experiment JOIN 'runs.parquet' s ON s.run = p.run
   -- Salted, because plain md5 already chose which amplicon runs are in.
-  ORDER BY md5(p.run || 'order')) TO '../vertebrates-v0.2.0/todo.parquet' (FORMAT parquet);
-SELECT grp, labeled_amplicon, count(*) n, count(DISTINCT study_accession) studies FROM '../vertebrates-v0.2.0/todo.parquet' GROUP BY ALL ORDER BY ALL;
-SELECT count(*) n, count(DISTINCT run_accession) d, (SELECT count(*) FROM pick) picked FROM '../vertebrates-v0.2.0/todo.parquet';
-SELECT library_strategy, library_layout, instrument_platform, count(*) n FROM '../vertebrates-v0.2.0/todo.parquet' GROUP BY ALL ORDER BY n DESC LIMIT 6;
+  ORDER BY md5(p.run || 'order')) TO '../vertebrates-v0.2.1/todo.parquet' (FORMAT parquet);
+SELECT grp, labeled_amplicon, count(*) n, count(DISTINCT study_accession) studies FROM '../vertebrates-v0.2.1/todo.parquet' GROUP BY ALL ORDER BY ALL;
+SELECT count(*) n, count(DISTINCT run_accession) d, (SELECT count(*) FROM pick) picked FROM '../vertebrates-v0.2.1/todo.parquet';
+SELECT library_strategy, library_layout, instrument_platform, count(*) n FROM '../vertebrates-v0.2.1/todo.parquet' GROUP BY ALL ORDER BY n DESC LIMIT 6;

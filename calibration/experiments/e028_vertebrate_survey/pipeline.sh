@@ -1,12 +1,12 @@
 #!/bin/bash
 # E028: probe the chunks in ROOT/RUN once the run in ROOT/AFTER has finished. Resumes.
 #   pipeline.sh ROOT [RUN AFTER]     (run from calibration/, fastq-dump on PATH)
-# Part 1 is the default; part 2 is `ROOT vertebrates-amplicon-v0.2.0 vertebrates-v0.2.0`.
+# Part 1 is the default; part 2 is `ROOT vertebrates-amplicon-v0.2.1 vertebrates-v0.2.1`.
 set -euo pipefail
 ROOT=$1
-RUN=$ROOT/${2:-vertebrates-v0.2.0}
-BIN=$ROOT/bin-0.2.0/seqsniff
-AFTER=$ROOT/${3:-olm-2026-12-23-v0.2.0}
+RUN=$ROOT/${2:-vertebrates-v0.2.1}
+BIN=$ROOT/bin-0.2.1/seqsniff
+AFTER=$ROOT/${3:-olm-2026-12-23-v0.2.1}
 exec 9> "$RUN/pipeline.lock"
 flock -n 9 || { echo "already running" >&2; exit 1; }
 echo "$(date -Is) waiting for $AFTER (one job at a time: E011's limit is 64 fetches)"
