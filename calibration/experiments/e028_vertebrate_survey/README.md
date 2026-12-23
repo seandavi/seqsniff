@@ -25,3 +25,11 @@ environmental. Weight amplicon-labeled runs by study. The groups include host-ti
 RNA-Seq, isolates and host genomes filed as metagenomic, which 0.2.0 can't recognize (#47).
 Flags aren't confirmed mislabels: in E025 and E027, WGS, WGA or RNA-Seq called amplicon
 was right in 132 of 134 flags, and other kinds of flag were almost all wrong.
+
+## Part 2: every amplicon-labeled run (`prepare_part2.sql`)
+
+3,454,694 more runs (1,991,453 human, 1,463,241 other vertebrate), so that every run in SRA
+labeled as a human or other vertebrate microbiome gets a verdict: about 5.3M with E026 and
+part 1. It runs last, in random order, with the same binary. Its outputs are in
+`vertebrates-amplicon-v0.2.0/`. At about 375 runs a minute it takes about 6.5 days, plus the
+ENA retry for runs NCBI hasn't mirrored.
