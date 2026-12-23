@@ -68,6 +68,45 @@ impl Default for Options {
     }
 }
 
+/// One sample of reads from a run, decided on its own. A run has up to three: `head`,
+/// `head_deep` (the head again with `adaptive_reads`, near a threshold) and `middle`.
+#[derive(Debug, Clone)]
+pub struct Slice {
+    pub name: &'static str,
+    /// First spot read, counting from 1.
+    pub start: usize,
+    pub verdict: Option<Verdict>,
+    pub features: Features,
+    pub error: Option<String>,
+}
+
+impl Slice {
+    fn new(
+        name: &'static str,
+        start: usize,
+        reads: Result<Vec<Read>>,
+        t: &Thresholds,
+        rc: Option<u64>,
+    ) -> Self {
+        let (features, verdict, error) = match reads {
+            Ok(rs) => {
+                let (mut f, v) = classify(&rs, t, rc);
+                let ilv = signals::rnd(interleaved_frac(&rs), 3);
+                f.insert("interleaved_frac".into(), serde_json::json!(ilv));
+                (f, Some(v), None)
+            }
+            Err(e) => (Features::new(), None, Some(format!("{e:#}"))),
+        };
+        Slice {
+            name,
+            start,
+            verdict,
+            features,
+            error,
+        }
+    }
+}
+
 /// One run's result.
 #[derive(Debug, Clone)]
 pub struct Record {
@@ -84,6 +123,9 @@ pub struct Record {
     pub middle_verdict: String,
     pub features: Features,
     pub error: Option<String>,
+    /// Every sample taken, so any verdict or tier can be recalculated (`--slices`). The
+    /// fields above come from the last head sample that could be read.
+    pub slices: Vec<Slice>,
 }
 
 /// Features and verdict for reads already in hand.
@@ -126,22 +168,17 @@ pub fn interleaved_frac(reads: &[Read]) -> f64 {
     same as f64 / pairs as f64
 }
 
-/// Verdict on `opts.reads` reads from a quarter of the way into a remote NCBI run (E020).
+/// `opts.reads` reads from a quarter of the way into a remote NCBI run (E020).
 /// A quarter, not half: ENA's read_count counts both mates for some runs, so half of it
-/// can be the last spot. None when not applicable or the fetch fails.
-fn middle_verdict(input: &Input, opts: &Options, rc: Option<u64>) -> Option<String> {
+/// can be the last spot. None when not applicable.
+fn middle(input: &Input, opts: &Options, rc: Option<u64>) -> Option<Slice> {
     let Input::Remote(m) = input else { return None };
-    let rc = rc? as usize;
-    if !opts.check_middle || opts.source != RemoteSource::Sra || rc < 2 * opts.reads {
+    let n = rc? as usize;
+    if !opts.check_middle || opts.source != RemoteSource::Sra || n < 2 * opts.reads {
         return None;
     }
-    let rs = reads::fastq_dump(&m.run_accession, opts.reads, rc / 4).ok()?;
-    Some(
-        classify(&rs, &opts.thresholds, Some(rc as u64))
-            .1
-            .verdict
-            .to_string(),
-    )
+    let reads = reads::fastq_dump(&m.run_accession, opts.reads, n / 4);
+    Some(Slice::new("middle", n / 4, reads, &opts.thresholds, rc))
 }
 
 /// Probe one input. Errors are recorded in the result, never raised.
@@ -151,96 +188,31 @@ pub fn probe(input: &Input, opts: &Options, client: &reqwest::blocking::Client) 
         Input::Fastq(p) | Input::Sra(p) => (p.to_string_lossy().into_owned(), None),
     };
     let rc = meta.as_ref().and_then(|m| m.read_count());
-    let first = fetch(input, opts, client).map(|rs| {
-        let (f, v) = classify(&rs, &opts.thresholds, rc);
-        (rs, f, v)
-    });
+    let t = &opts.thresholds;
+    let mut slices = vec![Slice::new("head", 1, fetch(input, opts, client), t, rc)];
     // Adaptive depth (#60): a verdict near a threshold gets a deeper sample (the same run
     // head, more reads) and is decided again. If the deeper fetch fails, the first stands.
-    let first = match first {
-        Ok((_, _, ref v))
-            if opts.adaptive_reads > opts.reads
-                && v.p_stable < opts.thresholds.confidence.min_p_stable =>
-        {
-            let deeper = Options {
-                reads: opts.adaptive_reads,
-                bytes: opts.bytes * opts.adaptive_reads.div_ceil(opts.reads.max(1)),
-                ..opts.clone()
-            };
-            match fetch(input, &deeper, client) {
-                Ok(rs) => {
-                    let (f, v) = classify(&rs, &opts.thresholds, rc);
-                    Ok((rs, f, v))
-                }
-                Err(_) => first,
-            }
-        }
-        other => other,
-    };
-    match first {
-        Ok((rs, features, v)) => {
-            let label_flag = meta
-                .as_ref()
-                .map(|m| decide::label_check(v.verdict, &m.library_strategy))
-                .unwrap_or_default();
-            let control_flag = decide::control_check(&features);
-            let ilv = interleaved_frac(&rs);
-            let mut features = features;
-            features.insert(
-                "interleaved_frac".into(),
-                serde_json::json!(signals::rnd(ilv, 3)),
-            );
-            let len = features
-                .get("read_len_median")
-                .and_then(|x| x.as_f64())
-                .unwrap_or(0.0);
-            let layout_flag = meta
-                .as_ref()
-                .map(|m| {
-                    let files = m.fastq_ftp.split(';').filter(|s| !s.is_empty()).count();
-                    let bps = match (m.base_count.parse::<f64>(), m.read_count.parse::<f64>()) {
-                        (Ok(b), Ok(r)) if r > 0.0 => Some(b / r),
-                        _ => None,
-                    };
-                    decide::layout_check(
-                        &m.library_layout,
-                        &m.instrument_platform,
-                        files,
-                        bps,
-                        len,
-                        ilv,
-                    )
-                })
-                .unwrap_or_default();
-            let middle_verdict = middle_verdict(input, opts, rc).unwrap_or_default();
-            let c = &opts.thresholds.confidence;
-            let platform = meta.as_ref().map_or("", |m| m.instrument_platform.as_str());
-            let unlike = (!platform.is_empty() && !c.train_platforms.iter().any(|p| p == platform))
-                || len < c.train_read_len.0 as f64
-                || len > c.train_read_len.1 as f64;
-            let confidence = if unlike {
-                "unlike-training"
-            } else if !middle_verdict.is_empty() && middle_verdict != v.verdict {
-                "conflicting"
-            } else if v.p_stable < c.min_p_stable {
-                "near-threshold"
-            } else {
-                "clear"
-            };
-            Record {
-                run,
-                meta,
-                verdict: Some(v),
-                label_flag,
-                layout_flag,
-                control_flag,
-                confidence: confidence.into(),
-                middle_verdict,
-                features,
-                error: None,
-            }
-        }
-        Err(e) => Record {
+    if slices[0]
+        .verdict
+        .as_ref()
+        .is_some_and(|v| v.p_stable < t.confidence.min_p_stable)
+        && opts.adaptive_reads > opts.reads
+    {
+        let deeper = Options {
+            reads: opts.adaptive_reads,
+            bytes: opts.bytes * opts.adaptive_reads.div_ceil(opts.reads.max(1)),
+            ..opts.clone()
+        };
+        let reads = fetch(input, &deeper, client);
+        slices.push(Slice::new("head_deep", 1, reads, t, rc));
+    }
+    let head = slices
+        .iter()
+        .rfind(|s| s.verdict.is_some())
+        .unwrap_or(&slices[0])
+        .clone();
+    let Some(v) = head.verdict else {
+        return Record {
             run,
             meta,
             verdict: None,
@@ -250,7 +222,66 @@ pub fn probe(input: &Input, opts: &Options, client: &reqwest::blocking::Client) 
             confidence: String::new(),
             middle_verdict: String::new(),
             features: Features::new(),
-            error: Some(format!("{e:#}")),
-        },
+            error: head.error,
+            slices,
+        };
+    };
+    let features = head.features;
+    let num = |k: &str| features.get(k).and_then(|x| x.as_f64()).unwrap_or(0.0);
+    let (len, ilv) = (num("read_len_median"), num("interleaved_frac"));
+    let label_flag = meta
+        .as_ref()
+        .map(|m| decide::label_check(v.verdict, &m.library_strategy))
+        .unwrap_or_default();
+    let layout_flag = meta
+        .as_ref()
+        .map(|m| {
+            let files = m.fastq_ftp.split(';').filter(|s| !s.is_empty()).count();
+            let bps = match (m.base_count.parse::<f64>(), m.read_count.parse::<f64>()) {
+                (Ok(b), Ok(r)) if r > 0.0 => Some(b / r),
+                _ => None,
+            };
+            decide::layout_check(
+                &m.library_layout,
+                &m.instrument_platform,
+                files,
+                bps,
+                len,
+                ilv,
+            )
+        })
+        .unwrap_or_default();
+    slices.extend(middle(input, opts, rc));
+    let middle_verdict = slices
+        .iter()
+        .find(|s| s.name == "middle")
+        .and_then(|s| s.verdict.as_ref())
+        .map_or(String::new(), |v| v.verdict.to_string());
+    let c = &t.confidence;
+    let platform = meta.as_ref().map_or("", |m| m.instrument_platform.as_str());
+    let unlike = (!platform.is_empty() && !c.train_platforms.iter().any(|p| p == platform))
+        || len < c.train_read_len.0 as f64
+        || len > c.train_read_len.1 as f64;
+    let confidence = if unlike {
+        "unlike-training"
+    } else if !middle_verdict.is_empty() && middle_verdict != v.verdict {
+        "conflicting"
+    } else if v.p_stable < c.min_p_stable {
+        "near-threshold"
+    } else {
+        "clear"
+    };
+    Record {
+        run,
+        meta,
+        label_flag,
+        layout_flag,
+        control_flag: decide::control_check(&features),
+        confidence: confidence.into(),
+        middle_verdict,
+        features,
+        error: None,
+        verdict: Some(v),
+        slices,
     }
 }

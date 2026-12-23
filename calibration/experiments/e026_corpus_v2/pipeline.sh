@@ -1,11 +1,11 @@
 #!/bin/bash
-# E026: E013's survey again with seqsniff 0.2.0. Every step resumes; rerun after a crash.
+# E026: E013's survey again with seqsniff 0.2.1. Every step resumes; rerun after a crash.
 #   pipeline.sh ROOT     (run from calibration/, fastq-dump on PATH)
-# ROOT holds olm/ (catalog parquets), partie/, bin-0.2.0/seqsniff (pinned) and the run dir.
+# ROOT holds olm/ (catalog parquets), partie/, bin-0.2.1/seqsniff (pinned) and the run dir.
 set -euo pipefail
 ROOT=$1
-RUN=$ROOT/olm-2026-12-23-v0.2.0
-BIN=$ROOT/bin-0.2.0/seqsniff
+RUN=$ROOT/olm-2026-12-23-v0.2.1
+BIN=$ROOT/bin-0.2.1/seqsniff
 exec 9> "$RUN/pipeline.lock"
 flock -n 9 || { echo "already running" >&2; exit 1; }
 PY=(uv run python)

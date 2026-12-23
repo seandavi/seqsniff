@@ -58,14 +58,23 @@ def prepare(runs_pq: str, studies_pq: str, outdir: Path) -> None:
     print(f"{d.height} runs ({int(d['gut'].sum())} gut) in {n_chunks} chunks")
 
 
+def outdir_slices(out: Path) -> Path:
+    """Where a chunk's `--slices` table goes: next to chunks/ or retry/, e.g. slices/chunks-00000.tsv.
+    Written before the chunk's own output is renamed into place, so a finished chunk has one."""
+    d = out.parent.parent / "slices"
+    d.mkdir(exist_ok=True)
+    return d / f"{out.parent.name}-{out.name}"
+
+
 def run_chunk(meta: Path, binary: str, reads: str, log: Path) -> str:
     out = meta.with_name(meta.name.replace(".meta.tsv", ".tsv"))
     tmp = out.with_suffix(".tmp")
+    slices = outdir_slices(out)
     for attempt in range(4):
         t0 = time.monotonic()
         with log.open("a") as lf:
             subprocess.run([binary, "--meta", str(meta), "--source", "sra", "-j", str(JOBS), "-n", reads,
-                            "-o", str(tmp)], stderr=lf, check=False)
+                            "-o", str(tmp), "--slices", str(slices)], stderr=lf, check=False)
         if tmp.exists():
             d = pl.read_csv(tmp, separator="\t", infer_schema_length=0)
             err = d["error"].fill_null("")
@@ -170,7 +179,8 @@ def retry(outdir: Path, binary: str) -> None:
             continue
         tmp = out.with_suffix(".tmp")
         with (outdir / "seqsniff.log").open("a") as lf:
-            subprocess.run([binary, "--meta", str(meta), "--source", "ena", "-j", "4", "-o", str(tmp)],
+            subprocess.run([binary, "--meta", str(meta), "--source", "ena", "-j", "4", "-o", str(tmp),
+                            "--slices", str(outdir_slices(out))],
                            stderr=lf, check=False)
         if tmp.exists():
             tmp.rename(out)
@@ -198,6 +208,9 @@ def collect(outdir: Path) -> None:
         except pl.exceptions.InvalidOperationError:
             pass
     d.write_parquet(outdir / "verdicts.parquet")
+    parts = sorted((outdir / "slices").glob("*.tsv"))
+    if parts:  # every sample's features, for recalculating verdicts and tiers
+        pl.scan_csv(parts, separator="\t", infer_schema=False).sink_parquet(outdir / "slices.parquet")
     print(f"{d.height} runs, {int((d['error'].fill_null('') != '').sum())} still errored")
 
 

@@ -58,6 +58,11 @@ struct Cli {
     /// --studies`, which adds group checks).
     #[arg(long)]
     rollup: Option<PathBuf>,
+    /// Write every sample taken from each run here, with its features: the head, the deeper
+    /// head near a threshold, and the slice from inside the run. Verdicts and tiers can be
+    /// recalculated from this file without the reads.
+    #[arg(long)]
+    slices: Option<PathBuf>,
     /// Write a keep-list of shotgun runs (ncbi_accession, biosample) here.
     #[arg(long)]
     keep: Option<PathBuf>,
@@ -225,6 +230,9 @@ fn main() -> Result<()> {
     w.flush()?;
     if let Some(p) = &cli.rollup {
         std::fs::write(p, output::rollup(&records))?;
+    }
+    if let Some(p) = &cli.slices {
+        std::fs::write(p, output::slices_tsv(&records))?;
     }
     if let Some(p) = &cli.keep {
         std::fs::write(p, output::keep_list(&records))?;

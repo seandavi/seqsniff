@@ -1,4 +1,4 @@
-# E026: the Microbiome Repo survey again, with seqsniff 0.2.0
+# E026: the Microbiome Repo survey again, with seqsniff 0.2.1
 
 **Question.** Across the same 981,889 catalog runs as E013, how often do the reads
 contradict the archive's label under the rule evaluated in E025?
@@ -8,9 +8,16 @@ corpus (E015). Its 6.6% flag rate includes known false positives, so it isn't ci
 
 **Status.** Started 2026-12-23. No results yet.
 
+**Restarted 2026-12-23 with 0.2.1.** 0.2.1 decides exactly as 0.2.0 does (identical output on
+203 runs, 46 of them re-sampled) and adds `--slices`: every feature of every sample,
+including the second slice and the first 3,000 reads of re-sampled runs. Verdicts,
+`p_stable` and tiers can be recalculated from `slices.parquet`, and other classifiers can
+be trained on it, without the reads (which aren't kept). The 0.2.0 partial run stays in
+`olm-2026-12-23-v0.2.0/` as a reproducibility check.
+
 **What differs from E013.**
 
-- **Version:** 0.2.0, the rule scored on batch 3 (E025). The binary is pinned.
+- **Version:** 0.2.1, the rule scored on batch 3 (E025). The binary is pinned.
 - **Second slice:** each run is also decided on 3,000 reads from inside the run
   (`middle_verdict`, on by default with `--source sra`), so the confidence tiers can be
   assigned. That roughly doubles the fetches: 640 random runs took 158 s at 64
@@ -23,4 +30,4 @@ shotgun data labeled as amplicon. A flag is a disagreement, not a proven mislabe
 for the paper needs flagged and unflagged studies checked against their Methods.
 
 **Reproduce:** `experiments/e026_corpus_v2/pipeline.sh ROOT` from `calibration/`. Outputs
-stay outside git, in `/data/davsean/seqsniff-corpus/olm-2026-12-23-v0.2.0/` on onclappc02.
+stay outside git, in `/data/davsean/seqsniff-corpus/olm-2026-12-23-v0.2.1/` on onclappc02.

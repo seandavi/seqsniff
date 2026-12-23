@@ -17,7 +17,8 @@ reads contradict the archive's label, in both directions?
   would be about 3.6M runs. This is the first survey data that can show shotgun
   data labeled as amplicon.
 - **Order is random** (a salted md5 of the accession), so a partial run is a fair sample.
-- **Same tool as E026:** the pinned 0.2.0 binary, two slices per run, NCBI. At E026's
+- **Same tool as E026:** the pinned 0.2.1 binary, two slices per run with all their features saved
+  (`slices.parquet`), NCBI. At E026's
   rate, about 2-3 days.
 
 **Reading the results.** Report the no-host group separately; some of it is
@@ -31,5 +32,5 @@ was right in 132 of 134 flags, and other kinds of flag were almost all wrong.
 3,454,694 more runs (1,991,453 human, 1,463,241 other vertebrate), so that every run in SRA
 labeled as a human or other vertebrate microbiome gets a verdict: about 5.3M with E026 and
 part 1. It runs last, in random order, with the same binary. Its outputs are in
-`vertebrates-amplicon-v0.2.0/`. At about 375 runs a minute it takes about 6.5 days, plus the
+`vertebrates-amplicon-v0.2.1/`. At about 375 runs a minute it takes about 6.5 days, plus the
 ENA retry for runs NCBI hasn't mirrored.
