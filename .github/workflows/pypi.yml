@@ -37,13 +37,12 @@ jobs:
 
   sdist:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: PyO3/maturin-action@v1
-        with:
-          working-directory: python
-          command: sdist
-          args: --out dist
+      - uses: astral-sh/setup-uv@v6
+      - run: uvx "maturin>=1.7,<2" sdist --out dist  # maturin-action's sdist hung here
+        working-directory: python
       - uses: actions/upload-artifact@v4
         with:
           name: sdist
