@@ -8,7 +8,11 @@ already in the benchmark or picked before.
 
   pick_studies.py strata SCOPE/runs.parquet TAXDUMP_DIR OUT/strata.parquet
       then count PMC papers per BioProject (pmc_counts.py, run in cdsci-lake)
-  pick_studies.py pick OUT/strata.parquet OUT/pmc_counts.tsv
+  pick_studies.py pick OUT/strata.parquet OUT/pmc_counts.tsv [topup]
+
+`topup`: most WGS- and RNA-labeled picks turned out to be amplicon data or had no usable
+Methods, leaving 7 shotgun and 4 RNA studies. It takes the next studies in those strata,
+in the same order. Added after labeling the first 50 and before scoring any of them.
 """
 
 import sys
@@ -26,6 +30,7 @@ GROUPS = ["rodent", "livestock", "bird", "fish", "other"]
 # label class -> studies per host group. Half of batches 1-3 could be labeled, so 50 picks
 # should give 25-30 studies.
 PLAN = [("WGS", 3), ("AMPLICON", 3), ("RNA", 2), ("OTHER", 1), ("host_organism", 1)]
+TOPUP = [("WGS", 5), ("RNA", 2)]
 TAXA = {"rodent": [9989], "livestock": [9823, 9895, 9788], "bird": [8782], "fish": [7898, 7777]}
 WORDS = {  # for hosts and organism names that aren't taxonomy names ("mouse gut metagenome")
     "rodent": r"\b(mouse|mice|murine|rats?|rodents?|hamsters?|guinea pigs?)\b",
@@ -71,13 +76,13 @@ def strata(scope: str, tax: str, out: str) -> None:
         from '{out}' group by all order by all""").pl())
 
 
-def pick(strata_pq: str, counts: str) -> None:
+def pick(strata_pq: str, counts: str, topup: str = "") -> None:
     r = pl.read_parquet(strata_pq)
     paper = set(pl.read_csv(counts, separator="\t").filter(pl.col("papers") >= 1)["accession"])
     used = set(pl.read_csv(BENCH / "candidates.tsv", separator="\t")["study"])
     n = r.group_by("host_group", "label", "bioproject").len().filter(pl.col("len") >= MIN_RUNS)
     rows: list[dict] = []
-    for label, k in PLAN:
+    for label, k in TOPUP if topup else PLAN:
         for g in GROUPS:
             c = n.filter((pl.col("host_group") == g) & (pl.col("label") == label))["bioproject"].to_list()
             ok = sorted((s for s in c if s in paper and s not in used), key=lambda s: zlib.crc32(s.encode()))
@@ -87,7 +92,7 @@ def pick(strata_pq: str, counts: str) -> None:
     out = pl.DataFrame(rows).join(
         r.group_by(study="bioproject").agg(runs=pl.len(), platforms=pl.col("platform").unique().sort().str.join(",")),
         on="study")
-    out.write_csv(HERE / "picked_studies.tsv", separator="\t")
+    out.write_csv(HERE / f"picked_studies{'_topup' if topup else ''}.tsv", separator="\t")
     with pl.Config(tbl_rows=60):
         print(out)
 

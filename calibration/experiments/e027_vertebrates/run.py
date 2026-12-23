@@ -22,7 +22,8 @@ BATCH = "E027 batch 4"
 
 d = pl.read_csv(HERE / "../../../benchmark/features.tsv", separator="\t", infer_schema_length=None).filter(
     pl.col("verified").fill_null("").str.contains(BATCH, literal=True))
-picks = pl.read_csv(HERE / "picked_studies.tsv", separator="\t").select(study_accession="study", host_group="host_group")
+picks = pl.concat([pl.read_csv(f, separator="\t") for f in sorted(HERE.glob("picked_studies*.tsv"))]).select(
+    study_accession="study", host_group="host_group")
 d = d.join(picks, on="study_accession", how="left")
 
 
