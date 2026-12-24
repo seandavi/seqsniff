@@ -1,7 +1,7 @@
 """The v1 decision rule (issue #8) and the label check (issue #7).
 
 Rules apply in order: low-info, metatranscriptome by LSU, amplicon, metatranscriptome
-by strand, mixed, shotgun. Every
+by strand, mixed, metatranscriptome by small RNAs, then by random priming, shotgun. Every
 verdict comes with the reason that decided it. Thresholds live in thresholds.toml.
 """
 
@@ -126,6 +126,19 @@ def decide(f: dict, t: dict[str, Any], read_count: int | None = None) -> dict[st
             | {
                 "verdict": "metatranscriptome",
                 "reason": f"{srna:.1%} small-RNA reads (tmRNA, 6S, RNase P, SRP): an RNA library",
+            }
+        )
+    # Random priming (E031): cDNA made with random hexamers has a fixed base bias at read
+    # starts; a library leader (E023) would distort it. p_stable has no term for these: they
+    # are scores, not shares of reads.
+    gc, hexamer = _num(f, "start_gc_delta"), _num(f, "hexamer_score")
+    leader = _num(f, "anchor_frac") >= 0.01 and 0 <= _num(f, "anchor_downstream_frac", -1) < 0.05
+    if gc >= rna["min_start_gc_delta"] and hexamer >= rna["min_hexamer_score"] and not leader:
+        return done(
+            out
+            | {
+                "verdict": "metatranscriptome",
+                "reason": f"read starts show random-hexamer priming (score {hexamer:.2f}): an RNA library",
             }
         )
     return done(

@@ -183,9 +183,10 @@ verdict, and the verdict's `reason` column names the check. Thresholds are in
 | 4 | rRNA reads on one strand (away from the common start) | `\|plus − 0.5\| × 2 ≥ 0.85`, ≥ 20 reads | `metatranscriptome` |
 | 5 | `amplicon_frac` | ≥ 0.1 | `mixed` |
 | 6 | Reads from always-expressed bacterial small RNAs (tmRNA, 6S, RNase P, SRP; `srna_frac`, E018) | ≥ 1% | `metatranscriptome` |
-| 7 | Otherwise | | `shotgun` |
+| 7 | Random-hexamer priming at read starts, no library leader (`start_gc_delta`, `hexamer_score`, E031) | ≥ 0.03 and ≥ 0.30 | `metatranscriptome` |
+| 8 | Otherwise | | `shotgun` |
 
-*Table 1. The decision rule, with its thresholds. Figure 2 predates check 6 (E018).*
+*Table 1. The decision rule, with its thresholds. Figure 2 predates checks 6 (E018) and 7 (E031).*
 
 **Why this order.**
 - LSU comes before the amplicon check: an RNA library can be half SSU rRNA and would
@@ -254,6 +255,7 @@ One row per run (`--format tsv`, the default, or `--format json` for JSON lines)
 | `gc_mean`, `gc_sd`, `start_entropy` | Composition, and per-cycle base entropy over the first 30 cycles |
 | `interleaved_frac` | Share of adjacent read pairs that share a spot name (about 1 for an interleaved paired FASTQ) |
 | `phix_frac`, `syndna_frac` | Reads that are PhiX174, or synDNA spike-ins (exact 21-mers) |
+| `start_gc_delta`, `hexamer_score` | Random-hexamer priming, the mark of cDNA (E031): extra GC in read cycles 1-6 over the read body, less any in cycles 7-12; and the weight of the hexamer signature in the start profile, about 1 in a random-primed library and 0 otherwise. Each alone is fooled by some DNA kits, so the rule needs both |
 
 `--slices FILE` writes one row per sample of reads taken from each run (`head`, `head_deep`
 when a run near a threshold is read deeper, `middle`), with its own verdict, every

@@ -1,6 +1,6 @@
 [package]
 name = "seqsniff"
-version = "0.2.2"
+version = "0.3.0"
 edition = "2021"
 rust-version = "1.82"
 description = "What is this sequencing library, really? Reads a few thousand reads per run and says shotgun, amplicon, mixed, metatranscriptome or low-info."
@@ -9,7 +9,7 @@ repository = "https://github.com/seandavi/seqsniff"
 readme = "README.md"
 keywords = ["bioinformatics", "sequencing", "metagenomics", "amplicon", "sra"]
 categories = ["command-line-utilities", "science"]
-include = ["/src/**", "/reference/*.u64", "/reference/ecoli_16S.fa", "/reference/README.md", "/thresholds.toml", "/README.md", "/LICENSE"]
+include = ["/src/**", "/reference/*.u64", "/reference/start_signatures.tsv", "/reference/ecoli_16S.fa", "/reference/README.md", "/thresholds.toml", "/README.md", "/LICENSE"]
 
 [dependencies]
 anyhow = "1"

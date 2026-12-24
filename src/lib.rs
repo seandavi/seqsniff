@@ -10,6 +10,7 @@ pub mod crosscheck;
 pub mod decide;
 pub mod ena;
 pub mod output;
+pub mod priming;
 pub mod reads;
 pub mod rrna;
 pub mod signals;

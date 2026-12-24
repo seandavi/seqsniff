@@ -40,3 +40,4 @@ A lab notebook for the calibration work. Each experiment is a directory `eNNN_<s
 | [E028](e028_vertebrate_survey/) | The survey widened from the catalog to vertebrate microbiomes | Queued behind E026. |
 | [E029](e029_random_forest/) | Would a random forest on the same features beat the rule? | A little: 0.958 vs 0.936 (batch 3) and 0.982 vs 0.962 (batch 4), mostly on metatranscriptomes. Untested on mixed runs. |
 | [E030](e030_rna_panel/) | Can a new signal find more RNA? Two models asked separately | Yes: random-hexamer priming at read starts. Each proposal alone adds false RNA calls; requiring both finds 137 of 156 RNA runs (rule: 116) in batches 3+4 with none added. Exploratory; needs a new batch. |
+| [E031](e031_priming/) | Does random-priming at read starts work as a second RNA signal on a new batch? | Yes, modestly: 126 of 152 RNA runs found (rule: 117), no false call on 413 others in 38 unseen studies. Shipped in 0.3.0. Random-primed DNA untested. |

@@ -38,10 +38,21 @@ pub struct Rna {
     /// config files without it get the shipped value.
     #[serde(default = "default_min_srna_frac")]
     pub min_srna_frac: f64,
+    /// Random-priming evidence that makes an otherwise-shotgun run RNA; both must be met (E031).
+    #[serde(default = "default_min_start_gc_delta")]
+    pub min_start_gc_delta: f64,
+    #[serde(default = "default_min_hexamer_score")]
+    pub min_hexamer_score: f64,
 }
 
 fn default_min_srna_frac() -> f64 {
     0.01
+}
+fn default_min_start_gc_delta() -> f64 {
+    0.03
+}
+fn default_min_hexamer_score() -> f64 {
+    0.30
 }
 
 /// Sampling-uncertainty settings (#60).
@@ -100,7 +111,7 @@ fn pct(x: f64, decimals: usize) -> String {
 }
 
 /// Rules in order: low-info, metatranscriptome by LSU, amplicon, metatranscriptome by
-/// strand, mixed, metatranscriptome by small RNAs, shotgun. The first that matches gives the verdict and the reason.
+/// strand, mixed, metatranscriptome by small RNAs, then by random priming, shotgun. The first that matches gives the verdict and the reason.
 pub fn decide(f: &Features, t: &Thresholds, read_count: Option<u64>) -> Verdict {
     let amp = num(f, "amplicon_read_frac", 0.0);
     // Every read-fraction comparison on the way to the verdict, as the chance it keeps its
@@ -218,6 +229,23 @@ pub fn decide(f: &Features, t: &Thresholds, read_count: Option<u64>) -> Verdict 
             &stable,
         );
     }
+    // Random priming (E031): cDNA made with random hexamers has a fixed base bias at read starts.
+    // A library leader (E023) would distort it. These are scores, not shares of reads, so
+    // p_stable has no term for them.
+    let (gc, hexamer) = (num(f, "start_gc_delta", 0.0), num(f, "hexamer_score", 0.0));
+    let leader = num(f, "anchor_frac", 0.0) >= 0.01
+        && (0.0..0.05).contains(&num(f, "anchor_downstream_frac", -1.0));
+    if gc >= t.metatranscriptome.min_start_gc_delta
+        && hexamer >= t.metatranscriptome.min_hexamer_score
+        && !leader
+    {
+        return v(
+            "metatranscriptome",
+            format!("read starts show random-hexamer priming (score {hexamer:.2}): an RNA library"),
+            "",
+            &stable,
+        );
+    }
     v(
         "shotgun",
         format!("random read starts; {} amplicon-like reads", pct(amp, 1)),
@@ -287,6 +315,14 @@ mod tests {
             "low-info"
         );
         assert_eq!(decide(&base(), &t, Some(40)).verdict, "low-info");
+        // Priming needs both measures, and no library leader.
+        let mut f = with("hexamer_score", json!(0.6));
+        assert_eq!(decide(&f, &t, None).verdict, "shotgun");
+        f.insert("start_gc_delta".into(), json!(0.05));
+        assert_eq!(decide(&f, &t, None).verdict, "metatranscriptome");
+        f.insert("anchor_frac".into(), json!(0.4));
+        f.insert("anchor_downstream_frac".into(), json!(0.01));
+        assert_eq!(decide(&f, &t, None).verdict, "shotgun");
     }
 
     #[test]
