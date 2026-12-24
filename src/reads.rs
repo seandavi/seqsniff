@@ -3,7 +3,7 @@
 //! Every source returns at most `n` complete records. The parsing rules mirror
 //! `calibration/src/seqsniff_cal/reads.py` so features match the calibration exactly.
 
-use anyhow::{bail, Context, Result};
+use anyhow::{anyhow, bail, Context, Result};
 use flate2::read::MultiGzDecoder;
 use std::collections::HashSet;
 use std::io::Read as _;
@@ -186,26 +186,103 @@ pub fn local_fastq(path: &Path, n: usize) -> Result<Vec<Read>> {
 /// Read 1 of `n` spots from spot `start`, via sra-tools `fastq-dump` on PATH. Works on
 /// local `.sra` files and on accessions (NCBI serves only the blobs it needs).
 pub fn fastq_dump(acc_or_path: &str, n: usize, start: usize) -> Result<Vec<Read>> {
+    let (from, to) = (start.to_string(), (start + n - 1).to_string());
     let args = [
-        "-N".to_string(),
-        start.to_string(),
-        "-X".to_string(),
-        (start + n - 1).to_string(),
-        "-Z".into(),
-        "--split-spot".into(),
-        "--readids".into(),
-        "--skip-technical".into(),
-        acc_or_path.to_string(),
+        "-N",
+        &from,
+        "-X",
+        &to,
+        "-Z",
+        "--split-spot",
+        "--readids",
+        "--skip-technical",
+        acc_or_path,
     ];
+    let text = sra_tool("fastq-dump", &args)?;
+    Ok(first_read_per_spot(parse_fastq(text.lines(), 4 * n), n))
+}
+
+/// Whether a `fastq-dump` error won't go away on retry: the run isn't at NCBI (e.g. ENA-only)
+/// or is access-controlled (dbGaP). These fail in seconds, and retrying them with backoff
+/// only holds a slot.
+fn is_permanent(stderr: &str) -> bool {
+    stderr.contains("item not found") || stderr.contains("Access denied")
+}
+
+/// `n` spots from each of `starts` in one NCBI run, as one list of reads per start: the first
+/// biological read of each spot, as [`fastq_dump`] gives.
+///
+/// `vdb-dump` fetches only the columns it is asked for. `fastq-dump` always opens the read
+/// names too, and in recent loads (sharq, e.g. most new DNBSEQ and ENA runs) that downloads a
+/// name index for the whole run: 540 MB for 3,000 reads of ERR13721236, against 0.7 MB here.
+/// One call also covers both the head and the slice from inside the run.
+pub fn vdb_slices(run: &str, n: usize, starts: &[usize]) -> Result<Vec<Vec<Read>>> {
+    let ranges: Vec<String> = starts
+        .iter()
+        .map(|s| format!("{s}-{}", s + n - 1))
+        .collect();
+    let args = [
+        "--row_id_on",
+        "-R",
+        &ranges.join(","),
+        "-C",
+        "READ,(INSDC:quality:text:phred_33)QUALITY,READ_START,READ_LEN,READ_TYPE",
+        "-f",
+        "tab",
+        run,
+    ];
+    let text = sra_tool("vdb-dump", &args)?;
+    let mut out = vec![Vec::new(); starts.len()];
+    for line in text.lines() {
+        let (row, read) = parse_vdb_row(run, line)
+            .ok_or_else(|| anyhow!("vdb-dump: unexpected row for {run}: {line:.80}"))?;
+        // Ranges can overlap in a small run, and vdb-dump then prints a row once.
+        for (slice, &start) in out.iter_mut().zip(starts) {
+            if (start..start + n).contains(&row) {
+                slice.extend(read.clone());
+            }
+        }
+    }
+    Ok(out)
+}
+
+/// One `vdb-dump` row: its spot number, and its first biological read (None if it has none).
+fn parse_vdb_row(run: &str, line: &str) -> Option<(usize, Option<Read>)> {
+    let c: Vec<&str> = line.split('\t').collect();
+    let [row, seq, qual, start, len, kind] = c[..] else {
+        return None;
+    };
+    let row = row.parse().ok()?;
+    let numbers =
+        |s: &str| -> Option<Vec<usize>> { s.split(',').map(|x| x.trim().parse().ok()).collect() };
+    let (start, len) = (numbers(start)?, numbers(len)?);
+    let first = start
+        .into_iter()
+        .zip(len)
+        .zip(kind.split(','))
+        .find(|((_, l), k)| *l > 0 && k.contains("BIOLOGICAL"));
+    let Some(((s, l), _)) = first else {
+        return Some((row, None));
+    };
+    let read = Read {
+        name: format!("{run}.{row}.1"),
+        seq: seq.get(s..s + l)?.to_string(),
+        qual: qual.get(s..s + l)?.to_string(),
+    };
+    Some((row, Some(read)))
+}
+
+/// Run an sra-tools program and return its output, retrying with backoff unless the error is
+/// permanent.
+fn sra_tool(tool: &str, args: &[&str]) -> Result<String> {
     let mut last = String::new();
     for attempt in 0..4 {
-        match Command::new("fastq-dump").args(&args).output() {
+        match Command::new(tool).args(args).output() {
             Ok(o) if o.status.success() => {
-                let text = String::from_utf8_lossy(&o.stdout);
-                return Ok(first_read_per_spot(parse_fastq(text.lines(), 4 * n), n));
+                return Ok(String::from_utf8_lossy(&o.stdout).into_owned())
             }
             Ok(o) => last = String::from_utf8_lossy(&o.stderr).trim().to_string(),
-            Err(e) => bail!("fastq-dump is not available: {e}"),
+            Err(e) => bail!("{tool} is not available: {e}"),
         }
         if is_permanent(&last) {
             break;
@@ -214,17 +291,8 @@ pub fn fastq_dump(acc_or_path: &str, n: usize, start: usize) -> Result<Vec<Read>
             std::thread::sleep(Duration::from_secs(5 << attempt));
         }
     }
-    bail!(
-        "fastq-dump failed: {}",
-        &last[last.len().saturating_sub(200)..]
-    )
-}
-
-/// Whether a `fastq-dump` error won't go away on retry: the run isn't at NCBI (e.g. ENA-only)
-/// or is access-controlled (dbGaP). These fail in seconds, and retrying them with backoff
-/// only holds a slot.
-fn is_permanent(stderr: &str) -> bool {
-    stderr.contains("item not found") || stderr.contains("Access denied")
+    let tail: String = last.chars().rev().take(200).collect();
+    bail!("{tool} failed: {}", tail.chars().rev().collect::<String>())
 }
 
 /// Keep the first biological read of each spot (read 1; for 454, the read after the
@@ -316,5 +384,24 @@ mod tests {
             r.iter().map(|x| x.name.as_str()).collect::<Vec<_>>(),
             ["S.1.1 x", "S.2.4 y"]
         );
+    }
+
+    #[test]
+    fn vdb_rows() {
+        let bio = "SRA_READ_TYPE_BIOLOGICAL";
+        let tech = "SRA_READ_TYPE_TECHNICAL";
+        // 454: the key is technical, so the read starts after it.
+        let line =
+            format!("7\tTCAGACGT\tIIIIABCD\t0, 4\t4, 4\t{tech}, {bio}|SRA_READ_TYPE_FORWARD");
+        let (row, read) = parse_vdb_row("S", &line).unwrap();
+        let read = read.unwrap();
+        assert_eq!((row, read.name.as_str()), (7, "S.7.1"));
+        assert_eq!((read.seq.as_str(), read.qual.as_str()), ("ACGT", "ABCD"));
+        // An empty first mate is passed over; a spot with no biological read gives none.
+        let line = format!("8\tACGT\tIIII\t0, 0\t0, 4\t{bio}, {bio}");
+        assert_eq!(parse_vdb_row("S", &line).unwrap().1.unwrap().seq, "ACGT");
+        let line = format!("9\tACGT\tIIII\t0\t4\t{tech}");
+        assert!(parse_vdb_row("S", &line).unwrap().1.is_none());
+        assert!(parse_vdb_row("S", "garbage").is_none());
     }
 }

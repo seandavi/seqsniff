@@ -38,7 +38,7 @@ pub enum Input {
 pub enum RemoteSource {
     /// HTTP range request for the start of ENA's FASTQ.
     Ena,
-    /// NCBI via `fastq-dump` (sra-tools on PATH).
+    /// NCBI, with `vdb-dump` (sra-tools on PATH; SOLiD runs with `fastq-dump`).
     Sra,
 }
 
@@ -141,6 +141,10 @@ fn fetch(input: &Input, opts: &Options, client: &reqwest::blocking::Client) -> R
         Input::Fastq(p) => reads::local_fastq(p, opts.reads),
         Input::Sra(p) => reads::fastq_dump(&p.to_string_lossy(), opts.reads, 1),
         Input::Remote(m) => match opts.source {
+            RemoteSource::Sra if !color_space(m) => {
+                let one = reads::vdb_slices(&m.run_accession, opts.reads, &[1])?;
+                Ok(one.into_iter().next().unwrap_or_default())
+            }
             RemoteSource::Sra => reads::fastq_dump(&m.run_accession, opts.reads, 1),
             RemoteSource::Ena => {
                 let url = m.first_fastq().ok_or_else(|| {
@@ -169,17 +173,51 @@ pub fn interleaved_frac(reads: &[Read]) -> f64 {
     same as f64 / pairs as f64
 }
 
-/// `opts.reads` reads from a quarter of the way into a remote NCBI run (E020).
-/// A quarter, not half: ENA's read_count counts both mates for some runs, so half of it
-/// can be the last spot. None when not applicable.
-fn middle(input: &Input, opts: &Options, rc: Option<u64>) -> Option<Slice> {
-    let Input::Remote(m) = input else { return None };
+/// SOLiD runs are stored in color space, which `fastq-dump` prints as such and `vdb-dump`
+/// converts to bases. The benchmark's SOLiD runs were read as `fastq-dump` gives them.
+fn color_space(m: &RunMeta) -> bool {
+    m.instrument_platform == "ABI_SOLID"
+}
+
+/// Where to read a second slice of a remote NCBI run (E020): a quarter of the way in. Not half:
+/// ENA's read_count counts both mates for some runs, so half of it can be the last spot. None
+/// when not applicable.
+fn middle_start(opts: &Options, rc: Option<u64>) -> Option<usize> {
     let n = rc? as usize;
-    if !opts.check_middle || opts.source != RemoteSource::Sra || n < 2 * opts.reads {
-        return None;
+    (opts.check_middle && opts.source == RemoteSource::Sra && n >= 2 * opts.reads).then_some(n / 4)
+}
+
+/// The head of a run, and its second slice where there is one to read.
+fn head_and_middle(
+    input: &Input,
+    opts: &Options,
+    client: &reqwest::blocking::Client,
+    rc: Option<u64>,
+) -> (Slice, Option<Slice>) {
+    let slice = |name, start, reads| Slice::new(name, start, reads, &opts.thresholds, rc);
+    let Input::Remote(m) = input else {
+        return (slice("head", 1, fetch(input, opts, client)), None);
+    };
+    let run = &m.run_accession;
+    match middle_start(opts, rc) {
+        // One call reads both.
+        Some(at) if !color_space(m) => match reads::vdb_slices(run, opts.reads, &[1, at]) {
+            Ok(mut both) => {
+                let second = both.pop().unwrap_or_default();
+                let first = both.pop().unwrap_or_default();
+                let middle = slice("middle", at, Ok(second));
+                (slice("head", 1, Ok(first)), Some(middle))
+            }
+            Err(e) => (slice("head", 1, Err(e)), None),
+        },
+        at => {
+            let head = slice("head", 1, fetch(input, opts, client));
+            let middle = at
+                .filter(|_| head.verdict.is_some())
+                .map(|at| slice("middle", at, reads::fastq_dump(run, opts.reads, at)));
+            (head, middle)
+        }
     }
-    let reads = reads::fastq_dump(&m.run_accession, opts.reads, n / 4);
-    Some(Slice::new("middle", n / 4, reads, &opts.thresholds, rc))
 }
 
 /// Probe one input. Errors are recorded in the result, never raised.
@@ -190,7 +228,8 @@ pub fn probe(input: &Input, opts: &Options, client: &reqwest::blocking::Client) 
     };
     let rc = meta.as_ref().and_then(|m| m.read_count());
     let t = &opts.thresholds;
-    let mut slices = vec![Slice::new("head", 1, fetch(input, opts, client), t, rc)];
+    let (head, middle) = head_and_middle(input, opts, client, rc);
+    let mut slices = vec![head];
     // Adaptive depth (#60): a verdict near a threshold gets a deeper sample (the same run
     // head, more reads) and is decided again. If the deeper fetch fails, the first stands.
     if slices[0]
@@ -252,7 +291,7 @@ pub fn probe(input: &Input, opts: &Options, client: &reqwest::blocking::Client) 
             )
         })
         .unwrap_or_default();
-    slices.extend(middle(input, opts, rc));
+    slices.extend(middle);
     let middle_verdict = slices
         .iter()
         .find(|s| s.name == "middle")

@@ -15,10 +15,10 @@ including the second slice and the first 3,000 reads of re-sampled runs. Verdict
 be trained on it, without the reads (which aren't kept). The 0.2.0 partial run stays in
 `olm-2026-12-23-v0.2.0/` as a reproducibility check.
 
-**Switched to 0.2.2 on 2026-12-24, partway.** 0.2.2 gives the same verdicts (identical output on
-all 2,550 benchmark runs) and adds base counts by read cycle to `--slices`, which E030's
-priming signal needs. Chunks finished before the switch are probed again, for their counts,
-in `catalog-recount-v0.2.2/`, after E028 part 1. Use the recount's `slices.parquet` for those runs.
+**Restarted on 0.3.1, 2026-12-24.** 0.3.1 fetches about 1 MB per run where `fastq-dump` sometimes fetched
+gigabytes (E032), so redoing the 150 finished chunks costs hours, and the whole survey is one version.
+It has the priming check (E031) and saves base counts by read cycle. The chunks made with 0.2.1 and 0.2.2 are
+in `superseded-0.2/`. Earlier notes here about 0.2.x describe those.
 
 **What differs from E013.**
 
