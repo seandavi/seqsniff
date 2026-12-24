@@ -39,3 +39,4 @@ A lab notebook for the calibration work. Each experiment is a directory `eNNN_<s
 | [E027](e027_vertebrates/) | Does the rule hold on non-human vertebrates? | 719 runs, 59 unseen studies: accuracy 0.962 (CI 0.922-0.990). All 120 mislabeled runs flagged; 6 of 29 verifiable WGS-labeled studies are amplicon. |
 | [E028](e028_vertebrate_survey/) | The survey widened from the catalog to vertebrate microbiomes | Queued behind E026. |
 | [E029](e029_random_forest/) | Would a random forest on the same features beat the rule? | A little: 0.958 vs 0.936 (batch 3) and 0.982 vs 0.962 (batch 4), mostly on metatranscriptomes. Untested on mixed runs. |
+| [E030](e030_rna_panel/) | Can a new signal find more RNA? Two models asked separately | Yes: random-hexamer priming at read starts. Each proposal alone adds false RNA calls; requiring both finds 137 of 156 RNA runs (rule: 116) in batches 3+4 with none added. Exploratory; needs a new batch. |
