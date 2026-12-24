@@ -15,6 +15,11 @@ including the second slice and the first 3,000 reads of re-sampled runs. Verdict
 be trained on it, without the reads (which aren't kept). The 0.2.0 partial run stays in
 `olm-2026-12-23-v0.2.0/` as a reproducibility check.
 
+**Switched to 0.2.2 on 2026-12-24, partway.** 0.2.2 gives the same verdicts (identical output on
+all 2,550 benchmark runs) and adds base counts by read cycle to `--slices`, which E030's
+priming signal needs. Chunks finished before the switch are probed again, for their counts,
+in `catalog-recount-v0.2.2/`, after E028 part 1. Use the recount's `slices.parquet` for those runs.
+
 **What differs from E013.**
 
 - **Version:** 0.2.1, the rule scored on batch 3 (E025). The binary is pinned.

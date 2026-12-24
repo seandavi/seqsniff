@@ -42,6 +42,7 @@ some whole-genome amplification) should look like RNA to both; neither set tests
 
 **Next, if adopted.** Reduce the two priming scores to one signal, port it, then score a new batch.
 The surveys can't be rescored for it from saved features: it needs base counts by read cycle, which
-`--slices` doesn't hold yet.
+`--slices` holds from 0.2.2 on (`from_counts.py` rebuilds both priming scores from them, within
+0.0005 on all 2,550 benchmark runs).
 
 The scripts have the original paths under `/data/davsean/seqsniff-rna-panel/`.

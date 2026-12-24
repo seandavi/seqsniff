@@ -256,8 +256,9 @@ One row per run (`--format tsv`, the default, or `--format json` for JSON lines)
 | `phix_frac`, `syndna_frac` | Reads that are PhiX174, or synDNA spike-ins (exact 21-mers) |
 
 `--slices FILE` writes one row per sample of reads taken from each run (`head`, `head_deep`
-when a run near a threshold is read deeper, `middle`), with its own verdict and every
-feature, so verdicts and tiers can be recalculated without the reads.
+when a run near a threshold is read deeper, `middle`), with its own verdict, every
+feature, and base counts by read cycle (`start_counts`: `A,C,G,T` for cycles 1-30, then 31-300
+pooled), so verdicts and tiers can be recalculated without the reads.
 `--rollup FILE` writes counts by verdict per study. `--keep FILE` writes the shotgun
 runs as `ncbi_accession` and `biosample` columns, sorted by BioSample, for pipelines
 such as nextflow_telemetry's `nf-client add-samples`.
