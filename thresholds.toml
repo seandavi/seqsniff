@@ -14,6 +14,7 @@ min_informative_frac = 0.5  # share of reads with an insert of at least 30 bp
 
 [amplicon]
 min_amplicon_frac = 0.5   # amplicon_read_frac at or above this: amplicon
+min_its_primer_frac = 0.2 # ITS primers in at least this share: LSU reads are ITS2, not RNA (#86)
 
 [mixed]
 min_amplicon_frac = 0.1   # amplicon_read_frac at or above this (and below amplicon): mixed

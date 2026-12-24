@@ -1,6 +1,6 @@
 """The v1 decision rule (issue #8) and the label check (issue #7).
 
-Rules apply in order: low-info, metatranscriptome by LSU, amplicon, metatranscriptome
+Rules apply in order: low-info, metatranscriptome by LSU (unless ITS primers say amplicon), amplicon, metatranscriptome
 by strand, mixed, metatranscriptome by small RNAs, then by random priming, shotgun. Every
 verdict comes with the reason that decided it. Thresholds live in thresholds.toml.
 """
@@ -81,17 +81,19 @@ def decide(f: dict, t: dict[str, Any], read_count: int | None = None) -> dict[st
     # LSU (23S/28S) reads first: amplicon libraries have none (E002), while RNA libraries
     # can be half SSU rRNA, which would otherwise pass for amplicon reads.
     lsu = _num(f, "rrna_lsu_frac")
+    amplicon = {
+        "verdict": "amplicon",
+        "target": target,
+        "reason": f"{amp:.0%} of reads look amplicon-derived",
+    }
     if ge(lsu, rna["min_lsu_frac"]):
+        # ITS2 k-mers are in the LSU sketch, so ITS2 amplicons score as LSU (#86).
+        its = _num(f, "primer_ITS_frac")
+        if ge(its, am["min_its_primer_frac"]) and ge(amp, am["min_amplicon_frac"]):
+            return done(out | amplicon)
         return done(out | {"verdict": "metatranscriptome", "reason": f"{lsu:.1%} LSU rRNA reads"})
     if ge(amp, am["min_amplicon_frac"]):
-        return done(
-            out
-            | {
-                "verdict": "amplicon",
-                "target": target,
-                "reason": f"{amp:.0%} of reads look amplicon-derived",
-            }
-        )
+        return done(out | amplicon)
     mapped, plus = _num(f, "rrna_mapped_reads"), _num(f, "rrna_plus_frac", -1)
     stranded = (
         mapped >= rna["min_mapped_reads"] and abs(plus - 0.5) * 2 >= 1 - rna["max_strand_balance"]
