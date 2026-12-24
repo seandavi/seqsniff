@@ -27,6 +27,9 @@ RNA-Seq, isolates and host genomes filed as metagenomic, which 0.2.0 can't recog
 Flags aren't confirmed mislabels: in E025 and E027, WGS, WGA or RNA-Seq called amplicon
 was right in 132 of 134 flags, and other kinds of flag were almost all wrong.
 
+**Version.** Both parts run on 0.2.2, which also saves base counts by read cycle (E030). The run
+folders keep the name `v0.2.1` they were set up with; `manifest.json` has the version used.
+
 ## Part 2: every amplicon-labeled run (`prepare_part2.sql`)
 
 3,454,694 more runs (1,991,453 human, 1,463,241 other vertebrate), so that every run in SRA

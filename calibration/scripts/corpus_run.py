@@ -210,7 +210,9 @@ def collect(outdir: Path) -> None:
     d.write_parquet(outdir / "verdicts.parquet")
     parts = sorted((outdir / "slices").glob("*.tsv"))
     if parts:  # every sample's features, for recalculating verdicts and tiers
-        pl.scan_csv(parts, separator="\t", infer_schema=False).sink_parquet(outdir / "slices.parquet")
+        # diagonal: chunks written before 0.2.2 have no start_counts columns
+        pl.concat([pl.scan_csv(p, separator="\t", infer_schema=False) for p in parts],
+                  how="diagonal").sink_parquet(outdir / "slices.parquet")
     print(f"{d.height} runs, {int((d['error'].fill_null('') != '').sum())} still errored")
 
 
