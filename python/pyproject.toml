@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "seqsniff"
-version = "0.3.1"
+version = "0.3.2"
 description = "What is this sequencing library, really? Shotgun, amplicon, mixed, metatranscriptome or low-info, from a few thousand reads."
 readme = "README.md"
 license = { text = "MIT" }

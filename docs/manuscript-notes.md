@@ -140,6 +140,8 @@ carries its reason.
 
 ## Limits to state
 
+- **Fungal ITS2 amplicons with trimmed primers** can be called RNA: the LSU sketch contains ITS2
+  k-mers, and only ITS primers override it (#86). The benchmark has no fungal ITS2 study.
 - Labels are model-proposed and agent-reviewed; a human spot-check is pending.
 - Low-biomass, host-depleted deposits (e.g. plasma cfDNA with host reads removed before
   upload) keep mostly contaminant microbial reads; their verdicts describe the remainder,

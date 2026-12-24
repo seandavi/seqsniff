@@ -23,6 +23,8 @@ def test_rule_order():
     assert v(amplicon_read_frac=0.98, target_call="16S V4|V4-V5") == "amplicon"
     assert v(amplicon_read_frac=0.3) == "mixed"
     assert v(amplicon_read_frac=0.5, rrna_lsu_frac=0.3) == "metatranscriptome"  # LSU first
+    assert v(amplicon_read_frac=0.5, rrna_lsu_frac=0.3, primer_ITS_frac=0.5) == "amplicon"  # #86
+    assert v(rrna_lsu_frac=0.3, primer_ITS_frac=0.5) == "metatranscriptome"
     assert v(rrna_plus_frac=0.01) == "metatranscriptome"  # stranded RNA
     assert v(informative_frac=0.2) == "low-info"
     assert decide(BASE, T, read_count=40)["verdict"] == "low-info"
