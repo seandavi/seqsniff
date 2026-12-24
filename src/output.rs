@@ -52,6 +52,8 @@ pub const FEATURE_COLUMNS: &[&str] = &[
     "interleaved_frac",
     "phix_frac",
     "syndna_frac",
+    "start_gc_delta",
+    "hexamer_score",
 ];
 
 /// Extra columns of `--slices` only: raw base counts by read cycle (`signals::start_counts`),

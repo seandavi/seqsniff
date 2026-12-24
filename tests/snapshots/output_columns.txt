@@ -65,3 +65,5 @@ start_entropy
 interleaved_frac
 phix_frac
 syndna_frac
+start_gc_delta
+hexamer_score
