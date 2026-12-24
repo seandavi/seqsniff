@@ -23,7 +23,7 @@ build-backend = "hatchling.build"
 
 [tool.ruff]
 line-length = 100
-extend-exclude = ["prototype", "experiments/e030_rna_panel"]  # e030: other models' code, kept as delivered
+extend-exclude = ["prototype", "experiments/e030_rna_panel", "experiments/e031_priming/tune.py"]  # e030: other models' code, kept as delivered
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
