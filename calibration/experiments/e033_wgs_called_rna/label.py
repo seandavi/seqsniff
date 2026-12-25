@@ -7,6 +7,7 @@
 
 import concurrent.futures as cf
 import json
+import os
 import subprocess
 import sys
 from collections import Counter
@@ -14,7 +15,7 @@ from pathlib import Path
 
 import polars as pl
 
-from seqsniff_cal.evidence import dossier
+from seqsniff_cal.evidence import dossier, fulltext_paragraphs, key_sentences
 from seqsniff_cal.reads import http_get
 
 HERE = Path(__file__).parent
@@ -44,6 +45,23 @@ def material(study: str, run: str) -> str:
         f"# Run {run} of {study}", "", *(f"- {k}: {me[k]}" for k in RUN_FIELDS if me.get(k)), "",
         f"The study has {len(runs)} runs:", *(f"- {' | '.join(k)}: {n}" for k, n in groups.most_common(12)),
         f"Sample names, a spread: {', '.join(alias[::step][:30])}", "", papers])
+
+
+def top_up(study: str, text: str) -> str:
+    """dossier() quotes Methods only from papers with a deposit-style sentence. Where that left under
+    12 sentences, add keyword sentences from every paper naming the accession."""
+    if text.count("\n- *") >= 12 or "## More from" in text:
+        return text
+    pmc = Path(os.environ["SEQSNIFF_PMC"])
+    ids = pl.read_parquet(pmc / "mentions.parquet").filter(pl.col("accession") == study)["pmcid"].unique().sort()
+    ps = pl.read_parquet(pmc / "passages.parquet").sort("passage_index")
+    for i in ids:
+        x = ps.filter((pl.col("pmcid") == i) & pl.col("section_type").is_in(["METHODS", "RESULTS", "ABSTRACT"]))
+        paras = list(x.select("section_type", "text").iter_rows())
+        if "METHODS" not in x["section_type"]:
+            paras = fulltext_paragraphs(i) or paras
+        text += f"\n## More from {i}\n\n" + "\n".join(f"- *{t}*: {q}" for t, q in key_sentences(paras, limit=60)) + "\n"
+    return text
 
 
 def norm(s: str) -> str:
@@ -78,6 +96,7 @@ if __name__ == "__main__":
             out = d / "dossiers" / f"{p[1]}.md"
             if not out.exists():
                 out.write_text(material(*p))
+            out.write_text(top_up(p[0], out.read_text()))
             return f"{p[1]}: {out.stat().st_size}"
 
         with cf.ThreadPoolExecutor(3) as ex:
