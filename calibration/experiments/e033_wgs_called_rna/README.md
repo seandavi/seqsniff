@@ -39,34 +39,42 @@ Then the rule is frozen for the paper.
 
 | What the library was made from | Called RNA (55) | Called shotgun (20) |
 |---|---|---|
-| RNA | 22 | 0 |
+| RNA, no sign of DNA | 22 | 0 |
 | RNA and DNA together | 13 | 0 |
 | DNA | 8 | 15 |
 | An amplicon | 1 | 0 |
 | Unclear | 11 | 5 |
 
-- **It fails the bar we set.** 22 of 44 known libraries are RNA only: 0.50 (95% CI 0.36-0.64), against the 0.80
+- **It fails the bar we set.** 22 of 44 known libraries are RNA with no sign of DNA: 0.50 (95% CI 0.36-0.64), against the 0.80
   we asked for; 0.40 if every unclear one were wrong.
 - **Most of the misses did contain RNA.** 13 of the 22 were made from RNA and DNA together, nearly all virus surveys that
   reverse-transcribed total nucleic acid. Counting those, 35 of 44 (0.80, CI 0.65-0.89) had RNA in them. **We
   chose that count after seeing the data**, and it is 0.795, still just under the bar.
-- **The archive label is wrong more often than not here.** For 36 of the 44, `WGS` from a DNA source doesn't describe the
-  library: 35 held RNA and one was an amplicon.
-- **Little shotgun data is lost.** 8 of 44 were DNA. If that share held for all 148 calls, about 0.7% of runs labeled
-  WGS from a DNA source would be wrongly called RNA.
+- **The archive fields rarely say so.** 36 of the 44 weren't plain DNA shotgun, though their strategy is `WGS` and their
+  source is `METAGENOMIC`. That isn't always a submitter's error: `WGS` is also used for RNA virus genomes, and
+  `METAGENOMIC` doesn't rule RNA out. Someone selecting DNA shotgun data by those fields would still get them.
+- **Shotgun data called RNA:** 8 of 44. If that share held for all 148 calls, it would be about 0.7% of these studies
+  (one run each). It isn't a rate for runs, and the 104 calls without a label may differ.
 - **No RNA among the shotgun calls:** 0 of 15 (upper limit 0.20), so this says little about missed RNA.
 
-**Decision, by the plan: no rule change.** One cause covers more than half of the misses, but it isn't a fault the rule can
-fix: reads from RNA look the same whether or not DNA was in the tube. So the third branch applies. The documentation
-now says that `metatranscriptome` means RNA went into the library, perhaps along with DNA, and that a call on a
+**Decision: no rule change. This departs from the plan.** One cause covers more than half of the misses, so the plan's second
+branch called for a fix and a test on new studies. We didn't try one, because we know of no signal in the reads that shows
+whether DNA was in the tube along with the RNA. We took the third branch instead. The documentation now says that `metatranscriptome` means RNA went into the library, perhaps along with DNA, and that a call on a
 DNA-labeled run needs a look at the paper. The rule is frozen at 0.3.2.
+
+That meaning was settled after this result, so this experiment doesn't validate it.
 
 **Read this before citing it.**
 
 - **Labels are by models and an agent, not a person.** The two models agreed on 56 of 75 runs. The agent settled the
   other 19, 8 of them as RNA and DNA together, where one model had usually said `unclear`. On the RNA-called runs
-  where the models agreed and gave a label: 18 RNA, 5 both, 7 DNA, 1 amplicon.
-- **Papers were needed.** The 93 RNA-called runs with no open-access paper are unchecked.
+  where the models agreed and gave a label: 18 RNA, 5 both, 7 DNA, 1 amplicon (18 of 31 RNA, 0.58; 23 of 31 with
+  RNA in them, 0.74).
+- **Settled labels are weaker than the plan asked.** Some rest on inference (an RNA virus genome was recovered, so RNA
+  went in), not on a quoted protocol; `labels.tsv` gives a quote only where a model had one for that label. "RNA, no sign of
+  DNA" doesn't prove DNA was absent. One (SRR30948934) was made with COVIDSeq, usually a targeted kit, which the
+  paper used for metagenomics. Nothing was relabeled after the calls were joined.
+- **Papers were needed.** The other 93 RNA-called runs with no open-access paper are unchecked.
 - **The agent wasn't blind to everything.** It knew most of the sample had been called RNA, though not which runs.
 - **LSU drives it.** 43 of the 44 known calls came from LSU reads, one from priming (wrong: a DNA library). One is
   too few to judge priming on DNA-labeled runs. The other 7 DNA libraries have LSU shares of 3% to 57%, which overlap

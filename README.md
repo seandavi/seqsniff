@@ -283,7 +283,7 @@ such as nextflow_telemetry's `nf-client add-samples`.
 - **Missed RNA.** Unstranded, rRNA-depleted RNA libraries can read as shotgun, most of all
   when they are mostly host (#18). 0.3.0's priming check recovers some.
 - **RNA calls on runs labeled WGS.** We checked 44 such runs against their papers (E033):
-  22 were RNA, 13 were RNA and DNA together, 8 were DNA and one was an amplicon. The reads
+  22 were RNA with no sign of DNA, 13 RNA and DNA together, 8 DNA and one an amplicon. The reads
   can't show whether DNA went in as well.
 - **Unknown markers.** Amplicons of markers with no listed primer and no rRNA hit (e.g.
   nematode ITS2) are called `amplicon` with an empty target.

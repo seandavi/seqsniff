@@ -43,7 +43,8 @@ for source, folder, jobs in (("sra", "chunks", "16"), ("ena", "retry", "4")):
     new.append(pl.read_csv(res, separator="\t", infer_schema_length=0).with_columns(source=pl.lit(source)))
 if not new:
     old.write_parquet(out / "verdicts.parquet")
-    sys.exit("no run to refresh")
+    print("no run to refresh")
+    sys.exit()
 n = pl.concat(new, how="diagonal")
 failed = n.filter(pl.col("error").fill_null("") != "")
 n = n.filter(pl.col("error").fill_null("") == "")

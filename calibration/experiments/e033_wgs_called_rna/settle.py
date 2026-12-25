@@ -38,7 +38,8 @@ for r in t.to_dicts():
     label, why = (r["claude_label"], r["claude_reason"]) if agree else SETTLED[run]
     rows.append({"study_accession": r["study_accession"], "run_accession": run, "label": label,
                  "by": "both models" if agree else "agent (claude-code), blind", "reason": why,
-                 "quote": r["claude_quote"] or r["gpt_quote"]})
+                 # a quote only from a model that gave this label; other settled labels rest on `reason`
+                 "quote": next((r[f"{m}_quote"] for m in ("claude", "gpt") if r[f"{m}_label"] == label), None)})
 d = pl.DataFrame(rows)
 d.write_csv(HERE / "labels.tsv", separator="\t")
 print(d.group_by("label").len())
