@@ -1,0 +1,18 @@
+project:
+  type: default
+  output-dir: _output
+  render: [index.qmd]
+  pre-render: quartobot resolve --from-scan . --id-mode citation-key
+
+bibliography:
+  - references.bib
+  - references.resolved.bib
+
+format:
+  html:
+    toc: true
+    embed-resources: true
+  pdf:
+    documentclass: article
+    geometry: margin=1in
+  docx: default
