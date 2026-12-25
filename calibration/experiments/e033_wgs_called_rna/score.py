@@ -14,7 +14,7 @@ def wilson(k: int, n: int, z: float = 1.96) -> str:
         return "none"
     p, c = k / n, z * z / n
     m, w = (p + c / 2) / (1 + c), z * sqrt(p * (1 - p) / n + c / n / 4) / (1 + c)
-    return f"{k}/{n} = {p:.2f} (95% CI {m - w:.2f}-{m + w:.2f})"
+    return f"{k}/{n} = {p:.2f} (95% CI {max(0, m - w):.2f}-{m + w:.2f})"
 
 
 key = pl.read_csv(Path(sys.argv[1]) / "key.tsv", separator="\t", infer_schema_length=0)
