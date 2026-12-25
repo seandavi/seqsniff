@@ -20,6 +20,10 @@ gigabytes (E032), so redoing the 150 finished chunks costs hours, and the whole 
 It has the priming check (E031) and saves base counts by read cycle. The chunks made with 0.2.1 and 0.2.2 are
 in `superseded-0.2/`. Earlier notes here about 0.2.x describe those.
 
+**Finished on 0.3.2.** `finish.sh` waits for the survey, then rereads the only runs the ITS2 fix (#86) can change and
+replaces their verdicts (`scripts/refresh_its2.py`). In the first 165 chunks that was 108 runs, and 106 changed from
+RNA to ITS2 amplicon.
+
 **What differs from E013.**
 
 - **Version:** 0.2.1, the rule scored on batch 3 (E025). The binary is pinned.

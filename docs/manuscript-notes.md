@@ -66,6 +66,7 @@ carries its reason.
 | Expanded benchmark | On 24 studies added from the corpus (E013, picked where tools and labels disagree): 0.79 train / 0.83 held-out with v1 thresholds; errors from ONT adapters, very short reads, host-rich and unstranded RNA libraries | E015 |
 | **Clean held-out (preprint headline)** | E013 batch 3 (501 runs, 27 studies, picked and labeled after E023/E024): accuracy **0.936** (study bootstrap 95% CI 0.885–0.976). The `clear` tier covers 87.6% of runs (CI 0.791–0.946) with a **4.8%** error rate (0.012–0.101); non-clear tiers are wrong 39–40% of the time. Amplicon and low-info recall 1.00, shotgun 0.954, metatranscriptome 0.700. Batch 2 (dev set after E023): accuracy 0.867, clear error rate 8.2% | E025 |
 | Random priming (0.3.0) | On batch 5 (565 runs, 38 unseen studies, aimed at RNA and its look-alikes): RNA found 117 → 126 of 152, no false RNA call on 413 others, accuracy 0.931 → 0.947 (gain CI 0.000 to +0.048). Untested on random-primed DNA. Batches 3 and 4 informed its cutoffs, so their RNA numbers under 0.3.0 aren't held-out | E030, E031 |
+| **WGS-labeled runs called RNA** | One random run from each of 3,973 WGS-labeled, DNA-source studies: 148 of 3,954 readable (3.7%) called RNA. Of the 44 with a paper that settles it: 22 RNA with no sign of DNA, 13 RNA + DNA, 8 DNA, 1 amplicon. Missed the 0.80 bar set in advance (0.50, CI 0.36-0.64); 0.80 (0.65-0.89) had RNA in them, a count chosen after seeing the data. Rule unchanged, which departs from the plan (it called for a fix) | E033 |
 | Verdict stability | `p_stable` < 0.95 for 2.3% of runs; adaptive re-sampling at 10k: +1 run, +5% time. Runs it rates 0.5–0.8 keep their verdict at 10k 93% of the time; 41 of 48 errors have `p_stable` ≥ 0.99 (not sampling). It misses runs whose head isn't representative (multi-library runs) | E019 |
 | Small-RNA signal | tmRNA/6S/RNase P/SRP read share (Rfam sketch, 2.2 MB): shotgun max 0.23%, amplicon 0; a 1% rule fixes 4 of 5 unstranded rRNA-depleted held-out metatranscriptomes (original held-out 0.971 → 0.994), no new errors | E018 |
 | Anchor gate | Skip the start-anchor tag when the median read is under 60 bp or over 1 kb (ONT adapters, SOLiD/cfDNA): +22 correct runs, none broken (E016; the held-out part was informed by E015) | E016 |
@@ -140,6 +141,8 @@ carries its reason.
 
 ## Limits to state
 
+- **`metatranscriptome` means RNA went in, not RNA only.** Libraries of RNA and DNA together get the same call, and about
+  1 in 5 RNA calls on WGS-labeled runs had no RNA (9 of 44; E033).
 - **Fungal ITS2 amplicons with trimmed primers** can be called RNA: the LSU sketch contains ITS2
   k-mers, and only ITS primers override it (#86). The benchmark has no fungal ITS2 study.
 - Labels are model-proposed and agent-reviewed; a human spot-check is pending.
