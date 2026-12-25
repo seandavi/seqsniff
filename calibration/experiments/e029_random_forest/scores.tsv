@@ -1,0 +1,11 @@
+set	assay	runs	rule	forest
+batch3	all	501	0.936	0.958
+batch3	amplicon	128	1.0	1.0
+batch3	low-info	7	1.0	1.0
+batch3	metatranscriptome	60	0.7	0.867
+batch3	shotgun	306	0.954	0.958
+batch4	all	719	0.962	0.982
+batch4	amplicon	330	0.997	1.0
+batch4	low-info	5	1.0	1.0
+batch4	metatranscriptome	96	0.771	0.885
+batch4	shotgun	288	0.986	0.993

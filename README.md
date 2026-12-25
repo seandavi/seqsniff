@@ -46,7 +46,7 @@ prebuilt binaries (static Linux x86_64/aarch64, macOS arm64/x86_64) and an insta
 script, built by `dist` (`.github/workflows/release.yml`). You never need to wait for a
 release: `cargo install --git` always builds the latest code.
 The result is a single binary with its reference data built in, so it runs on HPC login
-nodes as is. Reading local `.sra` files, or `--source sra`, also needs `fastq-dump` from
+nodes as is. Reading local `.sra` files, or `--source sra`, also needs `fastq-dump` and `vdb-dump` from
 [sra-tools](https://github.com/ncbi/sra-tools) on `PATH`.
 
 ## Use
@@ -123,18 +123,29 @@ benchmark runs.
 | `shotgun` | A random-fragment DNA library (Illumina, Ion Torrent, BGI/MGI, ONT) |
 | `amplicon` | A PCR-amplified marker gene. `target` names it where it can: the 16S region from where reads start (e.g. `16S V4\|V4-V5`; read 1 shows one end, so this is the set of regions consistent with it), or ITS/18S from primers |
 | `mixed` | Random read starts, but at least 10% of reads look amplicon-derived; `amplicon_frac` is that share |
-| `metatranscriptome` | Community RNA: LSU (23S/28S) rRNA reads, or rRNA reads on one strand (a stranded RNA library) |
+| `metatranscriptome` | RNA went into the library, perhaps along with DNA: LSU (23S/28S) rRNA reads, rRNA reads on one strand, bacterial small RNAs, or random-hexamer priming. On a run labeled as DNA, check the paper (see [limits](#status-and-limits)) |
 | `low-info` | Near-empty (fewer than 1,000 reads in the archive, or under 100 readable), or mostly adapter dimers |
 
 The rules are explicit and apply in order: low-info, metatranscriptome by LSU,
-amplicon, metatranscriptome by strand, mixed, shotgun. Each verdict comes with the
+amplicon, metatranscriptome by strand, mixed, metatranscriptome by small RNAs or by
+priming, shotgun. Each verdict comes with the
 `reason` that decided it.
 
 ## How good is it
 
-The calibration benchmark has 628 runs from 30 studies. Each label comes from the
-study's Methods (with a verbatim quote) or from an inspection rule
-([benchmark/](benchmark/)). On the nine **held-out** studies, which tuning never saw:
+The benchmark has 3,115 runs from 205 studies. Each label comes from the study's
+Methods (with a verbatim quote) or from an inspection rule ([benchmark/](benchmark/)).
+The labels were proposed by a model and reviewed by an agent; a human check is pending.
+Three batches were labeled and scored after the rule they test was fixed:
+
+| Batch | Runs (studies) | Accuracy | Version |
+|---|---|---|---|
+| 3: human microbiome studies, chosen to be hard (E025) | 501 (27) | 0.936 | 0.2.0 |
+| 4: other vertebrates (E027) | 719 (59) | 0.962 | 0.2.0 |
+| 5: RNA and its look-alikes (E031) | 565 (38) | 0.947 | 0.3.0 |
+
+RNA is the weak point: 126 of 152 RNA runs found in batch 5, with no false RNA call among
+the other 413. The first version, on the nine held-out studies of the original 628 runs:
 
 | Class | Runs | Precision | Recall |
 |---|---|---|---|
@@ -178,14 +189,15 @@ verdict, and the verdict's `reason` column names the check. Thresholds are in
 | # | Check | Threshold (`thresholds.toml`) | Verdict |
 |---|---|---|---|
 | 1 | Near-empty or adapter dimers | archive read count < 1,000, or < 100 reads sampled, or < 50% of reads with an insert ≥ 30 bp | `low-info` |
-| 2 | LSU-only rRNA reads | ≥ 2% | `metatranscriptome` |
+| 2 | LSU-only rRNA reads | ≥ 2% | `metatranscriptome`, or `amplicon` if ITS primers are in ≥ 20% of reads and check 3 holds (#86) |
 | 3 | `amplicon_frac` | ≥ 0.5 | `amplicon` |
 | 4 | rRNA reads on one strand (away from the common start) | `\|plus − 0.5\| × 2 ≥ 0.85`, ≥ 20 reads | `metatranscriptome` |
 | 5 | `amplicon_frac` | ≥ 0.1 | `mixed` |
 | 6 | Reads from always-expressed bacterial small RNAs (tmRNA, 6S, RNase P, SRP; `srna_frac`, E018) | ≥ 1% | `metatranscriptome` |
-| 7 | Otherwise | | `shotgun` |
+| 7 | Random-hexamer priming at read starts, no library leader (`start_gc_delta`, `hexamer_score`, E031) | ≥ 0.03 and ≥ 0.30 | `metatranscriptome` |
+| 8 | Otherwise | | `shotgun` |
 
-*Table 1. The decision rule, with its thresholds. Figure 2 predates check 6 (E018).*
+*Table 1. The decision rule, with its thresholds. Figure 2 predates checks 6 (E018) and 7 (E031).*
 
 **Why this order.**
 - LSU comes before the amplicon check: an RNA library can be half SSU rRNA and would
@@ -254,7 +266,12 @@ One row per run (`--format tsv`, the default, or `--format json` for JSON lines)
 | `gc_mean`, `gc_sd`, `start_entropy` | Composition, and per-cycle base entropy over the first 30 cycles |
 | `interleaved_frac` | Share of adjacent read pairs that share a spot name (about 1 for an interleaved paired FASTQ) |
 | `phix_frac`, `syndna_frac` | Reads that are PhiX174, or synDNA spike-ins (exact 21-mers) |
+| `start_gc_delta`, `hexamer_score` | Random-hexamer priming, the mark of cDNA (E031): extra GC in read cycles 1-6 over the read body, less any in cycles 7-12; and the weight of the hexamer signature in the start profile, about 1 in a random-primed library and 0 otherwise. Each alone is fooled by some DNA kits, so the rule needs both |
 
+`--slices FILE` writes one row per sample of reads taken from each run (`head`, `head_deep`
+when a run near a threshold is read deeper, `middle`), with its own verdict, every
+feature, and base counts by read cycle (`start_counts`: `A,C,G,T` for cycles 1-30, then 31-300
+pooled), so verdicts and tiers can be recalculated without the reads.
 `--rollup FILE` writes counts by verdict per study. `--keep FILE` writes the shotgun
 runs as `ncbi_accession` and `biosample` columns, sorted by BioSample, for pipelines
 such as nextflow_telemetry's `nf-client add-samples`.
@@ -263,7 +280,11 @@ such as nextflow_telemetry's `nf-client add-samples`.
 
 - **Platforms.** Calibrated on Illumina, Ion Torrent, 454, PacBio, ONT and BGISEQ runs,
   mostly human microbiome studies.
-- **Metatranscriptomes.** Unstranded, rRNA-depleted RNA libraries read as shotgun (#18).
+- **Missed RNA.** Unstranded, rRNA-depleted RNA libraries can read as shotgun, most of all
+  when they are mostly host (#18). 0.3.0's priming check recovers some.
+- **RNA calls on runs labeled WGS.** We checked 44 such runs against their papers (E033):
+  22 were RNA with no sign of DNA, 13 RNA and DNA together, 8 DNA and one an amplicon. The reads
+  can't show whether DNA went in as well.
 - **Unknown markers.** Amplicons of markers with no listed primer and no rRNA hit (e.g.
   nematode ITS2) are called `amplicon` with an empty target.
 - **Sampling.** Only the start of each file is read. Reading the middle or the end of

@@ -6,6 +6,8 @@
 committed benchmark and experiment tables. Run: just build (or uv run build.py)."""
 
 import json
+import random
+from math import sqrt
 from pathlib import Path
 
 import matplotlib
@@ -49,6 +51,34 @@ def ci(stat: str) -> str:
     return f"{pct(boot[stat]['lo95'])} to {pct(boot[stat]['hi95'])}"
 
 
+def acc_ci(d: pl.DataFrame) -> str:
+    """Accuracy, 95% interval from 2,000 bootstrap resamples of studies."""
+    by = [g["ok"].to_list() for _, g in d.sort("run_accession").group_by("study_accession", maintain_order=True)]
+    rng, acc = random.Random(5), []
+    for _ in range(2000):
+        x = [v for _ in by for v in rng.choice(by)]
+        acc.append(sum(x) / len(x))
+    acc.sort()
+    return f"{pct(acc[50])} to {pct(acc[1949])}"
+
+
+def wilson(k: int, n: int) -> str:
+    p, c = k / n, 1.96**2 / n
+    w = 1.96 * sqrt(p * (1 - p) / n + c / n / 4)
+    return f"{pct((p + c / 2 - w) / (1 + c))} to {pct((p + c / 2 + w) / (1 + c))}"
+
+
+RNA = "metatranscriptome"
+bench = tsv(HERE.parent / "benchmark/labels.tsv")
+b4 = tsv(EXP / "e027_vertebrates/runs.tsv")
+boot4 = {r["stat"]: r for r in tsv(EXP / "e027_vertebrates/bootstrap.tsv").to_dicts()}
+b5 = tsv(EXP / "e031_priming/runs.tsv").with_columns(ok=pl.col("with_priming") == pl.col("assay"))
+rna5, other5 = b5.filter(pl.col("assay") == RNA), b5.filter(pl.col("assay") != RNA)
+forest = {(r["set"], r["assay"]): r["forest"] for r in tsv(EXP / "e029_random_forest/scores.tsv").to_dicts()}
+wgs = tsv(EXP / "e033_wgs_called_rna/scored.tsv").filter(pl.col("verdict") == RNA)
+w = dict(wgs.group_by("label").len().iter_rows())
+known = wgs.height - w["unclear"]
+b4_mis = b4.filter(pl.col("mislabeled"))
 err = b3.filter(~pl.col("ok"))
 clear = b3.filter(pl.col("tier") == "clear")
 rest = b3.filter(pl.col("tier") != "clear")
@@ -56,7 +86,20 @@ nflag, ntrue = flags(b3)
 wa = b3.filter((pl.col("claim") == "shotgun") & (pl.col("verdict") == "amplicon"))
 assert abs(b3["ok"].mean() - boot["accuracy"]["point"]) < 1e-3
 V: dict[str, object] = {
-    "runs": f"{runs.height:,}", "studies": runs["study_accession"].n_unique(),
+    "runs": f"{bench.height:,}", "studies": bench["study_accession"].n_unique(),
+    "b4_runs": b4.height, "b4_studies": b4["study_accession"].n_unique(), "b4_acc": pct(b4["ok"].mean()),
+    "b4_acc_ci": f"{pct(boot4['accuracy']['lo95'])} to {pct(boot4['accuracy']['hi95'])}",
+    "b4_mis": b4_mis.height, "b4_mis_studies": b4_mis["study_accession"].n_unique(),
+    "b4_mis_flagged": b4_mis.filter(pl.col("flag")).height,
+    "b5_runs": b5.height, "b5_studies": b5["study_accession"].n_unique(), "b5_acc": pct(b5["ok"].mean()),
+    "b5_acc_ci": acc_ci(b5), "b5_rna": rna5.height, "b5_rna_studies": rna5["study_accession"].n_unique(),
+    "b5_rna_ok": int(rna5["ok"].sum()), "b5_rna_before": rna5.filter(pl.col("shipped") == RNA).height,
+    "b5_rna_rec": pct(rna5["ok"].mean()), "b5_other": other5.height,
+    "b5_false_rna": other5.filter(pl.col("with_priming") == RNA).height,
+    "rf_b3": pct(forest["batch3", "all"]), "rf_b4": pct(forest["batch4", "all"]),
+    "wgs_called": wgs.height, "wgs_known": known, "wgs_rna": w["rna"], "wgs_both": w["both"], "wgs_dna": w["dna"],
+    "wgs_amp": w["amplicon"], "wgs_unclear": w["unclear"], "wgs_rna_ci": wilson(w["rna"], known),
+    "wgs_rna_pct": pct(w["rna"] / known), "wgs_any": w["rna"] + w["both"], "wgs_any_ci": wilson(w["rna"] + w["both"], known),
     "b3_runs": b3.height, "b3_studies": b3["study_accession"].n_unique(),
     "b3_correct": int(b3["ok"].sum()), "b3_acc": pct(b3["ok"].mean()), "b3_acc_ci": ci("accuracy"),
     "b3_errors": err.height, "b3_clear": clear.height, "b3_clear_cov": pct(clear.height / b3.height),

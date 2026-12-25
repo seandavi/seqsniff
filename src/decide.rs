@@ -24,6 +24,9 @@ pub struct LowInfo {
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct Amplicon {
     pub min_amplicon_frac: f64,
+    /// ITS primer share at or above which LSU reads don't mean RNA (#86).
+    #[serde(default = "default_min_its_primer_frac")]
+    pub min_its_primer_frac: f64,
 }
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct Mixed {
@@ -38,10 +41,24 @@ pub struct Rna {
     /// config files without it get the shipped value.
     #[serde(default = "default_min_srna_frac")]
     pub min_srna_frac: f64,
+    /// Random-priming evidence that makes an otherwise-shotgun run RNA; both must be met (E031).
+    #[serde(default = "default_min_start_gc_delta")]
+    pub min_start_gc_delta: f64,
+    #[serde(default = "default_min_hexamer_score")]
+    pub min_hexamer_score: f64,
 }
 
+fn default_min_its_primer_frac() -> f64 {
+    0.2
+}
 fn default_min_srna_frac() -> f64 {
     0.01
+}
+fn default_min_start_gc_delta() -> f64 {
+    0.03
+}
+fn default_min_hexamer_score() -> f64 {
+    0.30
 }
 
 /// Sampling-uncertainty settings (#60).
@@ -99,8 +116,8 @@ fn pct(x: f64, decimals: usize) -> String {
     format!("{:.*}%", decimals, x * 100.0)
 }
 
-/// Rules in order: low-info, metatranscriptome by LSU, amplicon, metatranscriptome by
-/// strand, mixed, metatranscriptome by small RNAs, shotgun. The first that matches gives the verdict and the reason.
+/// Rules in order: low-info, metatranscriptome by LSU (unless ITS primers say amplicon), amplicon, metatranscriptome by
+/// strand, mixed, metatranscriptome by small RNAs, then by random priming, shotgun. The first that matches gives the verdict and the reason.
 pub fn decide(f: &Features, t: &Thresholds, read_count: Option<u64>) -> Verdict {
     let amp = num(f, "amplicon_read_frac", 0.0);
     // Every read-fraction comparison on the way to the verdict, as the chance it keeps its
@@ -153,8 +170,16 @@ pub fn decide(f: &Features, t: &Thresholds, read_count: Option<u64>) -> Verdict 
         .and_then(|x| x.as_str())
         .unwrap_or("")
         .to_string();
+    let amplicon_reason = format!("{} of reads look amplicon-derived", pct(amp, 0));
     let lsu = num(f, "rrna_lsu_frac", 0.0);
     if ge(&mut stable, lsu, t.metatranscriptome.min_lsu_frac, n_inf) {
+        // ITS2 k-mers are in the LSU sketch, so ITS2 amplicons score as LSU (#86).
+        let its = num(f, "primer_ITS_frac", 0.0);
+        if ge(&mut stable, its, t.amplicon.min_its_primer_frac, n_inf)
+            && ge(&mut stable, amp, t.amplicon.min_amplicon_frac, n_inf)
+        {
+            return v("amplicon", amplicon_reason, &target, &stable);
+        }
         return v(
             "metatranscriptome",
             format!("{} LSU rRNA reads", pct(lsu, 1)),
@@ -163,12 +188,7 @@ pub fn decide(f: &Features, t: &Thresholds, read_count: Option<u64>) -> Verdict 
         );
     }
     if ge(&mut stable, amp, t.amplicon.min_amplicon_frac, n_inf) {
-        return v(
-            "amplicon",
-            format!("{} of reads look amplicon-derived", pct(amp, 0)),
-            &target,
-            &stable,
-        );
+        return v("amplicon", amplicon_reason, &target, &stable);
     }
     let mapped = num(f, "rrna_mapped_reads", 0.0);
     let plus = num(f, "rrna_plus_frac", -1.0);
@@ -214,6 +234,23 @@ pub fn decide(f: &Features, t: &Thresholds, read_count: Option<u64>) -> Verdict 
                 "{} small-RNA reads (tmRNA, 6S, RNase P, SRP): an RNA library",
                 pct(srna, 1)
             ),
+            "",
+            &stable,
+        );
+    }
+    // Random priming (E031): cDNA made with random hexamers has a fixed base bias at read starts.
+    // A library leader (E023) would distort it. These are scores, not shares of reads, so
+    // p_stable has no term for them.
+    let (gc, hexamer) = (num(f, "start_gc_delta", 0.0), num(f, "hexamer_score", 0.0));
+    let leader = num(f, "anchor_frac", 0.0) >= 0.01
+        && (0.0..0.05).contains(&num(f, "anchor_downstream_frac", -1.0));
+    if gc >= t.metatranscriptome.min_start_gc_delta
+        && hexamer >= t.metatranscriptome.min_hexamer_score
+        && !leader
+    {
+        return v(
+            "metatranscriptome",
+            format!("read starts show random-hexamer priming (score {hexamer:.2}): an RNA library"),
             "",
             &stable,
         );
@@ -278,6 +315,10 @@ mod tests {
         let mut f = with("amplicon_read_frac", json!(0.5));
         f.insert("rrna_lsu_frac".into(), json!(0.3));
         assert_eq!(decide(&f, &t, None).verdict, "metatranscriptome");
+        f.insert("primer_ITS_frac".into(), json!(0.5)); // ITS2 amplicon (#86)
+        assert_eq!(decide(&f, &t, None).verdict, "amplicon");
+        f.insert("amplicon_read_frac".into(), json!(0.4));
+        assert_eq!(decide(&f, &t, None).verdict, "metatranscriptome");
         assert_eq!(
             decide(&with("rrna_plus_frac", json!(0.01)), &t, None).verdict,
             "metatranscriptome"
@@ -287,6 +328,14 @@ mod tests {
             "low-info"
         );
         assert_eq!(decide(&base(), &t, Some(40)).verdict, "low-info");
+        // Priming needs both measures, and no library leader.
+        let mut f = with("hexamer_score", json!(0.6));
+        assert_eq!(decide(&f, &t, None).verdict, "shotgun");
+        f.insert("start_gc_delta".into(), json!(0.05));
+        assert_eq!(decide(&f, &t, None).verdict, "metatranscriptome");
+        f.insert("anchor_frac".into(), json!(0.4));
+        f.insert("anchor_downstream_frac".into(), json!(0.01));
+        assert_eq!(decide(&f, &t, None).verdict, "shotgun");
     }
 
     #[test]

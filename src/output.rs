@@ -52,7 +52,13 @@ pub const FEATURE_COLUMNS: &[&str] = &[
     "interleaved_frac",
     "phix_frac",
     "syndna_frac",
+    "start_gc_delta",
+    "hexamer_score",
 ];
+
+/// Extra columns of `--slices` only: raw base counts by read cycle (`signals::start_counts`),
+/// over inserts of 40+ bases, and over distinct inserts of 30+ bases.
+pub const SLICE_COLUMNS: &[&str] = &["start_counts", "start_counts_distinct"];
 
 pub const META_COLUMNS: &[&str] = &[
     "study_accession",
@@ -151,6 +157,38 @@ pub fn write_tsv_row<W: Write>(w: &mut W, r: &Record) -> std::io::Result<()> {
         .map(|c| cell(j.get(*c)).replace(['\t', '\n'], " "))
         .collect();
     writeln!(w, "{}", row.join("\t"))
+}
+
+/// Every sample taken from every run, one row each: which slice, its own verdict, and all
+/// its features. Enough to recalculate verdicts, `p_stable` and tiers without the reads.
+pub fn slices_tsv(records: &[Record]) -> String {
+    let mut s = format!(
+        "run_accession\tslice\tstart_spot\tverdict\tp_stable\terror\t{}\t{}\n",
+        FEATURE_COLUMNS.join("\t"),
+        SLICE_COLUMNS.join("\t")
+    );
+    for r in records {
+        for x in &r.slices {
+            let (verdict, p) = x
+                .verdict
+                .as_ref()
+                .map_or(("", String::new()), |v| (v.verdict, v.p_stable.to_string()));
+            let mut row = vec![
+                r.run.clone(),
+                x.name.into(),
+                x.start.to_string(),
+                verdict.into(),
+                p,
+                x.error.clone().unwrap_or_default(),
+            ];
+            let columns = FEATURE_COLUMNS.iter().chain(SLICE_COLUMNS);
+            row.extend(columns.map(|c| cell(x.features.get(*c))));
+            let row: Vec<String> = row.iter().map(|c| c.replace(['\t', '\n'], " ")).collect();
+            s += &row.join("\t");
+            s.push('\n');
+        }
+    }
+    s
 }
 
 /// Per-study counts by verdict.

@@ -3,7 +3,7 @@
 //! the benchmark checks the two agree.
 
 use crate::reads::Read;
-use crate::{rrna, targets};
+use crate::{priming, rrna, targets};
 use regex::Regex;
 use serde_json::{json, Map, Value};
 use std::collections::{HashMap, HashSet};
@@ -132,6 +132,35 @@ fn low_complexity(s: &str) -> bool {
 }
 
 /// All v1 features for one run.
+/// The first `n` bases (reads are ASCII; a stray multi-byte character keeps the whole read).
+fn prefix(s: &str, n: usize) -> &str {
+    s.get(..n).unwrap_or(s)
+}
+
+/// Read cycles counted one by one in [`start_counts`]; later ones are pooled.
+pub const START_CYCLES: usize = 30;
+
+/// Base counts by read cycle, as `A,C,G,T` groups joined by `;`: cycles 1-30, then cycles
+/// 31-300 pooled. How a library was made (random-hexamer priming, Tn5, enzymatic
+/// fragmentation) shows in the first dozen cycles against the later ones (E030). Raw counts,
+/// so any score can be worked out later without the reads. Other bases aren't counted.
+fn start_counts<'a>(inserts: impl Iterator<Item = &'a str>) -> priming::Counts {
+    let mut c = [[0u64; 4]; START_CYCLES + 1];
+    for s in inserts {
+        for (i, b) in s.bytes().take(RRNA_PREFIX).enumerate() {
+            if let Some(j) = b"ACGT".iter().position(|&x| x == b) {
+                c[i.min(START_CYCLES)][j] += 1;
+            }
+        }
+    }
+    c
+}
+
+fn format_counts(c: &priming::Counts) -> String {
+    let group = |g: &[u64; 4]| g.map(|x| x.to_string()).join(",");
+    c.iter().map(group).collect::<Vec<_>>().join(";")
+}
+
 pub fn features(reads: &[Read]) -> Features {
     let mut f = Features::new();
     let n = reads.len();
@@ -203,6 +232,24 @@ pub fn features(reads: &[Read]) -> Features {
     if m == 0 {
         return f;
     }
+    // The two priming measures count different inserts (E030): all of 40+ bases, and distinct ones.
+    let long: Vec<&str> = seqs.iter().copied().filter(|s| s.len() >= 40).collect();
+    let starts = start_counts(long.iter().copied());
+    let distinct: HashSet<&str> = seqs.iter().map(|s| prefix(s, RRNA_PREFIX)).collect();
+    let starts_distinct = start_counts(distinct.into_iter());
+    f.insert(
+        "start_gc_delta".into(),
+        json!(rnd(priming::gc_delta(&starts_distinct), 4)),
+    );
+    f.insert(
+        "hexamer_score".into(),
+        json!(rnd(priming::hexamer_score(&starts, long.len()), 3)),
+    );
+    f.insert("start_counts".into(), json!(format_counts(&starts)));
+    f.insert(
+        "start_counts_distinct".into(),
+        json!(format_counts(&starts_distinct)),
+    );
     let mf = m as f64;
     let mut lens: Vec<usize> = seqs.iter().map(|s| s.len()).collect();
     lens.sort_unstable();
@@ -534,5 +581,16 @@ mod tests {
     fn tandem() {
         assert!(is_tandem("TCCATTCCATTC", 6) && is_tandem("AAAAAAAAAAAA", 6) && is_tandem("", 6));
         assert!(!is_tandem("GTGCCAGCAGCC", 6));
+    }
+
+    #[test]
+    fn start_counts_by_cycle() {
+        let long = format!("{}{}", "AN", "C".repeat(400));
+        let c = format_counts(&start_counts(["ACGT", long.as_str()].into_iter()));
+        let g: Vec<&str> = c.split(';').collect();
+        assert_eq!(g.len(), 31);
+        // Cycle 1: two A. Cycle 2: C, and an N that isn't counted. Cycle 3: G and C.
+        assert_eq!(g[..4], ["2,0,0,0", "0,1,0,0", "0,1,1,0", "0,1,0,1"]);
+        assert_eq!(g[30], "0,270,0,0"); // cycles 31-300, nothing beyond
     }
 }

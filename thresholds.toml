@@ -14,6 +14,7 @@ min_informative_frac = 0.5  # share of reads with an insert of at least 30 bp
 
 [amplicon]
 min_amplicon_frac = 0.5   # amplicon_read_frac at or above this: amplicon
+min_its_primer_frac = 0.2 # ITS primers in at least this share: LSU reads are ITS2, not RNA (#86)
 
 [mixed]
 min_amplicon_frac = 0.1   # amplicon_read_frac at or above this (and below amplicon): mixed
@@ -23,3 +24,5 @@ min_lsu_frac = 0.02       # LSU-only rRNA reads at or above this: RNA
 min_mapped_reads = 20     # 16S-mapped reads needed to judge strand
 max_strand_balance = 0.15 # |plus_frac - 0.5| * 2 at or above (1 - this) means stranded RNA
 min_srna_frac = 0.01      # bacterial small-RNA reads at or above this (when otherwise shotgun): RNA (E018)
+min_start_gc_delta = 0.03 # early-cycle GC excess, and
+min_hexamer_score = 0.30  # random-hexamer signature, both at or above (when otherwise shotgun): RNA (E031)

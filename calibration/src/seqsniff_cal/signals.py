@@ -12,6 +12,7 @@ import statistics
 from collections import Counter
 from pathlib import Path
 
+from .priming import priming_features
 from .reads import Read
 
 # Primer name -> regex with IUPAC degeneracy expanded (forward orientation as sequenced).
@@ -247,6 +248,7 @@ def v1_features(reads: list[Read], rrna_ref: dict | None = None) -> dict[str, fl
         return f
     lens = sorted(len(s) for s in seqs)
     f["insert_len_median"] = lens[m // 2]
+    f |= priming_features(seqs)
 
     # Read-start diversity (v0 definitions, on informative reads).
     pre = Counter(s[:20] for s in seqs)

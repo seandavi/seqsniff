@@ -1,0 +1,6 @@
+host_group	runs	studies	correct	accuracy
+bird	132	11	131	0.992
+fish	156	13	151	0.968
+livestock	120	10	115	0.958
+other	143	12	140	0.979
+rodent	168	13	155	0.923

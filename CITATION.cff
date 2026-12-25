@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use seqsniff, please cite it.
+title: "seqsniff: what is this sequencing library, really?"
+type: software
+authors:
+  - family-names: Davis
+    given-names: Sean
+    affiliation: University of Colorado Anschutz
+license: MIT
+repository-code: https://github.com/seandavi/seqsniff
