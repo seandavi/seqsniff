@@ -54,3 +54,33 @@ rule 8 will call shotgun. RNA and DNA in one library.
 - **Otherwise** that class needs papers in the main check, and alignment is reported only as support.
 - seqsniff's verdicts on the same runs are joined last, for a side-by-side comparison.
 - No cutoff is changed after the pilot. If one is clearly wrong, it is reported, and any new version needs new runs.
+
+## Result (2026-12-26)
+
+236 of the 237 runs. SortMeRNA was still working on SRR30922985 (zebrafish RNA) after 40 minutes; it counts as not settled below.
+
+| Class | Runs | Called this, of which right | Precision (95% CI) | Found | Meets the bar (95% right, 70% found)? |
+|---|---|---|---|---|---|
+| shotgun | 131 | 100 of 100 | 1.000 | 0.763 | **yes** |
+| amplicon | 67 | 67 of 74 | 0.905 (0.836-0.960) | 1.000 | **no**: too many false calls |
+| metatranscriptome | 38 | 24 of 25 | 0.960 (0.880-1.000) | 0.632 | **no**: finds too few |
+
+- **Alignment settles 200 of 237 runs and is right on 191 (0.955).** seqsniff calls all 237 and is right on 226 (0.954); on the 200 it is right on 192.
+  Alignment is not a better judge than seqsniff here.
+- **They fail differently.** They agree on 187 runs, and 186 of those are right. The other is a real mixture (SRR32535881, 58% SSU here).
+- **By rule:** focused SSU, 64 of 65 (the 65th is that mixture). Host splicing, 10 of 10. High rRNA, 11 of 11. Strand, 3 of 4. The
+  reference-free pile-up is what fails: 3 of 9. It fires on shotgun runs dominated by a few sequences.
+- **Not settled:** 21 shotgun and 11 RNA runs have moderate rRNA (shotgun median 1.1%, RNA 3.9%) and no other sign. Four shotgun runs have reads
+  under 50 bases.
+
+**Read this before citing it.**
+
+- seqsniff was developed on this benchmark, so 0.954 is not a held-out score, and agreement on new data may be less reliable than 186 of 187.
+- **One fix came after a first scoring.** ENA's read count is doubled for many paired ERR runs, so 17 runs were read from their last spot and
+  had one read. The spot count now comes from the run itself, and only those 17 were rerun. No cutoff changed. Before the
+  fix, alignment settled 184 runs and was right on 175.
+- The counts by rule were looked at after the fact. Using only the focused-SSU rule for amplicons looks better, but that needs new runs to test.
+- The benchmark has one mixed run here, so nothing is known about mixtures.
+
+**What it means for the main check.** By the bar set in advance, alignment alone can stand for shotgun calls only. Amplicon and RNA calls
+need papers too.
