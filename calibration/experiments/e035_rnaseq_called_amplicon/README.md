@@ -31,7 +31,7 @@ crosscheck's.
   tell a mislabeled study from a miscalled one.
 - **Likely errors by seqsniff:** 386 runs in 45 studies have mostly distinct read starts (at least 60%) and few known primers
   (under 30% of reads), which doesn't fit PCR. Not all are errors: SRP498850 (134 of them) describes a 16S study. SRP578485 and SRP697789
-  are single-cell RNA-Seq, called amplicon because of their rRNA.
+  are single-cell RNA-Seq, called amplicon because of their rRNA (#92).
 
 **Read this before citing it.**
 
@@ -41,4 +41,4 @@ crosscheck's.
 - This covers one kind of disagreement in one survey. It says nothing about the others. In the Microbiome Repo catalog
   (E026), only 576 of the RNA-Seq-labeled runs are called amplicon.
 
-**Evidence check.** Planned in the issue linked from the pull request, to be done by agents. Until then these are candidates, not confirmed mislabels.
+**Evidence check.** Planned in #91, to be done by agents. Until then these are candidates, not confirmed mislabels.
