@@ -78,6 +78,11 @@ forest = {(r["set"], r["assay"]): r["forest"] for r in tsv(EXP / "e029_random_fo
 wgs = tsv(EXP / "e033_wgs_called_rna/scored.tsv").filter(pl.col("verdict") == RNA)
 w = dict(wgs.group_by("label").len().iter_rows())
 known = wgs.height - w["unclear"]
+ra = dict(tsv(EXP / "e035_rnaseq_called_amplicon/summary.tsv").iter_rows())
+ras = tsv(EXP / "e035_rnaseq_called_amplicon/studies.tsv")
+wide = ras.filter(pl.col("study_wide"))
+text = dict(wide.group_by("study_text").agg(pl.col("called_amplicon").sum()).iter_rows())
+n_amp, n_wide = ra["called_amplicon"], wide["called_amplicon"].sum()
 b4_mis = b4.filter(pl.col("mislabeled"))
 err = b3.filter(~pl.col("ok"))
 clear = b3.filter(pl.col("tier") == "clear")
@@ -100,6 +105,13 @@ V: dict[str, object] = {
     "wgs_called": wgs.height, "wgs_known": known, "wgs_rna": w["rna"], "wgs_both": w["both"], "wgs_dna": w["dna"],
     "wgs_amp": w["amplicon"], "wgs_unclear": w["unclear"], "wgs_rna_ci": wilson(w["rna"], known),
     "wgs_rna_pct": pct(w["rna"] / known), "wgs_any": w["rna"] + w["both"], "wgs_any_ci": wilson(w["rna"] + w["both"], known),
+    "ra_labeled": f"{ra['rnaseq_labeled']:,}", "ra_labeled_st": f"{ra['rnaseq_studies']:,}", "ra_called": f"{n_amp:,}",
+    "ra_called_pct": pct(n_amp / ra["rnaseq_labeled"]), "ra_wide": f"{n_wide:,}", "ra_wide_pct": pct(n_wide / n_amp),
+    "ra_wide_st": f"{wide.height:,}", "ra_top": f"{ras['called_amplicon'].max():,}",
+    "ra_ssu_pct": pct(ra["ssu_half"] / n_amp), "ra_starts_pct": pct(ra["starts_below_0.2"] / n_amp),
+    "ra_cc_pct": pct(ra["crosscheck_confident_amplicon"] / n_amp), "ra_suspect": ra["suspect_random_starts_no_primer"],
+    "ra_marker_pct": pct(text["marker gene"] / n_wide), "ra_dna_pct": pct(text["DNA, no marker gene"] / n_wide),
+    "ra_rna_pct": pct(text["RNA only"] / n_wide), "ra_silent_pct": pct(text["silent"] / n_wide),
     "b3_runs": b3.height, "b3_studies": b3["study_accession"].n_unique(),
     "b3_correct": int(b3["ok"].sum()), "b3_acc": pct(b3["ok"].mean()), "b3_acc_ci": ci("accuracy"),
     "b3_errors": err.height, "b3_clear": clear.height, "b3_clear_cov": pct(clear.height / b3.height),

@@ -79,6 +79,12 @@ A first survey called many runs RNA that the archive labels `WGS`. To see how of
 
 **[PENDING E026.]** We are running seqsniff 0.3.1 on the 981,889 runs of the Microbiome Repo catalog of human microbiome studies (snapshot of 2026-12-19). Runs that the ITS exception can affect are read again with 0.3.2. The catalog contains no runs labeled `AMPLICON`, so it can show amplicon or RNA data labeled as shotgun but not the reverse.
 
+### Survey of other vertebrate microbiomes
+
+We also ran version 0.3.2 on 4,617,278 runs outside that catalog that the archive describes as metagenomic and that come from humans, other vertebrates, or a body site with no host given. This includes every such run not labeled `AMPLICON`. The analysis below uses the {{< var ra_labeled >}} readable runs labeled `RNA-Seq`, from {{< var ra_labeled_st >}} studies.
+
+To ask whether disagreements with that label come from whole studies, we grouped runs by study and called a study-wide disagreement when at least five runs carried the label and at least 80% of them were called amplicon. We compared runs with others from the same study, instrument, layout and library source (`seqsniff crosscheck`). For evidence that does not come from the reads, we searched each study's title, abstract and library descriptions for words about marker genes, DNA extraction and RNA, after removing experiment titles that the archive writes from the label itself, such as "RNA-Seq of human stool".
+
 ## Results
 
 ### Accuracy on unseen studies
@@ -130,6 +136,14 @@ Of 3,954 runs that could be read, 148 were called RNA, and {{< var wgs_called >}
 
 For someone looking for DNA shotgun data, most of these flags were useful, since few of the libraries were plain DNA. About one in five was a DNA library or an amplicon that should not have been called RNA, so the paper still has to be read.
 
+### Whole studies labeled RNA-Seq look like amplicon data
+
+Of the {{< var ra_labeled >}} runs labeled `RNA-Seq` in the vertebrate survey, {{< var ra_called >}} ({{< var ra_called_pct >}}) were called amplicon. Almost all of them ({{< var ra_wide_pct >}}) belong to {{< var ra_wide_st >}} studies in which the disagreement is study-wide. No single study dominates; the largest has {{< var ra_top >}} runs.
+
+The reads look like PCR products of a ribosomal gene. In {{< var ra_ssu_pct >}} of the runs at least half the reads were SSU rRNA, and in {{< var ra_starts_pct >}} fewer than one read start in five was distinct. The studies' own descriptions mostly agree. Of the runs in study-wide disagreements, {{< var ra_marker_pct >}} come from studies that mention a marker gene or amplicons, and another {{< var ra_dna_pct >}} from studies that mention only DNA extraction. For {{< var ra_silent_pct >}} the description does not settle it, and for {{< var ra_rna_pct >}} it mentions RNA and neither of the others. These are keyword matches, not a reading of each paper. **[PENDING: check of a sample of these studies against their papers, by agents; report the method, the number checked and the share confirmed.]**
+
+Comparing runs within a study does not decide who is right. {{< var ra_cc_pct >}} of these runs sat in groups that agreed on amplicon, which is what we would see whether the submitter mislabeled the study or seqsniff misread it. We did find some of the second kind. In {{< var ra_suspect >}} runs most read starts were distinct and few reads had a known primer, which does not fit PCR. They include two single-cell RNA studies with a large share of rRNA. Nor can the reads show whether a 16S gene was amplified from DNA or from cDNA, so a few of the labels may be defensible.
+
 ### A trained classifier for comparison
 
 A random forest trained on the same features, with default settings, was correct for {{< var rf_b3 >}} of batch 3 and {{< var rf_b4 >}} of batch 4, about two points above the 0.2.0 rule each time. The gain was mostly in metatranscriptomes, and for batch 3 its confidence interval includes zero. The forest never called a run mixed, having seen only six such runs, all from one study, and library size was among its most important features. We kept the rule because it gives a reason for each verdict.
@@ -160,9 +174,11 @@ From the NCBI copy of the archive, 64 concurrent requests sampled 716 runs per m
 
 A few thousand reads were enough to classify most of the libraries we tested, at a cost low enough to check every run before using it. Amplicon data labeled as shotgun, the error that most often sent us back to the start, is also the one seqsniff finds most reliably.
 
-It is less reliable elsewhere, and the pattern is consistent. Samples with much more host than microbial material are the hard cases, whether host-rich RNA that looks like DNA or plasma cell-free DNA that looks like RNA or a mixture. seqsniff does not yet recognize libraries that are not metagenomes at all, such as isolate genomes or host sequencing, and an isolate genome will usually be called shotgun. Amplicons of markers outside its primer list are called amplicon without a named target.
+It is less reliable elsewhere, and the pattern is consistent. Samples with much more host than microbial material are the hard cases, whether host-rich RNA that looks like DNA or plasma cell-free DNA that looks like RNA or a mixture. seqsniff does not yet recognize libraries that are not metagenomes at all, such as isolate genomes or host sequencing, and an isolate genome will usually be called shotgun. Amplicons of markers outside its primer list are called amplicon without a named target. RNA libraries that are mostly SSU rRNA can be called amplicon, because the rule counts SSU reads as amplicon-derived wherever they start.
 
 The benchmark has limits of its own. Studies without an open-access paper are missing from it. Labels rest on what the Methods say, which can differ from what was deposited, and we kept labels that the reads appear to contradict because removing them would have flattered the tool. There are only six real mixed runs, all from one study, and no fungal ITS2 study. That gap hid an error: ITS2 amplicons were called RNA until an outside check against BugSigDB, a database of curated microbiome studies, turned up two of them.
+
+Labels can be wrong for a whole study at once, as the `RNA-Seq` runs suggest. Checking that a study's runs agree with each other will not find that kind of error; only the reads or the paper will.
 
 We suggest using seqsniff as a first pass: accept verdicts that agree with the label, and read the paper when they do not. We would be glad to receive corrections to the benchmark, which is versioned with the code and carries the evidence for each label.
 

@@ -1,0 +1,12 @@
+stat	n
+called_amplicon	85936
+called_low-info	1682
+called_metatranscriptome	37091
+called_mixed	2244
+called_shotgun	17810
+crosscheck_confident_amplicon	84852
+rnaseq_labeled	144763
+rnaseq_studies	3871
+ssu_half	84049
+starts_below_0.2	82398
+suspect_random_starts_no_primer	386
