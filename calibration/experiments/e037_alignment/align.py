@@ -1,3 +1,4 @@
+# ruff: noqa: UP, B905  (written for Python 3.6, which is what Alpine nodes have)
 """E037: alignment measurements for one run (Python 3.6, standard library; runs on an Alpine node).
 
   align.py RUN SPOTS PLATFORM HOST KIT WORK      -> one JSON line; the call itself is made in call.py

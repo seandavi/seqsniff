@@ -6,7 +6,7 @@ from pathlib import Path
 db, silva, out = sys.argv[1], Path(sys.argv[2]), sys.argv[3]
 kind = {}
 for g in ("SSU", "LSU"):
-    for f in silva.glob("SILVA*%sRef*fasta.gz" % g):
+    for f in silva.glob(f"SILVA*{g}Ref*fasta.gz"):
         with gzip.open(f, "rt") as h:
             for line in h:
                 if line[0] == ">":

@@ -55,4 +55,4 @@ print("both settled: agree", both.filter(pl.col("call") == pl.col("seqsniff")).h
       "| right when they agree", both.filter((pl.col("call") == pl.col("seqsniff")) & (pl.col("call") == pl.col("assay"))).height)
 pl.Config.set_tbl_cols(30)
 pl.Config.set_tbl_width_chars(250)
-print(d.filter((pl.col("call") != pl.col("assay"))).select("run", "study_accession", "assay", "call", "rule", "seqsniff", "host", "rrna", "ssu", "lsu", "plus", "start2", "breadth", "host_reads", "spliced", "introns", "pile").sort("assay", "call"))
+print(d.filter(pl.col("call") != pl.col("assay")).select("run", "study_accession", "assay", "call", "rule", "seqsniff", "host", "rrna", "ssu", "lsu", "plus", "start2", "breadth", "host_reads", "spliced", "introns", "pile").sort("assay", "call"))
