@@ -5,7 +5,8 @@
 set -uo pipefail
 RUNS=$1 OUT=$2 PER=$3; mkdir -p "$OUT"
 L=$(mktemp -d "$SLURM_SCRATCH/align.XXXX") || exit 4; trap 'rm -rf "$L"' EXIT; trap 'exit 5' TERM
-mkdir -p "$L/home" "$L/tmp" "$L/ncbi"; cp -a "$SLURM_SUBMIT_DIR" "$L/kit" || exit 4
+mkdir -p "$L/home" "$L/tmp" "$L/ncbi"; rsync -a --exclude '*.mmi' "$SLURM_SUBMIT_DIR/" "$L/kit/" || exit 4
+ln -s "$SLURM_SUBMIT_DIR"/ref/*.mmi "$L/kit/ref/"   # up to 20 GB each: read from shared scratch
 sed "s|@LOCAL@|$L|" "$L/kit/sra-nocache.mkfg" > "$L/settings.mkfg"
 export HOME=$L/home TMPDIR=$L/tmp NCBI_SETTINGS=$L/settings.mkfg
 tail -n +2 "$RUNS" | awk -v t="$SLURM_ARRAY_TASK_ID" -v p="$PER" 'int((NR-1)/p)==t' | while IFS=$'\t' read -r run spots platform host; do
