@@ -167,7 +167,7 @@ for a, c in COLOR.items():
         x = b3.filter((pl.col("assay") == a) & (pl.col("ok") == ok))
         if x.height:
             ax.scatter(x["amplicon_read_frac"], x["rrna_lsu_frac"].clip(lower_bound=1e-4), s=16, marker=mark, color=c,
-                       alpha=0.7, linewidths=0.9, label=f"{a}, {'correct' if ok else 'wrong'} ({x.height})")
+                       alpha=0.7, linewidths=0.9, label=f"{a}, {'agrees' if ok else 'differs'} ({x.height})")
 ax.set_yscale("log")
 ax.axhline(0.02, color="k", lw=0.7, ls="--")
 for t in (0.1, 0.5):
@@ -193,9 +193,9 @@ fig, ax = plt.subplots(figsize=(6, 2.4))
 for i, t in enumerate(TIERS):
     x = b3.filter(pl.col("tier") == t)
     bad = int((~x["ok"]).sum())
-    ax.barh(i, x.height - bad, color="#56B4E9", label="correct" if i == 0 else None)
-    ax.barh(i, bad, left=x.height - bad, color="#D55E00", label="wrong" if i == 0 else None)
-    ax.text(x.height + 5, i, f"{bad} of {x.height} wrong", va="center", fontsize=8)
+    ax.barh(i, x.height - bad, color="#56B4E9", label="agrees with protocol" if i == 0 else None)
+    ax.barh(i, bad, left=x.height - bad, color="#D55E00", label="differs" if i == 0 else None)
+    ax.text(x.height + 5, i, f"{bad} of {x.height} differ", va="center", fontsize=8)
 ax.set_yticks(range(4), TIERS)
 ax.invert_yaxis()
 ax.set(xlabel="Runs", xlim=(0, 530))
