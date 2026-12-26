@@ -19,7 +19,14 @@ estimate stays precise. Within a cell: the lowest `md5("e039" + run)`. Cell size
    different vendors read it, blind to the archive's strategy, selection and source, titles written from them, seqsniff's verdict and the
    alignment. A third agent settles disagreements, equally blind. Rubric, for the run itself:
    `shotgun DNA`; `amplicon` (template DNA, cDNA or not stated); `RNA`; `RNA and DNA together`; `amplicon and shotgun together`; `unclear`. Each needs a
-   quote that a script finds word for word, marked *states the protocol* or *supports an inference*.
+   quote that a script finds word for word, marked *states the protocol* or *supports an inference*. `unclear` needs no quote.
+
+   **Any reader can opt out.** The prompt says that `unclear` is a correct and expected answer, that there is no target for how many runs get
+   settled, and that a guess does more harm than an `unclear`. The reader picks a reason: no protocol found; several kinds of library and nothing ties
+   this run to one; the sources conflict; the text is too vague; or other, in a sentence.
+
+   **The third agent can opt out too, and has to when the evidence is thin.** It isn't told to pick a winner. If either reader said `unclear`, it may give a
+   type only with a quote that *states the protocol* for this run. Otherwise the run stays `unclear`.
 2. **Alignment, for all 3,000 runs**, with E037's scripts and cutoffs unchanged. It covers runs with no protocol evidence. It isn't independent
    of the reads, and it met its own bar only for shotgun.
 
@@ -35,6 +42,7 @@ estimate stays precise. Within a cell: the lowest `md5("e039" + run)`. Cell size
   conventions, so *breaks the convention* and *would mislead someone selecting DNA shotgun data* are counted separately.
 - **Bounds.** Each measure is also given at its lowest and highest over the true types an unsettled run could have. Results among settled runs only are
   labeled descriptive.
+- **Unclear runs are a result:** their weighted share is reported for each group and verdict, with the reasons.
 - **Also:** using only quotes that state the protocol.
 - **Intervals.** 95%, for this archive as it is: resampling runs within cells. A second set, for studies in general, resamples whole studies
   across all their cells. No interval under 10 studies.
@@ -59,3 +67,6 @@ This covers #91's question too: RNA-Seq-labeled runs called amplicon are cells o
 - The cell minimum fell from 40 to 20 and the rest follow cell size: at 40, up to 2,560 of the 3,000 could have gone to small cells.
 - Bounds are worked out for each measure, not only for accuracy.
 - Not adopted: human review of ambiguous cases. Nobody is available to do it, so ambiguous runs stay `unclear` and widen the bounds.
+
+**Added later the same day, also before any run was drawn** (Sean's request): readers can opt out, and the third agent can't turn an `unclear` into an answer
+without a stated protocol. In E033 it sometimes did, by inference.
