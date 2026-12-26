@@ -51,15 +51,28 @@ def ci(stat: str) -> str:
     return f"{pct(boot[stat]['lo95'])} to {pct(boot[stat]['hi95'])}"
 
 
-def acc_ci(d: pl.DataFrame) -> str:
-    """Accuracy, 95% interval from 2,000 bootstrap resamples of studies."""
-    by = [g["ok"].to_list() for _, g in d.sort("run_accession").group_by("study_accession", maintain_order=True)]
-    rng, acc = random.Random(5), []
+MIN_STUDIES = 10  # fewer than this: the text gives counts, not an interval
+
+
+def boot_ci(d: pl.DataFrame, col: str = "ok", seed: int = 5) -> tuple[float, float]:
+    """95% interval of a mean over runs, from 2,000 bootstrap resamples of studies."""
+    by = [g[col].to_list() for _, g in d.sort("run_accession").group_by("study_accession", maintain_order=True)]
+    assert len(by) >= MIN_STUDIES, f"{len(by)} studies: too few for an interval"
+    rng, means = random.Random(seed), []
     for _ in range(2000):
         x = [v for _ in by for v in rng.choice(by)]
-        acc.append(sum(x) / len(x))
-    acc.sort()
-    return f"{pct(acc[50])} to {pct(acc[1949])}"
+        means.append(sum(x) / len(x))
+    means.sort()
+    return means[50], means[1949]
+
+
+def acc_ci(d: pl.DataFrame) -> str:
+    lo, hi = boot_ci(d)
+    return f"{pct(lo)} to {pct(hi)}"
+
+
+def points(x: float) -> str:
+    return f"{100 * x:+.1f}".replace("-", "\u2212")
 
 
 def wilson(k: int, n: int) -> str:
@@ -75,6 +88,8 @@ boot4 = {r["stat"]: r for r in tsv(EXP / "e027_vertebrates/bootstrap.tsv").to_di
 b5 = tsv(EXP / "e031_priming/runs.tsv").with_columns(ok=pl.col("with_priming") == pl.col("assay"))
 rna5, other5 = b5.filter(pl.col("assay") == RNA), b5.filter(pl.col("assay") != RNA)
 forest = {(r["set"], r["assay"]): r["forest"] for r in tsv(EXP / "e029_random_forest/scores.tsv").to_dicts()}
+rf = tsv(EXP / "e029_random_forest/runs.tsv").with_columns(
+    gain=(pl.col("forest") == pl.col("assay")).cast(pl.Int8) - (pl.col("rule") == pl.col("assay")).cast(pl.Int8))
 wgs = tsv(EXP / "e033_wgs_called_rna/scored.tsv").filter(pl.col("verdict") == RNA)
 w = dict(wgs.group_by("label").len().iter_rows())
 known = wgs.height - w["unclear"]
@@ -120,8 +135,14 @@ V: dict[str, object] = {
     "b3_rest": rest.height, "b3_rest_errors": int((~rest["ok"]).sum()), "b3_rest_err": pct((~rest["ok"]).mean()),
     "b3_flags": nflag, "b3_flags_true": ntrue, "b3_wgs_amp": wa.height,
     "b3_wgs_amp_true": wa.filter(pl.col("assay") == "amplicon").height,
-    "b2_runs": b2.height, "b2_studies": b2["study_accession"].n_unique(), "b2_acc": pct(b2["ok"].mean()),
+    "b2_runs": b2.height, "b2_studies": b2["study_accession"].n_unique(), "b2_acc": pct(b2["ok"].mean()), "b2_acc_ci": acc_ci(b2),
+    "sg_rec_ci": acc_ci(b3.filter(pl.col("assay") == "shotgun")), "b5_rna_rec_ci": acc_ci(rna5),
+    "b3_rest_err_ci": acc_ci(rest.with_columns(ok=~pl.col("ok"))),
 }
+for s in ("batch3", "batch4"):
+    x = rf.filter(pl.col("set") == s)
+    lo, hi = boot_ci(x, "gain")
+    V |= {f"rf_{s[0]}{s[-1]}_gain": points(x["gain"].mean()), f"rf_{s[0]}{s[-1]}_gain_ci": f"{points(lo)} to {points(hi)}"}
 for a, k in [("shotgun", "sg"), ("amplicon", "amp"), ("metatranscriptome", "mt"), ("low-info", "li")]:
     x = b3.filter(pl.col("assay") == a)
     V |= {f"{k}_n": x.height, f"{k}_ok": int(x["ok"].sum()), f"{k}_st": x["study_accession"].n_unique(),

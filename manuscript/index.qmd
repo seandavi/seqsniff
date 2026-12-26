@@ -69,11 +69,11 @@ Labels had to come from something other than the archive's own label. For each s
 
 The benchmark grew in six steps. The first 628 runs, from 30 studies, were chosen to cover assays and platforms. The next three batches were drawn from a first survey of the Microbiome Repo catalog. They favor runs where seqsniff, PARTIE and the archive disagreed, along with rare platforms and a background sample, in an arbitrary fixed order within each group. Batch 4 covers non-human vertebrates, balanced across host groups. Batch 5 was aimed at RNA and at DNA libraries that might pass for it. None of these batches is a random sample, and accuracy on them is not an estimate of accuracy across the archive.
 
-All splits are by study. Errors in batch 2 led to a change in the rule, so batch 2 no longer counts as unseen. Batches 3 and 4 were labeled and scored with version 0.2.0. They then informed the random-priming check, and batch 5 was picked, labeled and scored once to test it (version 0.3.0). The ITS exception changes no verdict in the benchmark, which has no fungal ITS2 study. Confidence intervals come from 2,000 bootstrap resamples of a batch's studies.
+All splits are by study. Errors in batch 2 led to a change in the rule, so batch 2 no longer counts as unseen. Batches 3 and 4 were labeled and scored with version 0.2.0. They then informed the random-priming check, and batch 5 was picked, labeled and scored once to test it (version 0.3.0). The ITS exception changes no verdict in the benchmark, which has no fungal ITS2 study. Unless noted, confidence intervals are 95% intervals from 2,000 bootstrap resamples of studies, because runs from one study tend to be right or wrong together. We give an interval only where at least 10 studies contribute, and counts otherwise. The intervals describe variation among studies like those we picked, not accuracy across the archive.
 
 ### Runs labeled WGS and called RNA
 
-A first survey called many runs RNA that the archive labels `WGS`. To see how often that is right, we took one random run from each of 3,973 catalog studies with `WGS` runs from a DNA source that were not in the benchmark, and classified it with version 0.3.2. For every run called RNA whose study had an open-access paper, and for 20 controls called shotgun, two language models from different vendors read the paper and the sample metadata and said what the library was made from. They saw neither the verdict nor the archive label. An agent settled their disagreements before the verdicts were joined. We decided in advance that 80% right would count as success.
+A first survey called many runs RNA that the archive labels `WGS`. To see how often that is right, we took one random run from each of 3,973 catalog studies with `WGS` runs from a DNA source that were not in the benchmark, and classified it with version 0.3.2. For every run called RNA whose study had an open-access paper, and for 20 controls called shotgun, two language models from different vendors read the paper and the sample metadata and said what the library was made from. They saw neither the verdict nor the archive label. An agent settled their disagreements before the verdicts were joined. We decided in advance that 80% right would count as success. With one run per study there is no clustering, so these intervals are Wilson binomial intervals, as planned.
 
 ### Survey of a public catalog
 
@@ -99,7 +99,7 @@ To ask whether disagreements with that label come from whole studies, we grouped
 
 @tbl-batches gives the overall results. The rest of this section looks at batch 3 in detail.
 
-seqsniff classified {{< var b3_correct >}} of the {{< var b3_runs >}} batch 3 runs correctly ({{< var b3_acc >}}, 95% CI {{< var b3_acc_ci >}}). It recognized all {{< var amp_n >}} amplicon runs and all {{< var li_n >}} low-info runs, and {{< var sg_ok >}} of {{< var sg_n >}} shotgun runs ({{< var sg_rec >}}). Of the {{< var mt_n >}} metatranscriptomes it found {{< var mt_ok >}} ({{< var mt_rec >}}), and these come from only {{< var mt_st >}} studies (@tbl-class, @fig-features).
+seqsniff classified {{< var b3_correct >}} of the {{< var b3_runs >}} batch 3 runs correctly ({{< var b3_acc >}}, 95% CI {{< var b3_acc_ci >}}). It recognized all {{< var amp_n >}} amplicon runs and all {{< var li_n >}} low-info runs, and {{< var sg_ok >}} of {{< var sg_n >}} shotgun runs ({{< var sg_rec >}}, 95% CI {{< var sg_rec_ci >}}, from {{< var sg_st >}} studies). Of the {{< var mt_n >}} metatranscriptomes it found {{< var mt_ok >}} ({{< var mt_rec >}}), and these come from only {{< var mt_st >}} studies (@tbl-class, @fig-features).
 
 | True class | Studies | Runs | Correct | Recall |
 |:---|--:|--:|--:|--:|
@@ -114,15 +114,15 @@ seqsniff classified {{< var b3_correct >}} of the {{< var b3_runs >}} batch 3 ru
 
 Most of the missed metatranscriptomes came from mucosal biopsies and oral biofilm samples. When host RNA dominates, there is too little bacterial RNA for the rRNA and small-RNA signals, and the run looks like DNA.
 
-The random-priming check was added for this reason. On batch 5 it raised the number of RNA runs found from {{< var b5_rna_before >}} to {{< var b5_rna_ok >}} of {{< var b5_rna >}} ({{< var b5_rna_rec >}}, from {{< var b5_rna_studies >}} studies) and made {{< var b5_false_rna >}} false RNA calls among {{< var b5_other >}} other runs. The gain is modest, and most of it comes from one study.
+The random-priming check was added for this reason. On batch 5 it raised the number of RNA runs found from {{< var b5_rna_before >}} to {{< var b5_rna_ok >}} of {{< var b5_rna >}} ({{< var b5_rna_rec >}}, 95% CI {{< var b5_rna_rec_ci >}}, from {{< var b5_rna_studies >}} studies) and made {{< var b5_false_rna >}} false RNA calls among {{< var b5_other >}} other runs. The gain is modest, and most of it comes from one study.
 
 In batch 4, all {{< var b4_mis_flagged >}} of the {{< var b4_mis >}} mislabeled runs were flagged. They come from {{< var b4_mis_studies >}} studies, and every one is an amplicon library labeled as shotgun or RNA.
 
-The 0.2.0 rule scores {{< var b2_acc >}} on batch 2 ({{< var b2_runs >}} runs, {{< var b2_studies >}} studies), even though that batch informed it. Batch 2 includes plasma cell-free DNA, urine and cerebrospinal fluid, where many of its errors fall. We take the difference as a reminder that accuracy depends on which kinds of study are being checked.
+The 0.2.0 rule scores {{< var b2_acc >}} on batch 2 (95% CI {{< var b2_acc_ci >}}; {{< var b2_runs >}} runs, {{< var b2_studies >}} studies), even though that batch informed it. Batch 2 includes plasma cell-free DNA, urine and cerebrospinal fluid, where many of its errors fall. We take the difference as a reminder that accuracy depends on which kinds of study are being checked.
 
 ### What the confidence tiers do and don't catch
 
-The `clear` tier covered {{< var b3_clear_cov >}} of batch 3 (95% CI {{< var b3_clear_cov_ci >}}) and was wrong {{< var b3_clear_err >}} of the time (95% CI {{< var b3_clear_err_ci >}}). The other three tiers together were wrong for {{< var b3_rest_errors >}} of {{< var b3_rest >}} runs ({{< var b3_rest_err >}}; @fig-tiers). The tiers therefore raise the odds of finding an error, but they do not contain them: {{< var b3_clear_errors >}} of the {{< var b3_errors >}} errors were in the `clear` tier. Thirteen of those are metatranscriptomes from two studies, where the missing RNA signal is missing throughout the run, so a second sample from the same run agrees with the first.
+The `clear` tier covered {{< var b3_clear_cov >}} of batch 3 (95% CI {{< var b3_clear_cov_ci >}}) and was wrong {{< var b3_clear_err >}} of the time (95% CI {{< var b3_clear_err_ci >}}). The other three tiers together were wrong for {{< var b3_rest_errors >}} of {{< var b3_rest >}} runs ({{< var b3_rest_err >}}, 95% CI {{< var b3_rest_err_ci >}}; @fig-tiers). The tiers therefore raise the odds of finding an error, but they do not contain them: {{< var b3_clear_errors >}} of the {{< var b3_errors >}} errors were in the `clear` tier. Thirteen of those are metatranscriptomes from two studies, where the missing RNA signal is missing throughout the run, so a second sample from the same run agrees with the first.
 
 ![Batch 3 runs by confidence tier.](figures/tiers.png){#fig-tiers}
 
@@ -146,7 +146,7 @@ Comparing runs within a study does not decide who is right. {{< var ra_cc_pct >}
 
 ### A trained classifier for comparison
 
-A random forest trained on the same features, with default settings, was correct for {{< var rf_b3 >}} of batch 3 and {{< var rf_b4 >}} of batch 4, about two points above the 0.2.0 rule each time. The gain was mostly in metatranscriptomes, and for batch 3 its confidence interval includes zero. The forest never called a run mixed, having seen only six such runs, all from one study, and library size was among its most important features. We kept the rule because it gives a reason for each verdict.
+A random forest trained on the same features, with default settings, was correct for {{< var rf_b3 >}} of batch 3 and {{< var rf_b4 >}} of batch 4. The difference from the 0.2.0 rule was {{< var rf_b3_gain >}} percentage points in batch 3 (95% CI {{< var rf_b3_gain_ci >}}) and {{< var rf_b4_gain >}} in batch 4 (95% CI {{< var rf_b4_gain_ci >}}). The gain was mostly in metatranscriptomes. The forest never called a run mixed, having seen only six such runs, all from one study, and library size was among its most important features. We kept the rule because it gives a reason for each verdict.
 
 ### Estimating the amplicon share of mixed libraries
 
