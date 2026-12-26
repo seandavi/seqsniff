@@ -12,6 +12,11 @@ import sys
 
 run, spots, platform, host, kit, work = sys.argv[1:]
 spots = int(spots)
+url = "https://sra-pub-run-odp.s3.amazonaws.com/sra/%s/%s" % (run, run)
+# ENA's read count is twice the spots for many paired ERR runs, so take the count from the file.
+rng = subprocess.run([kit + "/sra/bin/vdb-dump-orig.3.4.1", "--id_range", url], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, universal_newlines=True).stdout
+if "row-count = " in rng:
+    spots = int(rng.split("row-count = ")[1].replace(",", ""))
 LONG = platform in ("OXFORD_NANOPORE", "PACBIO_SMRT")
 want = 10000 if LONG else 100000
 start = min(max(3001, spots // 2), max(1, spots - 499))
@@ -30,7 +35,6 @@ def finish(**kw):
 
 
 # 1. Reads: the first biological read of each spot, as seqsniff takes it.
-url = "https://sra-pub-run-odp.s3.amazonaws.com/sra/%s/%s" % (run, run)
 for src in (url, url, run, run):
     p = subprocess.run([kit + "/sra/bin/" + ("vdb-dump" if src == run else "vdb-dump-orig.3.4.1"), "-R", "%d-%d" % (start, stop),
                         "-C", "READ,READ_START,READ_LEN,READ_TYPE", "-f", "tab", src], stdout=open("rows", "w"), stderr=subprocess.PIPE)
