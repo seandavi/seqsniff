@@ -4,8 +4,28 @@
 in E028 run there instead of on onclappc02?
 
 **Answer.** At least 640, once runs are read straight from the SRA Open Data bucket. Through NCBI's locate
-service, fetches started failing at 160. The scan has been running on Alpine since 2026-12-24 19:40 MST
-(job 38548094) at 320 fetches, one step below the highest level tested.
+service, fetches started failing at 160. The scan ran at 320, one step below the highest level tested, and all
+2,310 chunks finished in about 19 hours (2026-12-24 19:40 to 2026-12-25 about 14:55 MST).
+
+## The scan
+
+- **Coverage:** all 4,617,278 runs have a row, and every chunk's run list matches its input.
+- **Failed fetches:** 93 of 4.59 million at 14:33 on 2026-12-25, with 8 chunks to go. The automatic stop never triggered.
+- **No verdict from NCBI:** 20,671 runs (0.45%). All but 11 aren't there; `vdb-dump` output for those 11 couldn't be used.
+- **One chunk ran out of memory** at 16 GB (`vertebrates-v0.2.1/00098`). It finished with 48 GB, using 21.
+
+Verdicts before the ENA retry, as a share of the runs with one:
+
+| Verdict | `vertebrates-v0.2.1` | `vertebrates-amplicon-v0.2.1` |
+|---|---|---|
+| amplicon | 530,914 (46.3%) | 3,248,258 (94.2%) |
+| shotgun | 502,982 (43.8%) | 48,507 (1.4%) |
+| metatranscriptome | 69,624 (6.1%) | 40,566 (1.2%) |
+| low-info | 31,040 (2.7%) | 86,812 (2.5%) |
+| mixed | 13,224 (1.2%) | 24,680 (0.7%) |
+| Disagree with the archive's label | 200,441 (17.5%) | 113,753 (3.3%) |
+
+The disagreements haven't been checked by hand. The largest group is 85,936 runs labeled RNA-Seq and called amplicon.
 
 ## Step-up test
 
@@ -54,7 +74,7 @@ user and the cmgd pipeline shares that. `prepare.py` makes the smoke-test chunk 
 - **Resume:** submit the list again; finished chunks are skipped.
 - **Stop:** `touch STOP`. Tasks do this themselves when over 5% of a chunk's fetches fail, or after 3 answers that
   look like a block (403, 429, refused).
-- **After the scan:** copy the results to onclappc02, then `corpus_run.py retry` (from ENA) and `collect`.
+- **After the scan:** copy the results to onclappc02, then `finish.sh`: the ENA retry and one table per survey.
 
 ## Run list
 
@@ -115,4 +135,4 @@ links, plus the `ncbi/` folder.
 
 Cancelled 2026-12-24, before they started and after 27 chunks of the main scan had finished cleanly on Alpine. The catalog scan (E026)
 and its finishing step weren't touched. Don't use `bin-0.3.1/start.sh` to resume the catalog scan: it starts
-these too. `finish.sh` will do the catalog and then wait for the cancelled surveys until it is stopped.
+these too. E026's `finish.sh` was stopped on 2026-12-26, after it had finished the catalog.
