@@ -1,4 +1,4 @@
-# E039: how often is seqsniff right across the archive? A random sample of 3,000 runs
+# E039: how often do seqsniff and the archive label agree with the protocol? A random sample of 3,000 runs
 
 **Design.** First committed 2026-12-26 before E038 started (`1177cbf`). This second version replaces it, after a review by a model from
 another vendor. It was written after E038 started, without looking at its verdicts, and before any run was drawn. The totals of the earlier scans (E026,
@@ -35,9 +35,9 @@ estimate stays precise. Within a cell: the lowest `md5("e039" + run)`. Cell size
 - **Main: accuracy against protocol evidence**, weighted by cell, and within a cell adjusted for how many runs had evidence.
 - **Do runs without evidence differ?** Compare how often alignment agrees with seqsniff for runs with and without protocol evidence, in the same cells. If the
   weighted difference is over 3 points, the main estimate is reported as applying only to runs with evidence.
-- **One weighted table of true type x verdict x label claim** gives everything else: the share of each verdict that is right, the share of each true type
-  found (over all runs of that type, whatever their verdict), how often a contradicted label really is wrong, and the archive's label error rate, counting
-  labels seqsniff didn't contradict too.
+- **One weighted table of true type x verdict x label claim** gives everything else: the share of each verdict that the protocol supports, the share of each true type
+  found (over all runs of that type, whatever their verdict), how often a discordant label is also inconsistent with the protocol, and how often any label is,
+  concordant ones included.
 - **RNA two ways:** RNA only, and RNA with or without DNA. A `WGS` label on an RNA virus genome follows the archive's
   conventions, so *breaks the convention* and *would mislead someone selecting DNA shotgun data* are counted separately.
 - **Bounds.** Each measure is also given at its lowest and highest over the true types an unsettled run could have. Results among settled runs only are
@@ -70,3 +70,6 @@ This covers #91's question too: RNA-Seq-labeled runs called amplicon are cells o
 
 **Added later the same day, also before any run was drawn** (Sean's request): readers can opt out, and the third agent can't turn an `unclear` into an answer
 without a stated protocol. In E033 it sometimes did, by inference.
+
+**Terms** (wording only; no measure changed). A label is *concordant* or *discordant* with the reads, as judged by seqsniff. It is *inconsistent with the
+protocol* only where the protocol evidence shows it.
