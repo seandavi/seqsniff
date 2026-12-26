@@ -27,8 +27,10 @@ Only six real mixed runs are known, so we built mixtures with known fractions.
 4. the read carries the run's anchor 12-mer in its first 70 bases, if the anchor is in
    at least 1% of reads and isn't a tandem repeat.
 
-**Result.** The median estimate for each true fraction (`summary.tsv`; the 5th–95th
-percentile range is within ±0.03 of the median at every fraction ≥ 0.02):
+**Result.** The median estimate for each true fraction (`summary.tsv`).
+778 of the 800 estimates are within ±0.05 of the truth. The other 22 involve four
+backgrounds: SRR32535843 reads high (below), and SRR27920351, SRR5535727 and SRR5535733
+read up to 0.19 low in 8 mixtures with V3–V4 or ITS1 donors:
 
 | Donor | 0 | 0.02 | 0.05 | 0.1 | 0.2 | 0.3 | 0.5 | 0.7 |
 |---|---|---|---|---|---|---|---|---|

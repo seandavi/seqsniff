@@ -55,7 +55,7 @@ Study-level bootstrap (2,000 resamples of studies; `batch3_bootstrap.tsv`):
 | Set | Split | Runs | Studies | Overall acc | `clear` coverage | `clear` error rate |
 |---|---|---|---|---|---|---|
 | **batch 3** | heldout | 501 | 27 | **0.936** | 87.6% | **4.8%** |
-| batch 2 | heldout | 362 | 27 | 0.867 | 87.3% | 8.2% |
+| batch 2 | heldout | 362 | 27 | 0.887 | 87.3% | 8.2% |
 | e013 | heldout | 96 | 8 | 0.938 | 71.9% | 5.8% |
 | e013 | train | 244 | 16 | 0.844 | 87.3% | 6.6% |
 | v1 | heldout | 171 | 9 | 0.994 | 97.7% | 0.0% |
@@ -65,9 +65,13 @@ Study-level bootstrap (2,000 resamples of studies; `batch3_bootstrap.tsv`):
 
 **What it shows.**
 
-- **The headline accuracy is 0.936 (CI 0.89–0.98), with 4.8% error in `clear`.** On studies
-  completely unseen during method development, seqsniff's confidence tiers reliably isolate
-  almost all errors into `conflicting` and `near-threshold` (where error rate is ~40%).
+- **The headline accuracy is 0.936 (CI 0.89–0.98), with 4.8% error in `clear`.**
+- **The tiers concentrate errors but don't contain them.** `conflicting` and
+  `near-threshold` are wrong about 40% of the time, but they hold only 11 of the 32
+  errors. The other 21 are in `clear`, 13 of them metatranscriptomes from two studies.
+- **Most label flags here are false.** 42 runs are flagged and 12 are truly mislabeled (all
+  PRJEB14084). By kind, WGS called amplicon is right in 12 of 14 flags; every other kind
+  is wrong. Flags need a Methods check before they count as mislabels (E026).
 - **Amplicon and low-info detection are essentially solved** (100% on batch 3 across 135 runs,
   covering MiSeq, NovaSeq, HiSeq, 454, and PacBio Sequel full-length 16S).
 - **`unlike-training` performed cleanly:** SOLiD 5500xl 35 bp reads (PRJEB34992) and PacBio
