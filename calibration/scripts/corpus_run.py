@@ -76,7 +76,7 @@ def run_chunk(meta: Path, binary: str, reads: str, log: Path) -> str:
             subprocess.run([binary, "--meta", str(meta), "--source", "sra", "-j", str(JOBS), "-n", reads,
                             "-o", str(tmp), "--slices", str(slices)], stderr=lf, check=False)
         if tmp.exists():
-            d = pl.read_csv(tmp, separator="\t", infer_schema_length=0)
+            d = read_tsvs([tmp])
             err = d["error"].fill_null("")
             failed = int((err != "").sum())
             # "item not found": the run isn't at NCBI (ENA-only; `retry` fetches it from ENA).
@@ -109,7 +109,9 @@ def run(outdir: Path, binary: str, reads: str) -> None:
 
 
 def read_tsvs(paths: list[Path]) -> pl.DataFrame:
-    return pl.concat([pl.read_csv(p, separator="\t", infer_schema_length=0) for p in paths], how="diagonal")
+    # seqsniff never quotes a field, so a quote is plain text (e.g. in an error message)
+    return pl.concat([pl.read_csv(p, separator="\t", infer_schema_length=0, quote_char=None) for p in paths],
+                     how="diagonal")
 
 
 ENA_FIELDS = ["run_accession", "study_accession", "sample_accession", "library_strategy", "library_selection",
@@ -142,7 +144,7 @@ def ena_runs(accessions: list[str]) -> pl.DataFrame:
             time.sleep(10 * 2**attempt)
     if not text.strip():
         return pl.DataFrame(schema={c: pl.String for c in ENA_FIELDS})
-    return pl.read_csv(io.StringIO(text), separator="\t", infer_schema_length=0)
+    return pl.read_csv(io.StringIO(text), separator="\t", infer_schema_length=0, quote_char=None)
 
 
 def retry(outdir: Path, binary: str) -> None:
@@ -170,7 +172,7 @@ def retry(outdir: Path, binary: str) -> None:
         pl.DataFrame({"run_accession": missing}, schema={"run_accession": pl.String}).write_csv(
             rdir / "unavailable.tsv", separator="\t")
         for n, part in enumerate(ena.sort("run_accession").iter_slices(500)):
-            part.select(ENA_FIELDS).write_csv(rdir / f"{n:05d}.meta.tsv", separator="\t")
+            part.select(ENA_FIELDS).write_csv(rdir / f"{n:05d}.meta.tsv", separator="\t", quote_style="never")
         metas = sorted(rdir.glob("*.meta.tsv"))
         print(f"{ena.height:,} runs to fetch from ENA in {len(metas)} chunks; {len(missing):,} unavailable", flush=True)
     for meta in metas:
@@ -211,7 +213,7 @@ def collect(outdir: Path) -> None:
     parts = sorted((outdir / "slices").glob("*.tsv"))
     if parts:  # every sample's features, for recalculating verdicts and tiers
         # diagonal: chunks written before 0.2.2 have no start_counts columns
-        pl.concat([pl.scan_csv(p, separator="\t", infer_schema=False) for p in parts],
+        pl.concat([pl.scan_csv(p, separator="\t", infer_schema=False, quote_char=None) for p in parts],
                   how="diagonal").sink_parquet(outdir / "slices.parquet")
     print(f"{d.height} runs, {int((d['error'].fill_null('') != '').sum())} still errored")
 
