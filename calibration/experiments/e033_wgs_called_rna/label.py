@@ -83,7 +83,7 @@ def ask(d: Path, model: str, run: str) -> str:
             j["quote_ok"] = j["label"] == "unclear" or (bool(j.get("quote")) and norm(j["quote"]) in norm(text))
             out.write_text(json.dumps(j, indent=1) + "\n")
             return f"{run}: ok"
-    return f"{run}: FAILED {r.stdout[:150]!r} {r.stderr[:150]!r}"
+    return f"{run}: FAILED {r.stdout[:150]!r} {r.stderr[-300:]!r}"
 
 
 if __name__ == "__main__":
