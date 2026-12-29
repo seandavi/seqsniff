@@ -1,0 +1,7 @@
+where	test	safe_up_to	cutoff	k	changed	lost	fixed	accuracy	changed_studies
+gate	U	0.44	0.22	0.0	5	0	3	0.9522	4
+gate	UK	0.66	0.33	0.7	7	3	3	0.9512	5
+gate	E	0.61	0.3	0.0	13	9	1	0.9486	2
+first	U	0.09	0.04	0.0	0	0	0	0.9512	0
+first	UK	0.48	0.24	0.7	3	0	3	0.9522	2
+first	E	0.0	0.0	0.0	0	0	0	0.9512	0
