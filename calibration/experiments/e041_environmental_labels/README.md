@@ -23,3 +23,5 @@ calibrate a probability for soil, water or plant samples.
 
 **What the development half is for:** checking E040, and tuning step 3's candidates and their calibration. **What would sink E040:** in the changed strata, more
 than 10% of the labeled development runs aren't amplicons.
+
+`key.tsv` sha256: `028065cd8491d9f3b6c8995b8a7a6b0d0483ad11a263cf65a799f3805acdbf62`
